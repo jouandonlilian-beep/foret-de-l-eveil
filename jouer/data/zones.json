@@ -1,0 +1,231 @@
+{
+  "_info": "Zones du jeu. Pour ajouter une zone : copie le bloc de la zone 1 et change les mobs, le boss et les tables.",
+  "zone1": {
+    "nom": "🌲 Forêt de l'Éveil (Monde 1)",
+    "numero": 1,
+    "boss": "roi_slime",
+    "boss_rare": "empereur_slime",
+    "debloque": "zone2",
+    "_regions": "Le monde est découpé en petites zones (choisies dans /expedition). Chaque zone a ses mobs (poids), ses villages, sa cueillette et sa rivière. niveau_min = niveau requis pour y aller. boss: true = le boss du monde peut y apparaître. Un mob n'apparaît que si son niveau ≤ niveau du joueur + config.expedition.ecart_mobs (le plus faible de la zone sinon). chances (optionnel) remplace config.expedition.chances pour cette zone.",
+    "regions": {
+      "plaine": {
+        "nom": "🌾 Plaines de l'Éveil",
+        "niveau_min": 1,
+        "description": "De grandes prairies autour de Firstia. Slimes, Vorpalins et champignons ambulants.",
+        "mobs": {
+          "slime": 50,
+          "vorpalin": 35,
+          "champignon": 15
+        },
+        "villages": {
+          "ferme_trois_collines": 60,
+          "pierrelune": 40
+        },
+        "cueillette": [
+          {
+            "objet": "herbe_medicinale",
+            "chance": 55,
+            "min": 1,
+            "max": 3
+          },
+          {
+            "objet": "baie_sauvage",
+            "chance": 40,
+            "min": 1,
+            "max": 3
+          },
+          {
+            "objet": "fleur_de_lune",
+            "chance": 5,
+            "min": 1,
+            "max": 1
+          }
+        ],
+        "chances": {
+          "combat": 73,
+          "cueillette": 14,
+          "village": 8,
+          "riviere": 5
+        },
+        "riviere": {
+          "embuscade_serpent": 0,
+          "embuscade_mob": "serpent",
+          "pierres": {
+            "pierre_eau": 6,
+            "rien": 94
+          },
+          "chance_double": 0
+        }
+      },
+      "rives": {
+        "nom": "🏞️ Rives du Serpent",
+        "niveau_min": 12,
+        "description": "Les berges des rivières : serpents, gobelins et pierres précieuses dans le lit des rivières.",
+        "mobs": {
+          "serpent": 40,
+          "champignon": 25,
+          "gobelin": 25,
+          "vorpalin": 10
+        },
+        "villages": {
+          "pierrelune": 55,
+          "campement_nomades": 30,
+          "ville_magiciens": 15
+        },
+        "cueillette": [
+          {
+            "objet": "herbe_medicinale",
+            "chance": 60,
+            "min": 1,
+            "max": 3
+          },
+          {
+            "objet": "baie_sauvage",
+            "chance": 30,
+            "min": 1,
+            "max": 3
+          },
+          {
+            "objet": "fleur_de_lune",
+            "chance": 10,
+            "min": 1,
+            "max": 1
+          }
+        ],
+        "chances": {
+          "combat": 70,
+          "cueillette": 9,
+          "village": 8,
+          "riviere": 13
+        },
+        "riviere": {
+          "embuscade_serpent": 25,
+          "embuscade_mob": "serpent",
+          "pierres": {
+            "pierre_eau": 16,
+            "pierre_foret": 6,
+            "pierre_air": 4,
+            "rien": 74
+          },
+          "chance_double": 5
+        }
+      },
+      "bois": {
+        "nom": "🌲 Bois Profond",
+        "niveau_min": 22,
+        "description": "La forêt épaisse : loups, meutes, gobelins et arbres vivants.",
+        "mobs": {
+          "loup": 35,
+          "arbre_vivant": 25,
+          "gobelin": 15,
+          "meute_loups": 15,
+          "champignon": 10
+        },
+        "villages": {
+          "camp_bucherons": 60,
+          "campement_nomades": 25,
+          "ville_magiciens": 15
+        },
+        "cueillette": [
+          {
+            "objet": "herbe_medicinale",
+            "chance": 60,
+            "min": 1,
+            "max": 3
+          },
+          {
+            "objet": "baie_sauvage",
+            "chance": 30,
+            "min": 1,
+            "max": 3
+          },
+          {
+            "objet": "fleur_de_lune",
+            "chance": 10,
+            "min": 1,
+            "max": 1
+          }
+        ],
+        "riviere": {
+          "embuscade_serpent": 15,
+          "embuscade_mob": "serpent",
+          "pierres": {
+            "pierre_foret": 12,
+            "pierre_eau": 4,
+            "pierre_air": 4,
+            "rien": 80
+          },
+          "chance_double": 5
+        }
+      },
+      "coeur": {
+        "nom": "🐝 Cœur de la Forêt",
+        "niveau_min": 35,
+        "description": "Le cœur sauvage de la forêt : guêpes géantes, vieux arbres... et le repaire du Roi Slime.",
+        "boss": true,
+        "mobs": {
+          "guepe": 45,
+          "arbre_vivant": 20,
+          "loup": 20,
+          "meute_loups": 15
+        },
+        "villages": {
+          "ville_magiciens": 60,
+          "camp_bucherons": 39.9,
+          "village_oublie": 0.1
+        },
+        "cueillette": [
+          {
+            "objet": "herbe_medicinale",
+            "chance": 45,
+            "min": 1,
+            "max": 3
+          },
+          {
+            "objet": "baie_sauvage",
+            "chance": 30,
+            "min": 1,
+            "max": 3
+          },
+          {
+            "objet": "fleur_de_lune",
+            "chance": 25,
+            "min": 1,
+            "max": 1
+          }
+        ],
+        "riviere": {
+          "embuscade_serpent": 15,
+          "embuscade_mob": "serpent",
+          "pierres": {
+            "pierre_air": 12,
+            "pierre_foret": 6,
+            "pierre_eau": 4,
+            "rien": 78
+          },
+          "chance_double": 5
+        }
+      }
+    }
+  },
+  "zone2": {
+    "nom": "🌍 Monde 2",
+    "numero": 2,
+    "a_venir": true
+  },
+  "zone3": {
+    "nom": "🌍 Monde 3",
+    "numero": 3,
+    "a_venir": true
+  },
+  "zone4": {
+    "nom": "🌍 Monde 4",
+    "numero": 4,
+    "a_venir": true
+  },
+  "zone5": {
+    "nom": "🌍 Monde 5",
+    "numero": 5,
+    "a_venir": true
+  }
+}

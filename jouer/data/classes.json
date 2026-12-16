@@ -1,0 +1,47 @@
+{
+  "_info": "Classes choisies au niveau 10 avec /classe. bonus_tous : +1 point de la stat tous les X niveaux après le niveau 10. agi_vers_atk : chaque point d'AGI donne aussi +X ATK. arme_depart : arme donnée et équipée automatiquement quand on choisit la classe.",
+  "guerrier": {
+    "nom": "⚔️ Guerrier",
+    "hp_pct": 15,
+    "bonus_tous": {
+      "FOR": 4
+    },
+    "description": "+15 % HP, +1 FOR tous les 4 niveaux."
+  },
+  "mage": {
+    "nom": "🔮 Mage",
+    "mp_pct": 20,
+    "bonus_tous": {
+      "INT": 4
+    },
+    "description": "+20 % MP, +1 INT tous les 4 niveaux. Reçoit un Bâton en os.",
+    "arme_depart": "baton_r1"
+  },
+  "archer": {
+    "nom": "🏹 Archer",
+    "bonus_tous": {
+      "AGI": 4
+    },
+    "description": "Attaque à distance, +1 AGI tous les 4 niveaux, 4 points d'AGI donnent aussi +3 ATK.",
+    "agi_vers_atk": 0.75
+  },
+  "voleur": {
+    "nom": "🗡️ Voleur",
+    "crit_bonus": 10,
+    "or_pct": 10,
+    "bonus_tous": {
+      "AGI": 5
+    },
+    "description": "+10 % de critique, +10 % d'or ramassé, +1 AGI tous les 5 niveaux, 4 points d'AGI donnent aussi +3 ATK.",
+    "agi_vers_atk": 0.75
+  },
+  "pretre": {
+    "nom": "✨ Prêtre",
+    "bonus_tous": {
+      "INT": 5,
+      "VIT": 5
+    },
+    "description": "Soigne, +1 INT et +1 VIT tous les 5 niveaux. Reçoit un Bâton en os (bâtons à 2 compétences).",
+    "arme_depart": "baton_r1"
+  }
+}

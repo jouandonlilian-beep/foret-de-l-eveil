@@ -1,0 +1,83 @@
+{
+  "_info": "Sorts des GRIMOIRES. Un sort s'apprend avec un parchemin (/utiliser), puis se place dans un emplacement du grimoire équipé (/grimoire, seulement dans un village avec bibliothèque). niveau = niveau du joueur requis pour l'utiliser. combat:false = sort utilisable hors combat (ex. Téléportation avec /voyager). Effets : mêmes que competences.json, plus vol_vie (% des dégâts rendus en HP) et brulure + duree.",
+  "boule_feu": {
+    "nom": "🔥 Boule de feu",
+    "niveau": 20,
+    "mp": 8,
+    "recharge": 3,
+    "effet": {
+      "degats": 1.8,
+      "type": "magie",
+      "element": "feu",
+      "brulure": 4,
+      "duree": 2
+    },
+    "description": "180 % ATK magique de feu + brûlure (4 dégâts/tour pendant 2 tours).",
+    "source": "Quête de Pyros (Ville des Magiciens)"
+  },
+  "crochets_venin": {
+    "nom": "🐍 Crochets de venin",
+    "niveau": 12,
+    "mp": 6,
+    "recharge": 3,
+    "effet": {
+      "degats": 1.2,
+      "type": "magie",
+      "poison": 5,
+      "duree": 4
+    },
+    "description": "120 % ATK magique + poison garanti (5 dégâts/tour pendant 4 tours).",
+    "source": "Parchemin lâché par les Serpents (rare)"
+  },
+  "etreinte_racines": {
+    "nom": "🌳 Étreinte des racines",
+    "niveau": 25,
+    "mp": 8,
+    "recharge": 4,
+    "effet": {
+      "degats": 1.3,
+      "type": "magie",
+      "element": "foret",
+      "etourdir": 50
+    },
+    "description": "130 % ATK magique de forêt, 50 % de chance d'immobiliser l'ennemi (il perd son tour, sauf boss).",
+    "source": "Parchemin lâché par les Arbres vivants (rare)"
+  },
+  "eclat_gelee": {
+    "nom": "🟢 Éclat de gelée",
+    "niveau": 30,
+    "mp": 9,
+    "recharge": 4,
+    "effet": {
+      "degats": 2.0,
+      "type": "magie",
+      "element": "eau",
+      "malus_atk_mob": 25,
+      "duree_malus": 3
+    },
+    "description": "200 % ATK magique d'eau, l'ennemi est englué (-25 % ATK pendant 3 tours).",
+    "source": "Parchemin lâché par le Roi Slime (5 %)"
+  },
+  "absorption": {
+    "nom": "🫧 Absorption",
+    "niveau": 40,
+    "mp": 10,
+    "recharge": 4,
+    "effet": {
+      "degats": 1.6,
+      "type": "magie",
+      "vol_vie": 50
+    },
+    "description": "160 % ATK magique, tu récupères 50 % des dégâts infligés en HP.",
+    "source": "Parchemin lâché par l'Empereur Slime (15 %)"
+  },
+  "teleportation": {
+    "nom": "🌀 Téléportation",
+    "niveau": 40,
+    "mp": 20,
+    "recharge": 0,
+    "combat": false,
+    "description": "Hors combat : te téléporte dans un village déjà découvert du Monde 1 (/voyager). Coûte 20 MP.",
+    "source": "Quête difficile de Maître Vael (Ville des Magiciens)"
+  }
+}

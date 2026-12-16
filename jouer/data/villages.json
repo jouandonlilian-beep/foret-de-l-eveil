@@ -1,0 +1,1213 @@
+{
+  "_info": "Villages : marchand (prix en or, multipliés par multiplicateur_argent) et quêtes. Types d'étape de quête : tuer (mob, nombre, rare?, depuis_village?), tuer_rare (nombre), boss (mob, nombre), rapporter (objets). bibliotheque: true = on peut y changer les sorts de son grimoire (/grimoire). Les habitants (PNJ) et leurs quêtes sont dans pnj.json. marche = le stock du marchand : chaque jour (restock à 1 h du matin, heure de Paris) 5 objets sont tirés au hasard selon leur poids (plus le poids est grand, plus l'objet sort souvent). prix = prix en or (× multiplicateur_argent). stock = [min, max] : combien CHAQUE joueur peut en acheter ce jour-là (tiré au hasard chaque jour). Pas d'équipement : il se fabrique à la forge.",
+  "firstia": {
+    "nom": "🏰 Firstia",
+    "principal": true,
+    "description": "Le village de départ de tous les aventuriers, avec sa fontaine, sa forge, son hôpital et son tableau des quêtes.",
+    "marchand": "Mila l'Herboriste",
+    "marche": {
+      "objets": {
+        "petite_potion_soin": {
+          "prix": 50,
+          "poids": 30,
+          "stock": [
+            3,
+            5
+          ]
+        },
+        "potion_soin": {
+          "prix": 150,
+          "poids": 25,
+          "stock": [
+            2,
+            3
+          ]
+        },
+        "potion_mana": {
+          "prix": 100,
+          "poids": 20,
+          "stock": [
+            2,
+            3
+          ]
+        },
+        "antidote": {
+          "prix": 40,
+          "poids": 20,
+          "stock": [
+            2,
+            4
+          ]
+        },
+        "viande_grillee": {
+          "prix": 30,
+          "poids": 18,
+          "stock": [
+            3,
+            5
+          ]
+        },
+        "tisane_baies": {
+          "prix": 20,
+          "poids": 15,
+          "stock": [
+            3,
+            5
+          ]
+        },
+        "herbe_medicinale": {
+          "prix": 6,
+          "poids": 14,
+          "stock": [
+            4,
+            8
+          ]
+        },
+        "boule_slime": {
+          "prix": 5,
+          "poids": 12,
+          "stock": [
+            5,
+            10
+          ]
+        },
+        "noyau_slime": {
+          "prix": 15,
+          "poids": 10,
+          "stock": [
+            3,
+            5
+          ]
+        },
+        "pelage_lapin": {
+          "prix": 20,
+          "poids": 10,
+          "stock": [
+            3,
+            5
+          ]
+        },
+        "patte_lapin": {
+          "prix": 6,
+          "poids": 10,
+          "stock": [
+            4,
+            8
+          ]
+        },
+        "fleches_poison": {
+          "prix": 30,
+          "poids": 6,
+          "stock": [
+            5,
+            10
+          ]
+        },
+        "sac_mystere": {
+          "prix": 500,
+          "poids": 2,
+          "stock": [
+            1,
+            1
+          ]
+        }
+      }
+    },
+    "quetes": [
+      {
+        "id": "f_herbes",
+        "nom": "🌿 La cueillette de Mila",
+        "niveau": 1,
+        "quotidienne": true,
+        "etapes": [
+          {
+            "type": "rapporter",
+            "objets": {
+              "herbe_medicinale": 10
+            }
+          }
+        ],
+        "recompense": {
+          "xp": 40,
+          "or": 30,
+          "objets": {
+            "petite_potion_soin": 1
+          }
+        }
+      },
+      {
+        "id": "f_baies",
+        "nom": "🍓 Confiture pour la fête",
+        "niveau": 1,
+        "quotidienne": true,
+        "etapes": [
+          {
+            "type": "rapporter",
+            "objets": {
+              "baie_sauvage": 8
+            }
+          }
+        ],
+        "recompense": {
+          "xp": 30,
+          "or": 25
+        }
+      },
+      {
+        "id": "f_slimes",
+        "nom": "🟢 Nettoyage de la fontaine",
+        "niveau": 1,
+        "quotidienne": true,
+        "etapes": [
+          {
+            "type": "tuer",
+            "mob": "slime",
+            "nombre": 10
+          }
+        ],
+        "recompense": {
+          "xp": 40,
+          "or": 30
+        }
+      },
+      {
+        "id": "f_viande",
+        "nom": "🍖 Le banquet du village",
+        "niveau": 5,
+        "quotidienne": true,
+        "etapes": [
+          {
+            "type": "rapporter",
+            "objets": {
+              "viande_crue": 5
+            }
+          }
+        ],
+        "recompense": {
+          "xp": 60,
+          "or": 30,
+          "objets": {
+            "viande_grillee": 2
+          }
+        }
+      },
+      {
+        "id": "f_pattes",
+        "nom": "🐰 Porte-bonheur",
+        "niveau": 5,
+        "quotidienne": true,
+        "etapes": [
+          {
+            "type": "rapporter",
+            "objets": {
+              "patte_lapin": 5
+            }
+          }
+        ],
+        "recompense": {
+          "xp": 60,
+          "or": 35
+        }
+      },
+      {
+        "id": "f_vorpalins",
+        "nom": "🐰 Les lapins du potager",
+        "niveau": 5,
+        "quotidienne": true,
+        "etapes": [
+          {
+            "type": "tuer",
+            "mob": "vorpalin",
+            "nombre": 10
+          }
+        ],
+        "recompense": {
+          "xp": 120,
+          "or": 40
+        }
+      },
+      {
+        "id": "f_champis",
+        "nom": "🍄 Soupe aux champignons",
+        "niveau": 10,
+        "quotidienne": true,
+        "etapes": [
+          {
+            "type": "rapporter",
+            "objets": {
+              "champignon": 6
+            }
+          }
+        ],
+        "recompense": {
+          "xp": 120,
+          "or": 30
+        }
+      },
+      {
+        "id": "f_fleurs",
+        "nom": "🌸 La fleur des nuits",
+        "niveau": 10,
+        "quotidienne": true,
+        "etapes": [
+          {
+            "type": "rapporter",
+            "objets": {
+              "fleur_de_lune": 2
+            }
+          }
+        ],
+        "recompense": {
+          "xp": 150,
+          "or": 70
+        }
+      },
+      {
+        "id": "f_gobelins",
+        "nom": "🪓 Premiers vrais ennemis",
+        "niveau": 18,
+        "quotidienne": true,
+        "etapes": [
+          {
+            "type": "tuer",
+            "mob": "gobelin",
+            "nombre": 5
+          }
+        ],
+        "recompense": {
+          "xp": 250,
+          "or": 80,
+          "objets": {
+            "potion_soin": 1
+          }
+        }
+      }
+    ]
+  },
+  "pierrelune": {
+    "nom": "🏡 Pierrelune",
+    "description": "Petit hameau aux maisons de pierre grise, construit autour d'un vieux puits. Les gobelins pillent ses réserves la nuit.",
+    "marchand": "Berthe l'Épicière",
+    "marche": {
+      "objets": {
+        "petite_potion_soin": {
+          "prix": 50,
+          "poids": 25,
+          "stock": [
+            3,
+            5
+          ]
+        },
+        "potion_soin": {
+          "prix": 150,
+          "poids": 22,
+          "stock": [
+            2,
+            3
+          ]
+        },
+        "potion_mana": {
+          "prix": 100,
+          "poids": 18,
+          "stock": [
+            2,
+            3
+          ]
+        },
+        "antidote": {
+          "prix": 40,
+          "poids": 22,
+          "stock": [
+            2,
+            4
+          ]
+        },
+        "tisane_baies": {
+          "prix": 20,
+          "poids": 15,
+          "stock": [
+            3,
+            5
+          ]
+        },
+        "champignon": {
+          "prix": 6,
+          "poids": 14,
+          "stock": [
+            4,
+            8
+          ]
+        },
+        "fiole_poison": {
+          "prix": 20,
+          "poids": 12,
+          "stock": [
+            2,
+            4
+          ]
+        },
+        "ecaille_serpent": {
+          "prix": 20,
+          "poids": 12,
+          "stock": [
+            2,
+            4
+          ]
+        },
+        "baie_sauvage": {
+          "prix": 5,
+          "poids": 12,
+          "stock": [
+            5,
+            10
+          ]
+        },
+        "herbe_medicinale": {
+          "prix": 6,
+          "poids": 12,
+          "stock": [
+            4,
+            8
+          ]
+        },
+        "pierre_eau": {
+          "prix": 160,
+          "poids": 2,
+          "stock": [
+            1,
+            1
+          ]
+        },
+        "huile_empoisonnee": {
+          "prix": 70,
+          "poids": 5,
+          "stock": [
+            1,
+            2
+          ]
+        }
+      }
+    },
+    "quetes": [
+      {
+        "id": "p_gobelins",
+        "nom": "🟢 Les voleurs de grain",
+        "niveau": 18,
+        "quotidienne": true,
+        "etapes": [
+          {
+            "type": "tuer",
+            "mob": "gobelin",
+            "nombre": 15
+          }
+        ],
+        "recompense": {
+          "xp": 600,
+          "or": 150,
+          "objets": {
+            "potion_soin": 2
+          }
+        }
+      },
+      {
+        "id": "p_puits",
+        "nom": "🟡 Le puits empoisonné",
+        "niveau": 10,
+        "quotidienne": true,
+        "etapes": [
+          {
+            "type": "rapporter",
+            "objets": {
+              "fiole_poison": 5,
+              "champignon": 3
+            }
+          }
+        ],
+        "recompense": {
+          "xp": 200,
+          "or": 100,
+          "objets": {
+            "antidote": 3
+          }
+        }
+      }
+    ]
+  },
+  "ferme_trois_collines": {
+    "nom": "🌾 Ferme des Trois Collines",
+    "description": "Une grande ferme entourée de champs dorés. Les Vorpalins dévorent les récoltes et les loups attaquent le bétail.",
+    "marchand": "Gaspard le Fermier",
+    "marche": {
+      "objets": {
+        "viande_grillee": {
+          "prix": 25,
+          "poids": 28,
+          "stock": [
+            3,
+            6
+          ]
+        },
+        "petite_potion_soin": {
+          "prix": 50,
+          "poids": 22,
+          "stock": [
+            3,
+            5
+          ]
+        },
+        "potion_soin": {
+          "prix": 150,
+          "poids": 18,
+          "stock": [
+            2,
+            3
+          ]
+        },
+        "tisane_baies": {
+          "prix": 20,
+          "poids": 20,
+          "stock": [
+            3,
+            6
+          ]
+        },
+        "baie_sauvage": {
+          "prix": 5,
+          "poids": 18,
+          "stock": [
+            5,
+            10
+          ]
+        },
+        "herbe_medicinale": {
+          "prix": 6,
+          "poids": 16,
+          "stock": [
+            4,
+            8
+          ]
+        },
+        "viande_crue": {
+          "prix": 9,
+          "poids": 16,
+          "stock": [
+            4,
+            8
+          ]
+        },
+        "pelage_lapin": {
+          "prix": 20,
+          "poids": 14,
+          "stock": [
+            3,
+            5
+          ]
+        },
+        "patte_lapin": {
+          "prix": 6,
+          "poids": 14,
+          "stock": [
+            4,
+            8
+          ]
+        },
+        "boule_guerison": {
+          "prix": 20,
+          "poids": 8,
+          "stock": [
+            2,
+            3
+          ]
+        },
+        "fleches_poison": {
+          "prix": 30,
+          "poids": 5,
+          "stock": [
+            5,
+            10
+          ]
+        },
+        "sac_mystere": {
+          "prix": 500,
+          "poids": 2,
+          "stock": [
+            1,
+            1
+          ]
+        }
+      }
+    },
+    "quetes": [
+      {
+        "id": "fe_lapins",
+        "nom": "🟡 Invasion de lapins",
+        "niveau": 5,
+        "quotidienne": true,
+        "etapes": [
+          {
+            "type": "tuer",
+            "mob": "vorpalin",
+            "nombre": 25
+          }
+        ],
+        "recompense": {
+          "xp": 300,
+          "or": 120,
+          "objets": {
+            "viande_grillee": 5
+          }
+        }
+      },
+      {
+        "id": "fe_meute",
+        "nom": "🟠 La meute du soir",
+        "niveau": 27,
+        "quotidienne": true,
+        "etapes": [
+          {
+            "type": "tuer",
+            "mob": "loup",
+            "nombre": 12,
+            "depuis_village": "ferme_trois_collines"
+          }
+        ],
+        "recompense": {
+          "xp": 800,
+          "or": 180,
+          "objets": {
+            "bottes_loup": 1
+          }
+        }
+      }
+    ]
+  },
+  "camp_bucherons": {
+    "nom": "🪵 Camp des Bûcherons",
+    "description": "Un camp de tentes et de cabanes au cœur de la forêt, qui sent la sciure et la résine.",
+    "marchand": "Olaf le Bûcheron",
+    "marche": {
+      "objets": {
+        "potion_soin": {
+          "prix": 150,
+          "poids": 22,
+          "stock": [
+            2,
+            3
+          ]
+        },
+        "potion_mana": {
+          "prix": 100,
+          "poids": 15,
+          "stock": [
+            2,
+            3
+          ]
+        },
+        "antidote": {
+          "prix": 40,
+          "poids": 18,
+          "stock": [
+            2,
+            4
+          ]
+        },
+        "viande_grillee": {
+          "prix": 30,
+          "poids": 15,
+          "stock": [
+            3,
+            5
+          ]
+        },
+        "bouclier_bois": {
+          "prix": 90,
+          "poids": 18,
+          "stock": [
+            1,
+            2
+          ]
+        },
+        "viande_crue": {
+          "prix": 9,
+          "poids": 12,
+          "stock": [
+            4,
+            8
+          ]
+        },
+        "griffe_loup": {
+          "prix": 20,
+          "poids": 12,
+          "stock": [
+            2,
+            4
+          ]
+        },
+        "pelage_loup": {
+          "prix": 50,
+          "poids": 7,
+          "stock": [
+            1,
+            2
+          ]
+        },
+        "bois_vivant": {
+          "prix": 25,
+          "poids": 7,
+          "stock": [
+            1,
+            3
+          ]
+        },
+        "seve_ancienne": {
+          "prix": 55,
+          "poids": 4,
+          "stock": [
+            1,
+            2
+          ]
+        },
+        "fleches_feu": {
+          "prix": 45,
+          "poids": 6,
+          "stock": [
+            5,
+            10
+          ]
+        },
+        "fleches_poison": {
+          "prix": 30,
+          "poids": 8,
+          "stock": [
+            5,
+            10
+          ]
+        }
+      }
+    },
+    "quetes": [
+      {
+        "id": "cb_nids",
+        "nom": "🟠 Les nids de la cime",
+        "niveau": 38,
+        "quotidienne": true,
+        "etapes": [
+          {
+            "type": "tuer",
+            "mob": "guepe",
+            "nombre": 15
+          }
+        ],
+        "recompense": {
+          "xp": 2500,
+          "or": 300,
+          "objets": {
+            "casque_guepe": 1
+          }
+        }
+      },
+      {
+        "id": "cb_bois",
+        "nom": "🟠 Bois pour l'hiver",
+        "niveau": 18,
+        "quotidienne": true,
+        "etapes": [
+          {
+            "type": "rapporter",
+            "objets": {
+              "gourdin_bois": 6,
+              "pelage_loup": 4
+            }
+          }
+        ],
+        "recompense": {
+          "xp": 600,
+          "or": 150,
+          "objets": {
+            "bouclier_bois": 1
+          }
+        }
+      }
+    ]
+  },
+  "campement_nomades": {
+    "nom": "⛺ Campement des Nomades",
+    "description": "Des tentes colorées et des chariots, installés pour quelques jours. Des objets qu'on ne trouve nulle part ailleurs.",
+    "marchand": "Zahir le Voyageur",
+    "marche": {
+      "objets": {
+        "potion_soin": {
+          "prix": 150,
+          "poids": 20,
+          "stock": [
+            2,
+            4
+          ]
+        },
+        "potion_royale": {
+          "prix": 420,
+          "poids": 10,
+          "stock": [
+            1,
+            2
+          ]
+        },
+        "huile_empoisonnee": {
+          "prix": 70,
+          "poids": 14,
+          "stock": [
+            1,
+            3
+          ]
+        },
+        "sac_mystere": {
+          "prix": 500,
+          "poids": 10,
+          "stock": [
+            1,
+            2
+          ]
+        },
+        "pierre_eau": {
+          "prix": 150,
+          "poids": 1.5,
+          "stock": [
+            1,
+            1
+          ]
+        },
+        "pierre_foret": {
+          "prix": 150,
+          "poids": 1.5,
+          "stock": [
+            1,
+            1
+          ]
+        },
+        "pierre_air": {
+          "prix": 150,
+          "poids": 1.5,
+          "stock": [
+            1,
+            1
+          ]
+        },
+        "aile_guepe": {
+          "prix": 10,
+          "poids": 10,
+          "stock": [
+            2,
+            4
+          ]
+        },
+        "dard_venimeux": {
+          "prix": 25,
+          "poids": 8,
+          "stock": [
+            1,
+            3
+          ]
+        },
+        "fleur_de_lune": {
+          "prix": 45,
+          "poids": 5,
+          "stock": [
+            1,
+            2
+          ]
+        },
+        "fleches_feu": {
+          "prix": 45,
+          "poids": 8,
+          "stock": [
+            5,
+            10
+          ]
+        },
+        "elixir_lunaire": {
+          "prix": 900,
+          "poids": 2,
+          "stock": [
+            1,
+            1
+          ]
+        }
+      }
+    },
+    "quetes": [
+      {
+        "id": "cn_rares",
+        "nom": "🔴 Chasse aux trésors vivants",
+        "niveau": 10,
+        "quotidienne": true,
+        "etapes": [
+          {
+            "type": "tuer_rare",
+            "nombre": 5
+          }
+        ],
+        "recompense": {
+          "xp": 1500,
+          "or": 300,
+          "objets": {
+            "sac_mystere": 1
+          }
+        }
+      },
+      {
+        "id": "cn_tyran",
+        "nom": "🔴 La couronne du tyran",
+        "niveau": 45,
+        "quotidienne": true,
+        "etapes": [
+          {
+            "type": "boss",
+            "mob": "roi_slime",
+            "nombre": 3
+          }
+        ],
+        "recompense": {
+          "xp": 4000,
+          "or": 600,
+          "objets": {
+            "potion_royale": 2
+          }
+        }
+      }
+    ],
+    "bibliotheque": true
+  },
+  "ville_magiciens": {
+    "nom": "🔮 Ville des Magiciens",
+    "description": "Des tours de pierre bleue qui flottent à quelques mètres du sol, reliées par des ponts de lumière. Ici, on étudie la magie de la Forêt de l'Éveil.",
+    "marchand": "Maître Orphéus l'Enchanteur",
+    "marche": {
+      "objets": {
+        "potion_mana": {
+          "prix": 100,
+          "poids": 25,
+          "stock": [
+            2,
+            4
+          ]
+        },
+        "potion_royale": {
+          "prix": 390,
+          "poids": 10,
+          "stock": [
+            1,
+            2
+          ]
+        },
+        "potion_seve": {
+          "prix": 75,
+          "poids": 12,
+          "stock": [
+            1,
+            3
+          ]
+        },
+        "pierre_eau": {
+          "prix": 160,
+          "poids": 1.5,
+          "stock": [
+            1,
+            1
+          ]
+        },
+        "pierre_foret": {
+          "prix": 160,
+          "poids": 1.5,
+          "stock": [
+            1,
+            1
+          ]
+        },
+        "pierre_air": {
+          "prix": 160,
+          "poids": 1.5,
+          "stock": [
+            1,
+            1
+          ]
+        },
+        "seve_ancienne": {
+          "prix": 55,
+          "poids": 8,
+          "stock": [
+            1,
+            2
+          ]
+        },
+        "fleur_de_lune": {
+          "prix": 45,
+          "poids": 8,
+          "stock": [
+            1,
+            2
+          ]
+        },
+        "boule_guerison": {
+          "prix": 20,
+          "poids": 10,
+          "stock": [
+            2,
+            3
+          ]
+        },
+        "parchemin_crochets_venin": {
+          "prix": 600,
+          "poids": 3,
+          "stock": [
+            1,
+            1
+          ]
+        },
+        "parchemin_etreinte_racines": {
+          "prix": 1050,
+          "poids": 2,
+          "stock": [
+            1,
+            1
+          ]
+        },
+        "elixir_lunaire": {
+          "prix": 900,
+          "poids": 2,
+          "stock": [
+            1,
+            1
+          ]
+        }
+      }
+    },
+    "bibliotheque": true,
+    "quetes": [
+      {
+        "id": "m_serpents",
+        "nom": "🟡 Les serpents du canal",
+        "niveau": 14,
+        "quotidienne": true,
+        "etapes": [
+          {
+            "type": "tuer",
+            "mob": "serpent",
+            "nombre": 10
+          }
+        ],
+        "recompense": {
+          "xp": 500,
+          "or": 120,
+          "objets": {
+            "potion_mana": 2
+          }
+        }
+      },
+      {
+        "id": "m_ingredients",
+        "nom": "🟠 Ingrédients de laboratoire",
+        "niveau": 25,
+        "quotidienne": true,
+        "etapes": [
+          {
+            "type": "rapporter",
+            "objets": {
+              "ecaille_serpent": 5,
+              "seve_ancienne": 2
+            }
+          }
+        ],
+        "recompense": {
+          "xp": 900,
+          "or": 200,
+          "objets": {
+            "potion_seve": 1
+          }
+        }
+      },
+      {
+        "id": "m_arbres",
+        "nom": "🟠 La forêt qui marche",
+        "niveau": 32,
+        "quotidienne": true,
+        "etapes": [
+          {
+            "type": "tuer",
+            "mob": "arbre_vivant",
+            "nombre": 6
+          }
+        ],
+        "recompense": {
+          "xp": 1800,
+          "or": 300,
+          "objets": {
+            "bois_vivant": 2
+          }
+        }
+      }
+    ]
+  },
+  "village_oublie": {
+    "nom": "🌙 Le Village Oublié",
+    "description": "Un village silencieux, caché dans une brume argentée. Des lapins blancs aux yeux rouges observent les visiteurs.",
+    "marchand": "La Vieille Morgane",
+    "marche": {
+      "objets": {
+        "potion_royale": {
+          "prix": 360,
+          "poids": 20,
+          "stock": [
+            1,
+            2
+          ]
+        },
+        "elixir_lunaire": {
+          "prix": 900,
+          "poids": 12,
+          "stock": [
+            1,
+            1
+          ]
+        },
+        "fleur_de_lune": {
+          "prix": 40,
+          "poids": 18,
+          "stock": [
+            2,
+            3
+          ]
+        },
+        "gelee_royale": {
+          "prix": 45,
+          "poids": 10,
+          "stock": [
+            1,
+            2
+          ]
+        },
+        "tete_guepe": {
+          "prix": 70,
+          "poids": 8,
+          "stock": [
+            1,
+            1
+          ]
+        },
+        "seve_ancienne": {
+          "prix": 55,
+          "poids": 12,
+          "stock": [
+            1,
+            2
+          ]
+        },
+        "sac_mystere": {
+          "prix": 500,
+          "poids": 10,
+          "stock": [
+            1,
+            2
+          ]
+        },
+        "grand_noyau_royal": {
+          "prix": 220,
+          "poids": 4,
+          "stock": [
+            1,
+            1
+          ]
+        },
+        "gelee_imperiale": {
+          "prix": 380,
+          "poids": 2,
+          "stock": [
+            1,
+            1
+          ]
+        },
+        "parchemin_eclat_gelee": {
+          "prix": 1800,
+          "poids": 2,
+          "stock": [
+            1,
+            1
+          ]
+        }
+      }
+    },
+    "quetes": [
+      {
+        "id": "vo_gardiens",
+        "nom": "🔴 Les gardiens de la brume",
+        "niveau": 5,
+        "quotidienne": true,
+        "etapes": [
+          {
+            "type": "tuer",
+            "mob": "vorpalin",
+            "rare": true,
+            "nombre": 10
+          }
+        ],
+        "recompense": {
+          "xp": 1500,
+          "or": 400,
+          "objets": {
+            "elixir_lunaire": 1
+          }
+        }
+      },
+      {
+        "id": "vo_secret_lame",
+        "nom": "🔒 La Lame qui Tranche le Destin",
+        "niveau": 1,
+        "secret": true,
+        "condition_objet": "couteau_vorpalin_casse",
+        "intro": "Morgane remarque le couteau : « Cette lame... je pensais qu'elle avait disparu à jamais. »",
+        "etapes": [
+          {
+            "type": "tuer",
+            "mob": "vorpalin",
+            "nombre": 100,
+            "texte": "Le souvenir de la lame"
+          },
+          {
+            "type": "rapporter",
+            "objets": {
+              "griffe_loup": 20,
+              "pelage_loup": 10
+            },
+            "texte": "Le sang de la meute"
+          },
+          {
+            "type": "rapporter",
+            "objets": {
+              "dard_venimeux": 15,
+              "tete_guepe": 5
+            },
+            "texte": "Le venin ancien"
+          },
+          {
+            "type": "rapporter",
+            "objets": {
+              "couronne_or": 3
+            },
+            "texte": "L'or des rois"
+          }
+        ],
+        "consomme": {
+          "couteau_vorpalin_casse": 1
+        },
+        "recompense": {
+          "xp": 10000,
+          "or": 2000,
+          "objets": {
+            "couteau_vorpalin": 1
+          },
+          "titre": "Porteur du Couteau Vorpalin"
+        }
+      }
+    ],
+    "bibliotheque": true
+  }
+}

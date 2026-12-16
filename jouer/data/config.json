@@ -1,0 +1,599 @@
+{
+ "_info": "Réglages généraux du RPG. Tu peux modifier les valeurs puis redémarrer le bot.",
+ "multiplicateur_argent": 10,
+ "_multiplicateur_argent": "Le RPG utilise l'argent ($) du bot économie. Tous les prix et gains en or des fiches sont multipliés par ce nombre (ex. : potion à 30 or = 300 $).",
+ "niveau_max": 75,
+ "xp_formule": {
+  "a": 2,
+  "b": 10,
+  "_info": "XP pour passer du niveau n au niveau n+1 = a × n² + b × n"
+ },
+ "joueur_depart": {
+  "hp": 30,
+  "mp": 10,
+  "atk": 3,
+  "matk": 3
+ },
+ "gain_par_niveau": {
+  "hp": 3,
+  "mp": 1,
+  "points_stats": 1,
+  "points_competence": 1
+ },
+ "stats": {
+  "FOR": {
+   "atk": 1
+  },
+  "VIT": {
+   "hp": 4
+  },
+  "INT": {
+   "matk": 1,
+   "mp": 2
+  },
+  "AGI": {
+   "crit": 1,
+   "esquive": 1
+  },
+  "END": {
+   "def": 1,
+   "res_par_2": 1
+  }
+ },
+ "crit_base": 5,
+ "crit_mult": 1.5,
+ "esquive_max": 40,
+ "reduction_par_def": 2,
+ "reduction_max": 60,
+ "toucher_joueur": 95,
+ "toucher_mob": 90,
+ "fuite": {
+  "base": 50,
+  "par_agi": 2,
+  "max": 90,
+  "malus_rapide": 20
+ },
+ "defendre": {
+  "reduction": 50,
+  "mp": 2
+ },
+ "inactivite_combat_minutes": 3,
+ "_inactivite_combat_minutes": "Sans action pendant ce temps : le joueur fuit automatiquement (contre un boss : KO).",
+ "expedition": {
+  "delai_premier_evenement_secondes": [
+   10,
+   30
+  ],
+  "delai_evenement_secondes": [
+   30,
+   120
+  ],
+  "_delais": "Temps aléatoire (min, max) entre deux événements. Le minuteur s'arrête pendant un combat ou un choix.",
+  "temps_choix_secondes": 120,
+  "_temps_choix_secondes": "Village ou boss : sans réponse, le joueur continue sa route (ou se cache du boss).",
+  "fermer_fil_apres_secondes": 120,
+  "chances": {
+   "combat": 73,
+   "cueillette": 11,
+   "village": 8,
+   "riviere": 8
+  },
+  "_chances": "Chance de chaque type d'événement (en %). riviere = pierres précieuses ou serpent (réglages dans zones.json).",
+  "chance_rare_firstia": 3,
+  "chance_rare_village": 6,
+  "ecart_mobs": 2,
+  "_ecart_mobs": "Dans une zone, un mob n'apparaît que si son niveau ≤ niveau du joueur + ecart_mobs (sinon le plus faible de la zone).",
+  "protection_ecart_niveau": 10,
+  "boss_kills_requis": 30,
+  "boss_chance": 2,
+  "boss_rare_chance": 5
+ },
+ "sac_a_dos": {
+  "_info": "Remplace les 15 minutes : l'expédition continue jusqu'à ce que le sac soit plein (ou que le joueur rentre). Chaque objet = 1 place (l'argent ne prend pas de place). niveaux = améliorations avec /sac (or × multiplicateur_argent). Monde 1 : 3 améliorations.",
+  "places_base": 20,
+  "niveaux": [
+   {
+    "nom": "Sac en cuir de lapin",
+    "places": 30,
+    "or": 300,
+    "objets": {
+     "pelage_lapin": 10,
+     "boule_slime": 10,
+     "patte_lapin": 5
+    }
+   },
+   {
+    "nom": "Sac renforcé d'écailles",
+    "places": 40,
+    "or": 1000,
+    "objets": {
+     "ecaille_serpent": 10,
+     "pelage_loup": 6,
+     "griffe_loup": 6
+    }
+   },
+   {
+    "nom": "Sac de l'aventurier",
+    "places": 55,
+    "or": 3000,
+    "objets": {
+     "bois_vivant": 8,
+     "seve_ancienne": 4,
+     "tete_guepe": 3,
+     "gelee_royale": 2
+    }
+   }
+  ],
+  "rentrer_si_inactif": true,
+  "_rentrer_si_inactif": "Si le joueur ne joue pas un combat (fuite automatique), l'expédition s'arrête et il rentre avec son butin (évite les expéditions infinies)."
+ },
+ "regeneration": {
+  "firstia": {
+   "pourcent": 10,
+   "minutes": 6
+  },
+  "village": {
+   "pourcent": 10,
+   "minutes": 12
+  }
+ },
+ "ko": {
+  "perte_loot": 75,
+  "frais_par_niveau": 15,
+  "hp_retour": 10
+ },
+ "hopital_express_par_niveau": 5,
+ "xp_ecart": {
+  "bonus_par_niveau": 10,
+  "bonus_max": 50,
+  "malus_50_ecart": 15,
+  "zero_ecart": 25
+ },
+ "premier_kill_boss_mult": 2,
+ "amelioration": {
+  "max": 5,
+  "niveaux": [
+   {
+    "or": 20,
+    "objets": {
+     "noyau_slime": 1
+    },
+    "reussite": 100
+   },
+   {
+    "or": 40,
+    "objets": {
+     "noyau_slime": 2
+    },
+    "reussite": 90
+   },
+   {
+    "or": 80,
+    "objets": {
+     "grand_noyau_royal": 1
+    },
+    "reussite": 75
+   },
+   {
+    "or": 150,
+    "objets": {
+     "gelee_imperiale": 1
+    },
+    "reussite": 60
+   },
+   {
+    "or": 300,
+    "objets": {
+     "gelee_imperiale": 2
+    },
+    "reussite": 40
+   }
+  ]
+ },
+ "quetes_max_firstia": 3,
+ "marche": {
+  "nb_objets": 5,
+  "heure_restock": 1,
+  "_info": "Chaque village propose nb_objets objets par jour, tirés dans sa liste (villages.json → marche). Nouveau stock chaque jour à heure_restock heure (heure de Paris)."
+ },
+ "grimoire": {
+  "prix_changement": 1000,
+  "_prix_changement": "Prix (en or, × multiplicateur_argent = 10 000 $) pour REMPLACER un sort déjà placé dans le grimoire. Placer un sort dans un emplacement vide est gratuit. Seulement dans les villages avec \"bibliotheque\": true (villages.json)."
+ },
+ "pnj": {
+  "vol_or_pct": 5,
+  "vol_or_max": 300,
+  "vol_objets_max": 3,
+  "_vol": "Pickpocket : vole vol_or_pct % de ton argent (au maximum vol_or_max or = 3 000 $), ou jusqu'à vol_objets_max objets d'un même tas. Les Voleurs ne se font jamais voler."
+ },
+ "rangs": [
+  {
+   "niveau": 1,
+   "nom": "🌱 Novice"
+  },
+  {
+   "niveau": 15,
+   "nom": "🗡️ Aventurier"
+  },
+  {
+   "niveau": 30,
+   "nom": "🛡️ Vétéran"
+  },
+  {
+   "niveau": 45,
+   "nom": "⚔️ Champion"
+  },
+  {
+   "niveau": 60,
+   "nom": "👑 Héros"
+  },
+  {
+   "niveau": 75,
+   "nom": "🌟 Légende"
+  }
+ ],
+ "paliers": {
+  "classe": 10,
+  "accessoire_1": 20,
+  "accessoire_2": 60
+ },
+ "noel": {
+  "_info": "Event de Noël. Actif entre 'debut' (inclus) et 'fin' (exclu), dates de Paris. actif:false le coupe tout de suite. Après la fin, les Flocons restants sont échangés contre des $ (conversion_fin $ par flocon).",
+  "actif": true,
+  "debut": "2026-12-01",
+  "fin": "2027-01-01",
+  "flocons": {
+   "_info": "Flocons gagnés par victoire : 1 + niveau du mob / 10, ×mult_noel pour un mob de Noël, ×mult_rare si rare, 'boss' pour un boss.",
+   "mult_noel": 3,
+   "mult_rare": 2,
+   "boss": 30
+  },
+  "conversion_fin": 20,
+  "mobs": {
+   "_info": "Mobs de Noël ajoutés aux zones (poids) pendant l'event.",
+   "plaine": {
+    "bonhomme_neige": 18
+   },
+   "rives": {
+    "lutin_voleur": 18
+   },
+   "bois": {
+    "renne_enrage": 15,
+    "lutin_voleur": 8
+   },
+   "coeur": {
+    "golem_glace": 18
+   }
+  },
+  "cadeau": {
+   "_info": "Événement « Cadeau perdu » (chance en %, prise sur les combats). Le cadeau s'ouvre au retour d'expédition.",
+   "chance": 6,
+   "contenu": [
+    {
+     "type": "flocons",
+     "min": 5,
+     "max": 15,
+     "poids": 40
+    },
+    {
+     "type": "or",
+     "min": 20,
+     "max": 60,
+     "poids": 25
+    },
+    {
+     "type": "objet",
+     "objet": "potion_soin",
+     "min": 1,
+     "max": 2,
+     "poids": 10
+    },
+    {
+     "type": "objet",
+     "objet": "chocolat_chaud",
+     "min": 1,
+     "max": 1,
+     "poids": 8
+    },
+    {
+     "type": "objet",
+     "objet": "pain_epices",
+     "min": 1,
+     "max": 1,
+     "poids": 6
+    },
+    {
+     "type": "pierre",
+     "min": 1,
+     "max": 1,
+     "poids": 6
+    },
+    {
+     "type": "objet",
+     "objet": "sac_mystere_noel",
+     "min": 1,
+     "max": 1,
+     "poids": 4
+    },
+    {
+     "type": "objet",
+     "objet": "plan_forge_noel",
+     "min": 1,
+     "max": 1,
+     "poids": 1
+    }
+   ]
+  },
+  "krampus": {
+   "_info": "Le Krampus des Glaces apparaît après 'kills_requis' victoires contre des mobs de Noël, à partir du niveau 'niveau_min' (chance par événement, %). Variante rare : Krampus Doré.",
+   "boss": "krampus",
+   "boss_rare": "krampus_dore",
+   "kills_requis": 50,
+   "niveau_min": 30,
+   "chance": 3,
+   "rare_chance": 10,
+   "titre": "Chasseur de Krampus"
+  },
+  "boss_mondial": {
+   "_info": "Boss mondial : chaque victoire pendant l'event lui retire les HP max du mob vaincu. Quand il tombe, tous ceux qui ont fait au moins 'min_contribution' dégâts reçoivent la récompense.",
+   "nom": "👹 Le Grand Krampus",
+   "hp": 150000,
+   "min_contribution": 300,
+   "recompense": {
+    "flocons": 150,
+    "objets": {
+     "sac_mystere_noel": 1,
+     "chocolat_chaud": 3
+    },
+    "titre": "Tombeur du Grand Krampus"
+   }
+  },
+  "marche": {
+   "_info": "Marché de Noël à Firstia : payé en Flocons. nb_objets par jour (même restock que les marchands). prix en flocons.",
+   "nb_objets": 5,
+   "objets": {
+    "chocolat_chaud": {
+     "prix": 15,
+     "poids": 3,
+     "stock": [
+      2,
+      4
+     ]
+    },
+    "pain_epices": {
+     "prix": 20,
+     "poids": 3,
+     "stock": [
+      1,
+      3
+     ]
+    },
+    "fleches_glace": {
+     "prix": 25,
+     "poids": 2,
+     "stock": [
+      1,
+      2
+     ]
+    },
+    "potion_soin": {
+     "prix": 12,
+     "poids": 2,
+     "stock": [
+      2,
+      3
+     ]
+    },
+    "boule_neige_eternelle": {
+     "prix": 8,
+     "poids": 2,
+     "stock": [
+      3,
+      5
+     ]
+    },
+    "clochette_lutin": {
+     "prix": 15,
+     "poids": 1.5,
+     "stock": [
+      2,
+      3
+     ]
+    },
+    "bois_de_renne": {
+     "prix": 30,
+     "poids": 1,
+     "stock": [
+      1,
+      2
+     ]
+    },
+    "coeur_de_glace": {
+     "prix": 40,
+     "poids": 1,
+     "stock": [
+      1,
+      2
+     ]
+    },
+    "sac_mystere_noel": {
+     "prix": 120,
+     "poids": 1,
+     "stock": [
+      1,
+      1
+     ]
+    },
+    "plan_forge_noel": {
+     "prix": 200,
+     "poids": 0.7,
+     "stock": [
+      1,
+      1
+     ]
+    },
+    "pierre_eau": {
+     "prix": 90,
+     "poids": 0.5,
+     "stock": [
+      1,
+      1
+     ]
+    },
+    "pierre_foret": {
+     "prix": 90,
+     "poids": 0.5,
+     "stock": [
+      1,
+      1
+     ]
+    },
+    "pierre_air": {
+     "prix": 90,
+     "poids": 0.5,
+     "stock": [
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "avent": {
+   "_info": "Calendrier de l'Avent (/avent) : une case par jour du 1er au 24 décembre. Une case ratée ne peut plus s'ouvrir, sauf les cases des jours <= 'rattrapage_jusqu_au', qu'on peut ouvrir jusqu'à cette date (lancement de l'event). 'or' en or (×10 = $). serie_complete : les 24 cases ouvertes.",
+   "rattrapage_jusqu_au": "2026-12-04",
+   "cases": [
+    {
+     "flocons": 20
+    },
+    {
+     "objets": {
+      "potion_soin": 3
+     }
+    },
+    {
+     "or": 100
+    },
+    {
+     "objets": {
+      "chocolat_chaud": 2
+     }
+    },
+    {
+     "flocons": 40
+    },
+    {
+     "objets": {
+      "pain_epices": 2
+     }
+    },
+    {
+     "objets": {
+      "sac_mystere": 1
+     }
+    },
+    {
+     "or": 200
+    },
+    {
+     "objets": {
+      "fleches_glace": 2,
+      "potion_mana": 2
+     }
+    },
+    {
+     "flocons": 60
+    },
+    {
+     "objets": {
+      "potion_royale": 1
+     }
+    },
+    {
+     "objets": {
+      "cadeau_perdu": 2
+     }
+    },
+    {
+     "or": 300
+    },
+    {
+     "objets": {
+      "pierre_eau": 1,
+      "pierre_foret": 1,
+      "pierre_air": 1
+     }
+    },
+    {
+     "flocons": 80
+    },
+    {
+     "objets": {
+      "elixir_lunaire": 1
+     }
+    },
+    {
+     "objets": {
+      "sac_mystere_noel": 1
+     }
+    },
+    {
+     "or": 500
+    },
+    {
+     "objets": {
+      "plan_forge_noel": 1
+     }
+    },
+    {
+     "flocons": 120
+    },
+    {
+     "objets": {
+      "chocolat_chaud": 3,
+      "pain_epices": 3
+     }
+    },
+    {
+     "objets": {
+      "sac_mystere_noel": 2
+     }
+    },
+    {
+     "or": 1000
+    },
+    {
+     "flocons": 200,
+     "objets": {
+      "hotte_pere_hiver": 1
+     }
+    }
+   ],
+   "serie_complete": {
+    "objets": {
+     "couteau_vorpalin": 1
+    },
+    "titre": "Gardien de l'Avent",
+    "si_deja": {
+     "or": 5000
+    }
+   }
+  },
+  "bonus": [
+   {
+    "debut": "2026-12-24T00:00",
+    "fin": "2026-12-26T00:00",
+    "type": "xp",
+    "mult": 2,
+    "nom": "XP ×2 pour Noël"
+   },
+   {
+    "debut": "2026-12-24T18:00",
+    "fin": "2026-12-25T06:00",
+    "type": "loot",
+    "mult": 2,
+    "nom": "Loot ×2 pour le réveillon"
+   }
+  ],
+  "_bonus": "Bonus automatiques (heure de Paris), comme /rpg-admin evenement : type xp, or, loot ou rare."
+ }
+}

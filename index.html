@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Forêt de l'Éveil — RPG pour Android</title>
+<meta name="description" content="Forêt de l'Éveil : un RPG gratuit pour Android. Explore 7 villages, combats des monstres, forge tes armes et affronte le Roi Slime.">
+<meta property="og:title" content="🌲 Forêt de l'Éveil — RPG pour Android">
+<meta property="og:description" content="Explore, combats, forge tes armes et affronte le Roi Slime. Gratuit.">
+<meta property="og:image" content="captures/village.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌲</text></svg>">
+<style>
+:root{--fond:#0f1a12;--carte:#17261a;--bord:#3a5a32;--or:#e8b84a;--or2:#c8902a;--texte:#eef3e6;--doux:#a8b8a0;--vert:#3f8a4a}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(ellipse at 50% -10%,#2a4a2c 0,var(--fond) 60%) fixed;color:var(--texte);line-height:1.5}
+main{max-width:760px;margin:0 auto;padding:28px 18px 60px}
+header{text-align:center;padding:18px 0 8px}
+.logo{font-size:64px;line-height:1;filter:drop-shadow(0 6px 14px #0008)}
+h1{font-size:clamp(30px,7vw,44px);margin:10px 0 4px;letter-spacing:.5px;text-shadow:0 3px 0 #0006}
+.sous{color:var(--doux);margin:0 0 22px;font-size:17px}
+.telecharger{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;max-width:420px;margin:0 auto;padding:18px 22px;border-radius:16px;border:3px solid #ffe08a;background:linear-gradient(#f0c45a,var(--or2));color:#2a1a06;font-size:21px;font-weight:800;text-decoration:none;box-shadow:0 6px 0 #7a5418,0 12px 28px #0007;transition:transform .08s}
+.telecharger:active{transform:translateY(4px);box-shadow:0 2px 0 #7a5418,0 6px 16px #0007}
+.telecharger small{display:block;font-size:13px;font-weight:600;opacity:.8}
+.info{text-align:center;color:var(--doux);font-size:14px;margin:12px 0 0}
+.jouer{display:block;text-align:center;margin:14px auto 0;color:var(--or);font-weight:700;text-decoration:none}
+.jouer:hover{text-decoration:underline}
+section{background:var(--carte);border:2px solid var(--bord);border-radius:16px;padding:18px 20px;margin:22px 0;box-shadow:0 8px 22px #0005}
+h2{margin:0 0 12px;font-size:21px}
+ol{margin:0;padding-left:22px}ol li{margin:8px 0}
+.galerie{display:grid;gap:10px}
+.galerie img{width:100%;border-radius:10px;border:2px solid var(--bord);display:block}
+.liste{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:0;padding:0;list-style:none}
+.liste li{background:#0f1a12;border:1px solid var(--bord);border-radius:10px;padding:10px 12px;font-size:15px}
+.note{font-size:14px;color:var(--doux)}
+b.or{color:var(--or)}
+footer{text-align:center;color:var(--doux);font-size:13px;margin-top:30px}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="logo">🌲</div>
+    <h1>Forêt de l'Éveil</h1>
+    <p class="sous">Un RPG gratuit pour Android : explore, combats, forge tes armes et affronte le Roi Slime.</p>
+    <a class="telecharger" href="https://github.com/jouandonlilian-beep/foret-de-l-eveil/releases/latest/download/Foret-de-l-Eveil.apk">📥 <span>Télécharger pour Android<small>Fichier APK · environ 7 Mo</small></span></a>
+    <p class="info" id="version">Toujours la dernière version</p>
+    <a class="jouer" href="jouer/">🎮 Pas d'Android ? Joue dans le navigateur ▸</a>
+  </header>
+
+  <section>
+    <h2>📲 Installer le jeu</h2>
+    <ol>
+      <li>Appuie sur <b class="or">Télécharger pour Android</b>.</li>
+      <li>Ouvre le fichier <b>Foret-de-l-Eveil.apk</b> (dans tes notifications ou dans « Téléchargements »).</li>
+      <li>Si Android demande d'<b>autoriser l'installation d'applis inconnues</b>, accepte pour ton navigateur ou ton gestionnaire de fichiers, puis reviens en arrière.</li>
+      <li>Si Play Protect affiche un avertissement, appuie sur <b>Plus de détails → Installer quand même</b> : le jeu ne vient pas du Play Store, c'est normal.</li>
+      <li>Appuie sur <b>Installer</b>, puis tourne ton téléphone à l'horizontale. C'est parti !</li>
+    </ol>
+    <p class="note">🔄 Pour une nouvelle version, retélécharge le fichier sur cette page et installe-le par-dessus : ta sauvegarde est gardée.</p>
+  </section>
+
+  <section>
+    <h2>🖼️ Aperçu</h2>
+    <div class="galerie">
+      <img src="captures/village.jpg" alt="Le village de Firstia" loading="lazy">
+      <img src="captures/combat.jpg" alt="Combat contre une meute de loups" loading="lazy">
+      <img src="captures/magiciens.jpg" alt="La Ville des Magiciens" loading="lazy">
+    </div>
+  </section>
+
+  <section>
+    <h2>⚔️ Dans le jeu</h2>
+    <ul class="liste">
+      <li>🗺️ 7 villages et 4 zones sauvages</li>
+      <li>🎓 5 classes, 15 armes chacune</li>
+      <li>🐺 Monstres rares, meutes et boss</li>
+      <li>🔨 Forge, évolutions et améliorations</li>
+      <li>📜 Histoire en 6 chapitres et des dizaines de quêtes</li>
+      <li>🎄 Événement de Noël et calendrier de l'Avent</li>
+      <li>🌙 Jour et nuit, musiques d'ambiance</li>
+      <li>🔱 Un village secret… si tu trouves le lapin blanc</li>
+    </ul>
+  </section>
+
+  <footer>Créé par Lilian · Jeu gratuit, sans publicité</footer>
+</main>
+<script>
+fetch("https://api.github.com/repos/jouandonlilian-beep/foret-de-l-eveil/releases/latest")
+  .then(r => r.ok ? r.json() : null)
+  .then(r => { if (!r) return; const a = (r.assets || []).find(x => x.name.endsWith(".apk")), d = new Date(r.published_at);
+    document.getElementById("version").textContent = `Version ${r.tag_name.replace(/^v/, "")} · ${d.toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" })}${a ? " · " + (a.size / 1048576).toFixed(1).replace(".", ",") + " Mo" : ""}`; })
+  .catch(() => {});
+</script>
+</body>
+</html>

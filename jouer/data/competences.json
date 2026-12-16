@@ -1,0 +1,332 @@
+{
+  "_info": "Compétences des ARMES (bouton ✨ en combat). Une arme donne ses compétences quand le joueur atteint le niveau indiqué dans objets.json. Effets possibles : degats (× ATK), type (physique/magie), element (eau, foret, air, feu...), crit_garanti, crit_bonus, coups (nombre de coups), toutes_cibles, ignore_def (%), poison/saignement/brulure + duree, saignement_chance, etourdir (chance %), malus_atk_mob (%) + duree_malus, soin_pct, regen + duree_regen. charge (× dégâts de la prochaine attaque, sans attaquer ce tour). choc (+X au compteur d'assommage du marteau).",
+  "coup_bouclier": {
+    "nom": "🛡️ Coup de bouclier",
+    "mp": 4,
+    "recharge": 4,
+    "effet": {
+      "degats": 1.2,
+      "type": "physique",
+      "etourdir": 100
+    },
+    "description": "120 % ATK et étourdit l'ennemi : il perd son prochain tour (sauf boss)."
+  },
+  "frappe_tranchante": {
+    "nom": "⚔️ Frappe tranchante",
+    "mp": 5,
+    "recharge": 3,
+    "effet": {
+      "degats": 1.6,
+      "type": "physique",
+      "saignement": 4,
+      "duree": 3
+    },
+    "description": "160 % ATK + saignement (4 dégâts/tour pendant 3 tours)."
+  },
+  "fendoir": {
+    "nom": "🪓 Fendoir",
+    "mp": 7,
+    "recharge": 4,
+    "effet": {
+      "degats": 1.7,
+      "type": "physique",
+      "ignore_def": 30
+    },
+    "description": "170 % ATK en ignorant 30 % de la défense de l'ennemi."
+  },
+  "tir_precis": {
+    "nom": "🎯 Tir précis",
+    "mp": 4,
+    "recharge": 3,
+    "effet": {
+      "degats": 1.2,
+      "type": "physique",
+      "crit_garanti": true
+    },
+    "description": "Coup critique garanti (120 % × 1,5)."
+  },
+  "pluie_fleches": {
+    "nom": "🌧️ Pluie de flèches",
+    "mp": 7,
+    "recharge": 4,
+    "effet": {
+      "degats": 0.9,
+      "type": "physique",
+      "toutes_cibles": true
+    },
+    "description": "90 % ATK sur l'ennemi ET sur tous ses gardes / renforts."
+  },
+  "entaille": {
+    "nom": "🩸 Entaille",
+    "mp": 3,
+    "recharge": 2,
+    "effet": {
+      "degats": 1.2,
+      "type": "physique",
+      "saignement": 3,
+      "duree": 3
+    },
+    "description": "120 % ATK + saignement (3 dégâts/tour pendant 3 tours)."
+  },
+  "lame_empoisonnee": {
+    "nom": "☠️ Lame empoisonnée",
+    "mp": 5,
+    "recharge": 3,
+    "effet": {
+      "degats": 1.3,
+      "type": "physique",
+      "poison": 4,
+      "duree": 3
+    },
+    "description": "130 % ATK + poison garanti (4 dégâts/tour pendant 3 tours)."
+  },
+  "danse_lames": {
+    "nom": "🌀 Danse des lames",
+    "mp": 8,
+    "recharge": 4,
+    "effet": {
+      "degats": 0.7,
+      "type": "physique",
+      "coups": 3,
+      "saignement_chance": 30,
+      "saignement": 3,
+      "duree": 3
+    },
+    "description": "3 coups à 70 % ATK, chacun a 30 % de chance de faire saigner."
+  },
+  "jet_eau": {
+    "nom": "💧 Jet d'eau",
+    "mp": 5,
+    "recharge": 2,
+    "effet": {
+      "degats": 1.6,
+      "type": "magie",
+      "element": "eau"
+    },
+    "description": "Sort d'eau : 160 % ATK magique."
+  },
+  "pluie_apaisante": {
+    "nom": "🌦️ Pluie apaisante",
+    "mp": 6,
+    "recharge": 4,
+    "effet": {
+      "soin_pct": 15
+    },
+    "description": "Soin : 15 % de tes HP max (+ bonus de soin)."
+  },
+  "lianes": {
+    "nom": "🌿 Lianes",
+    "mp": 7,
+    "recharge": 3,
+    "effet": {
+      "degats": 1.5,
+      "type": "magie",
+      "element": "foret",
+      "malus_atk_mob": 30,
+      "duree_malus": 2
+    },
+    "description": "Sort de forêt : 150 % ATK magique, l'ennemi est ligoté (-30 % ATK pendant 2 tours)."
+  },
+  "seve_guerisseuse": {
+    "nom": "🍃 Sève guérisseuse",
+    "mp": 7,
+    "recharge": 4,
+    "effet": {
+      "soin_pct": 10,
+      "regen": 3,
+      "duree_regen": 3
+    },
+    "description": "Soin : 10 % de tes HP max, puis +3 HP par tour pendant 3 tours."
+  },
+  "lame_vent": {
+    "nom": "🌪️ Lame de vent",
+    "mp": 8,
+    "recharge": 3,
+    "effet": {
+      "degats": 1.9,
+      "type": "magie",
+      "element": "air",
+      "crit_bonus": 20
+    },
+    "description": "Sort d'air : 190 % ATK magique, +20 % de chance de critique."
+  },
+  "bourrasque": {
+    "nom": "💨 Bourrasque",
+    "mp": 8,
+    "recharge": 4,
+    "effet": {
+      "degats": 1.2,
+      "type": "magie",
+      "element": "air",
+      "etourdir": 35
+    },
+    "description": "Sort d'air : 120 % ATK magique, 35 % de chance d'étourdir l'ennemi."
+  },
+  "frappe_chargee": {
+    "nom": "⚡ Charge",
+    "mp": 3,
+    "recharge": 3,
+    "effet": {
+      "charge": 2.5
+    },
+    "description": "Tu concentres ta force ce tour (pas d'attaque) : ta prochaine attaque fait ×2,5 dégâts."
+  },
+  "tourbillon": {
+    "nom": "🌀 Tourbillon",
+    "mp": 7,
+    "recharge": 4,
+    "effet": {
+      "degats": 1.1,
+      "type": "physique",
+      "toutes_cibles": true
+    },
+    "description": "110 % ATK sur l'ennemi ET sur tous ses gardes / renforts."
+  },
+  "coup_ascendant": {
+    "nom": "⬆️ Coup ascendant",
+    "mp": 4,
+    "recharge": 3,
+    "effet": {
+      "degats": 1.5,
+      "type": "physique",
+      "etourdir": 50,
+      "choc": 2
+    },
+    "description": "150 % ATK, 50 % de chance d'étourdir et +2 de choc."
+  },
+  "seisme": {
+    "nom": "🌋 Séisme",
+    "mp": 8,
+    "recharge": 4,
+    "effet": {
+      "degats": 1.0,
+      "type": "physique",
+      "toutes_cibles": true,
+      "etourdir": 30
+    },
+    "description": "100 % ATK sur tous les ennemis, 30 % de chance d'étourdir."
+  },
+  "tir_venin": {
+    "nom": "☠️ Tir venimeux",
+    "mp": 5,
+    "recharge": 3,
+    "effet": {
+      "degats": 1.3,
+      "type": "physique",
+      "poison": 4,
+      "duree": 3
+    },
+    "description": "130 % ATK + poison (4 dégâts/tour pendant 3 tours)."
+  },
+  "tir_dechirant": {
+    "nom": "🩸 Tir déchirant",
+    "mp": 5,
+    "recharge": 3,
+    "effet": {
+      "degats": 1.3,
+      "type": "physique",
+      "saignement": 4,
+      "duree": 3
+    },
+    "description": "130 % ATK + saignement (4 dégâts/tour pendant 3 tours)."
+  },
+  "tir_seve": {
+    "nom": "🌿 Tir de sève",
+    "mp": 6,
+    "recharge": 4,
+    "effet": {
+      "degats": 1.3,
+      "type": "physique",
+      "element": "foret",
+      "regen": 3,
+      "duree_regen": 3
+    },
+    "description": "130 % ATK (forêt) et tu récupères 3 HP/tour pendant 3 tours."
+  },
+  "tir_perforant": {
+    "nom": "🎯 Tir perforant",
+    "mp": 5,
+    "recharge": 3,
+    "effet": {
+      "degats": 1.6,
+      "type": "physique",
+      "ignore_def": 50
+    },
+    "description": "160 % ATK en ignorant 50 % de la défense."
+  },
+  "rafale": {
+    "nom": "💥 Rafale",
+    "mp": 8,
+    "recharge": 4,
+    "effet": {
+      "degats": 0.6,
+      "type": "physique",
+      "coups": 3
+    },
+    "description": "3 carreaux à 60 % ATK."
+  },
+  "mode_demon": {
+    "nom": "😈 Mode démon",
+    "mp": 5,
+    "recharge": 5,
+    "effet": {
+      "buff_atk": 30,
+      "duree": 3
+    },
+    "description": "+30 % d'ATK pendant 3 tours (prend ton tour)."
+  },
+  "coup_sournois": {
+    "nom": "🌑 Coup sournois",
+    "mp": 4,
+    "recharge": 3,
+    "effet": {
+      "degats": 1.4,
+      "type": "physique",
+      "crit_garanti": true
+    },
+    "description": "140 % ATK, coup critique garanti."
+  },
+  "assassinat": {
+    "nom": "💀 Assassinat",
+    "mp": 8,
+    "recharge": 4,
+    "effet": {
+      "degats": 2.0,
+      "type": "physique",
+      "crit_bonus": 30
+    },
+    "description": "200 % ATK et +30 % de chance de critique."
+  },
+  "frappe_benie": {
+    "nom": "✨ Frappe bénie",
+    "mp": 4,
+    "recharge": 3,
+    "effet": {
+      "degats": 1.3,
+      "type": "physique",
+      "soin_pct": 8
+    },
+    "description": "130 % ATK et tu récupères 8 % de tes HP max."
+  },
+  "boule_mana": {
+    "nom": "🔵 Boule de mana",
+    "mp": 3,
+    "recharge": 2,
+    "effet": {
+      "degats": 1.4,
+      "type": "magie"
+    },
+    "description": "140 % ATK magique."
+  },
+  "surcharge": {
+    "nom": "⚡ Surcharge",
+    "mp": 10,
+    "recharge": 4,
+    "effet": {
+      "degats": 2.2,
+      "type": "magie",
+      "crit_bonus": 10
+    },
+    "description": "220 % ATK magique (+10 % critique)."
+  }
+}

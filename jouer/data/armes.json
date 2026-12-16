@@ -1,0 +1,190 @@
+{
+  "_info": "Types d'armes (style Monster Hunter). passif : crit_mult (dégâts des critiques), choc (marteau : assomme après X coups), crit_bonus, fleches (peut tirer des flèches), ignore_def (%), coups (coups par attaque), vol_vie (% des dégâts rendus en HP), int_vers_atk (chaque point d'INT donne aussi de l'ATK, comme pour l'ATK magique). tranchant : l'arme s'émousse (1 point par coup), à aiguiser en combat.",
+  "types": {
+    "epee_bouclier": {
+      "nom": "Épée et bouclier",
+      "emoji": "🛡️",
+      "classes": [
+        "guerrier"
+      ],
+      "description": "Équilibrée : bloque les coups avec le bouclier.",
+      "tranchant": true,
+      "passif": {}
+    },
+    "grande_epee": {
+      "nom": "Grande épée",
+      "emoji": "🗡️",
+      "classes": [
+        "guerrier"
+      ],
+      "description": "Lente et dévastatrice : ses critiques font ×2. Technique : charger un coup énorme.",
+      "tranchant": true,
+      "passif": {
+        "crit_mult": 2.0
+      }
+    },
+    "marteau": {
+      "nom": "Marteau",
+      "emoji": "🔨",
+      "classes": [
+        "guerrier"
+      ],
+      "description": "Chaque coup sonne l'ennemi : au bout de quelques coups, il est assommé (même les boss, en 7 coups).",
+      "tranchant": true,
+      "passif": {
+        "choc": {
+          "seuil": 4,
+          "seuil_boss": 7
+        }
+      }
+    },
+    "arc": {
+      "nom": "Arc",
+      "emoji": "🏹",
+      "classes": [
+        "archer"
+      ],
+      "description": "Rapide et précis (+5 % critique). Utilise les flèches.",
+      "tranchant": false,
+      "passif": {
+        "crit_bonus": 5,
+        "fleches": true
+      }
+    },
+    "arbalete": {
+      "nom": "Arbalète",
+      "emoji": "🎯",
+      "classes": [
+        "archer"
+      ],
+      "description": "Lourde : ses carreaux ignorent 20 % de la défense. Utilise les flèches.",
+      "tranchant": false,
+      "passif": {
+        "ignore_def": 20,
+        "fleches": true
+      }
+    },
+    "doubles_lames": {
+      "nom": "Doubles lames",
+      "emoji": "⚔️",
+      "classes": [
+        "voleur"
+      ],
+      "description": "Frappe 2 fois par attaque (chaque coup peut empoisonner / faire saigner). S'émousse vite.",
+      "tranchant": true,
+      "passif": {
+        "coups": 2
+      }
+    },
+    "dague": {
+      "nom": "Dague",
+      "emoji": "🔪",
+      "classes": [
+        "voleur"
+      ],
+      "description": "Discrète et mortelle : +8 % de critique.",
+      "tranchant": true,
+      "passif": {
+        "crit_bonus": 8
+      }
+    },
+    "masse": {
+      "nom": "Masse",
+      "emoji": "⚒️",
+      "classes": [
+        "pretre"
+      ],
+      "description": "Arme bénie du prêtre : ton INT renforce tes coups et chaque coup rend 10 % des dégâts en HP.",
+      "tranchant": true,
+      "passif": {
+        "vol_vie": 10,
+        "int_vers_atk": 1
+      }
+    },
+    "baton": {
+      "nom": "Bâton",
+      "emoji": "🪄",
+      "classes": [
+        "mage",
+        "pretre"
+      ],
+      "description": "Canalise la magie (attaque magique). Les bâtons de prêtre soignent mieux.",
+      "tranchant": false,
+      "passif": {}
+    },
+    "orbe": {
+      "nom": "Orbe",
+      "emoji": "🔮",
+      "classes": [
+        "mage"
+      ],
+      "description": "Puissance magique brute (+5 % critique), mais pas de soins.",
+      "tranchant": false,
+      "passif": {
+        "crit_bonus": 5
+      }
+    }
+  },
+  "tranchant": {
+    "_info": "Couleurs du tranchant, de la pire à la meilleure. mult = multiplicateur des dégâts physiques. Les points de l'arme (champ tranchant dans objets.json) se vident en commençant par la meilleure couleur.",
+    "couleurs": [
+      {
+        "id": "rouge",
+        "emoji": "🟥",
+        "nom": "Rouge",
+        "mult": 0.5
+      },
+      {
+        "id": "orange",
+        "emoji": "🟧",
+        "nom": "Orange",
+        "mult": 0.75
+      },
+      {
+        "id": "jaune",
+        "emoji": "🟨",
+        "nom": "Jaune",
+        "mult": 0.9
+      },
+      {
+        "id": "vert",
+        "emoji": "🟩",
+        "nom": "Vert",
+        "mult": 1.0
+      },
+      {
+        "id": "bleu",
+        "emoji": "🟦",
+        "nom": "Bleu",
+        "mult": 1.1
+      },
+      {
+        "id": "blanc",
+        "emoji": "⬜",
+        "nom": "Blanc",
+        "mult": 1.2
+      }
+    ]
+  },
+  "conversion": {
+    "epee_bouclier_bois": "epee_bouclier_r1",
+    "epee_ecailles_bouclier": "epee_bouclier_a1",
+    "hache_bouclier": "epee_bouclier_b1",
+    "epee_griffes_bouclier": "epee_bouclier_b2",
+    "hache_vivante_bouclier": "epee_bouclier_c1",
+    "arc_bois": "arc_r1",
+    "arc_crochets": "arc_a1",
+    "arc_bois_precieux": "arc_a2",
+    "arc_bois_vivant": "arc_c1",
+    "arc_dard_guepe": "arc_a3",
+    "dague": "dague_r1",
+    "dague_venimeuse": "dague_a1",
+    "doubles_lames": "doubles_lames_b2",
+    "lames_seve": "doubles_lames_c1",
+    "dague_dard_guepe": "dague_a3",
+    "baton_eau": "baton_r1",
+    "baton_foret": "baton_b1",
+    "baton_air": "baton_b2",
+    "baton_seve": "baton_c1"
+  }
+}

@@ -1,0 +1,1735 @@
+{
+  "_info": "Recettes. 'personnel' = /craft (partout, gratuit). 'forgeron' = /forgeron (Firstia, coûte de l'or en plus). classes (facultatif) = seules ces classes peuvent fabriquer. quete (facultatif) = il faut avoir terminé cette quête pour que le forgeron accepte (ex. le plan de la Carte du Monde).",
+  "personnel": {
+    "petite_potion_soin": {
+      "niveau": 1,
+      "objets": {
+        "herbe_medicinale": 2,
+        "boule_slime": 1
+      }
+    },
+    "potion_soin": {
+      "niveau": 10,
+      "objets": {
+        "boule_guerison": 1,
+        "herbe_medicinale": 2,
+        "champignon": 1
+      }
+    },
+    "potion_mana": {
+      "niveau": 1,
+      "objets": {
+        "noyau_slime": 1,
+        "baie_sauvage": 2
+      }
+    },
+    "tisane_baies": {
+      "niveau": 1,
+      "objets": {
+        "baie_sauvage": 3
+      }
+    },
+    "antidote": {
+      "niveau": 1,
+      "objets": {
+        "champignon": 2,
+        "herbe_medicinale": 1
+      }
+    },
+    "viande_grillee": {
+      "niveau": 1,
+      "objets": {
+        "viande_crue": 1
+      }
+    },
+    "huile_empoisonnee": {
+      "niveau": 10,
+      "objets": {
+        "fiole_poison": 1,
+        "boule_slime": 1
+      }
+    },
+    "potion_royale": {
+      "niveau": 50,
+      "objets": {
+        "gelee_royale": 1,
+        "boule_guerison": 2,
+        "fleur_de_lune": 1
+      }
+    },
+    "fronde_gluante": {
+      "niveau": 1,
+      "objets": {
+        "boule_slime": 3,
+        "noyau_slime": 1
+      }
+    },
+    "capuche_lapin": {
+      "niveau": 5,
+      "objets": {
+        "pelage_lapin": 2
+      }
+    },
+    "bottes_lapin": {
+      "niveau": 5,
+      "objets": {
+        "pelage_lapin": 1,
+        "patte_lapin": 2
+      }
+    },
+    "fleches_normales": {
+      "niveau": 1,
+      "classes": [
+        "archer"
+      ],
+      "objets": {
+        "patte_lapin": 1,
+        "boule_slime": 2
+      }
+    },
+    "fleches_poison": {
+      "niveau": 10,
+      "classes": [
+        "archer"
+      ],
+      "objets": {
+        "fiole_poison": 1,
+        "patte_lapin": 1
+      }
+    },
+    "fleches_feu": {
+      "niveau": 20,
+      "classes": [
+        "archer"
+      ],
+      "objets": {
+        "noyau_slime": 2,
+        "gourdin_bois": 1
+      }
+    },
+    "potion_seve": {
+      "niveau": 32,
+      "objets": {
+        "seve_ancienne": 1,
+        "herbe_medicinale": 2
+      }
+    },
+    "pain_epices": {
+      "niveau": 1,
+      "event": "noel",
+      "objets": {
+        "baie_sauvage": 2,
+        "sucre_orge": 1
+      }
+    },
+    "chocolat_chaud": {
+      "niveau": 5,
+      "event": "noel",
+      "objets": {
+        "boule_neige_eternelle": 2,
+        "herbe_medicinale": 1,
+        "sucre_orge": 1
+      }
+    }
+  },
+  "forgeron": {
+    "epee_bouclier_r1": {
+      "niveau": 10,
+      "classes": [
+        "guerrier"
+      ],
+      "or": 20,
+      "objets": {
+        "boule_slime": 4,
+        "patte_lapin": 3,
+        "pelage_lapin": 1
+      }
+    },
+    "grande_epee_r1": {
+      "niveau": 10,
+      "classes": [
+        "guerrier"
+      ],
+      "or": 20,
+      "objets": {
+        "boule_slime": 4,
+        "patte_lapin": 3,
+        "pelage_lapin": 1
+      }
+    },
+    "marteau_r1": {
+      "niveau": 10,
+      "classes": [
+        "guerrier"
+      ],
+      "or": 20,
+      "objets": {
+        "boule_slime": 4,
+        "patte_lapin": 3,
+        "pelage_lapin": 1
+      }
+    },
+    "arc_r1": {
+      "niveau": 10,
+      "classes": [
+        "archer"
+      ],
+      "or": 20,
+      "objets": {
+        "boule_slime": 4,
+        "patte_lapin": 3,
+        "pelage_lapin": 1
+      }
+    },
+    "arbalete_r1": {
+      "niveau": 10,
+      "classes": [
+        "archer"
+      ],
+      "or": 20,
+      "objets": {
+        "boule_slime": 4,
+        "patte_lapin": 3,
+        "pelage_lapin": 1
+      }
+    },
+    "doubles_lames_r1": {
+      "niveau": 10,
+      "classes": [
+        "voleur"
+      ],
+      "or": 20,
+      "objets": {
+        "boule_slime": 4,
+        "patte_lapin": 3,
+        "pelage_lapin": 1
+      }
+    },
+    "dague_r1": {
+      "niveau": 10,
+      "classes": [
+        "voleur"
+      ],
+      "or": 20,
+      "objets": {
+        "boule_slime": 4,
+        "patte_lapin": 3,
+        "pelage_lapin": 1
+      }
+    },
+    "masse_r1": {
+      "niveau": 10,
+      "classes": [
+        "pretre"
+      ],
+      "or": 20,
+      "objets": {
+        "boule_slime": 4,
+        "patte_lapin": 3,
+        "pelage_lapin": 1
+      }
+    },
+    "baton_r1": {
+      "niveau": 10,
+      "classes": [
+        "mage",
+        "pretre"
+      ],
+      "or": 20,
+      "objets": {
+        "boule_slime": 4,
+        "patte_lapin": 3,
+        "pelage_lapin": 1
+      }
+    },
+    "orbe_r1": {
+      "niveau": 10,
+      "classes": [
+        "mage"
+      ],
+      "or": 20,
+      "objets": {
+        "boule_slime": 4,
+        "patte_lapin": 3,
+        "pelage_lapin": 1
+      }
+    },
+    "bouclier_bois": {
+      "or": 15,
+      "objets": {
+        "gourdin_bois": 2,
+        "pelage_lapin": 1
+      }
+    },
+    "jambieres_renforcees": {
+      "or": 20,
+      "objets": {
+        "armure_cuir_usee": 1,
+        "pelage_lapin": 2
+      }
+    },
+    "plastron_loup": {
+      "or": 40,
+      "objets": {
+        "pelage_loup": 3,
+        "armure_cuir_usee": 1
+      }
+    },
+    "bottes_loup": {
+      "or": 25,
+      "objets": {
+        "pelage_loup": 2,
+        "griffe_loup": 2
+      }
+    },
+    "casque_guepe": {
+      "or": 25,
+      "objets": {
+        "tete_guepe": 1,
+        "pelage_lapin": 2
+      }
+    },
+    "amulette_royale": {
+      "or": 100,
+      "objets": {
+        "grand_noyau_royal": 1,
+        "gelee_royale": 3
+      }
+    },
+    "plastron_ecailles": {
+      "or": 30,
+      "objets": {
+        "ecaille_serpent": 6,
+        "armure_cuir_usee": 1
+      }
+    },
+    "carte_monde_1": {
+      "or": 5000,
+      "quete": "cn_rashid",
+      "objets": {
+        "pierre_eau": 3,
+        "pierre_foret": 3,
+        "pierre_air": 3,
+        "ecaille_serpent": 10,
+        "bois_vivant": 10,
+        "pelage_loup": 10,
+        "grand_noyau_royal": 2
+      }
+    },
+    "grimoire_t1": {
+      "or": 2000,
+      "classes": [
+        "mage"
+      ],
+      "objets": {
+        "pierre_eau": 1,
+        "pierre_foret": 1,
+        "pierre_air": 1,
+        "ecaille_serpent": 4,
+        "pelage_lapin": 4
+      }
+    },
+    "fourche_fermier": {
+      "or": 60,
+      "objets": {
+        "patte_lapin": 3,
+        "noyau_slime": 2,
+        "pelage_lapin": 2
+      }
+    },
+    "talisman_voyageur": {
+      "or": 300,
+      "objets": {
+        "pierre_air": 1,
+        "ecaille_serpent": 3,
+        "pelage_lapin": 3
+      }
+    },
+    "cape_brume": {
+      "or": 500,
+      "objets": {
+        "fleur_de_lune": 3,
+        "pelage_loup": 3,
+        "ecaille_serpent": 4
+      }
+    },
+    "hache_glace": {
+      "niveau": 35,
+      "classes": [
+        "guerrier"
+      ],
+      "event": "noel",
+      "or": 400,
+      "objets": {
+        "plan_forge_noel": 1,
+        "corne_krampus": 1,
+        "coeur_de_glace": 4,
+        "bois_de_renne": 4
+      }
+    },
+    "dagues_givre": {
+      "niveau": 35,
+      "classes": [
+        "voleur"
+      ],
+      "event": "noel",
+      "or": 400,
+      "objets": {
+        "plan_forge_noel": 1,
+        "corne_krampus": 1,
+        "coeur_de_glace": 4,
+        "bois_de_renne": 4
+      }
+    },
+    "arc_houx": {
+      "niveau": 35,
+      "classes": [
+        "archer"
+      ],
+      "event": "noel",
+      "or": 400,
+      "objets": {
+        "plan_forge_noel": 1,
+        "corne_krampus": 1,
+        "coeur_de_glace": 4,
+        "bois_de_renne": 4
+      }
+    },
+    "baton_sucre_orge": {
+      "niveau": 35,
+      "classes": [
+        "mage",
+        "pretre"
+      ],
+      "event": "noel",
+      "or": 400,
+      "objets": {
+        "plan_forge_noel": 1,
+        "corne_krampus": 1,
+        "coeur_de_glace": 4,
+        "bois_de_renne": 4
+      }
+    },
+    "masse_casse_noisette": {
+      "niveau": 35,
+      "classes": [
+        "pretre"
+      ],
+      "event": "noel",
+      "or": 400,
+      "objets": {
+        "plan_forge_noel": 1,
+        "corne_krampus": 1,
+        "coeur_de_glace": 4,
+        "bois_de_renne": 4
+      }
+    },
+    "bonnet_hiver": {
+      "niveau": 15,
+      "event": "noel",
+      "or": 80,
+      "objets": {
+        "boule_neige_eternelle": 6,
+        "clochette_lutin": 3
+      }
+    },
+    "echarpe_douillette": {
+      "niveau": 15,
+      "event": "noel",
+      "or": 100,
+      "objets": {
+        "clochette_lutin": 5,
+        "sucre_orge": 4
+      }
+    },
+    "hotte_pere_hiver": {
+      "niveau": 25,
+      "event": "noel",
+      "or": 500,
+      "objets": {
+        "plan_forge_noel": 1,
+        "bois_de_renne": 5,
+        "clochette_lutin": 8,
+        "coeur_de_glace": 2
+      }
+    }
+  },
+  "_arbres": "Arbres d'armes (style Monster Hunter) : pour chaque arme, les armes en lesquelles elle peut être améliorée à la forge (or + matériaux). L'amélioration remplace l'arme (jamais d'échec).",
+  "arbres": {
+    "epee_bouclier_r1": [
+      {
+        "vers": "epee_bouclier_r2",
+        "or": 40,
+        "objets": {
+          "noyau_slime": 3,
+          "pelage_lapin": 3,
+          "champignon": 2
+        }
+      }
+    ],
+    "epee_bouclier_r2": [
+      {
+        "vers": "epee_bouclier_a1",
+        "or": 60,
+        "objets": {
+          "ecaille_serpent": 6,
+          "fiole_poison": 2
+        }
+      },
+      {
+        "vers": "epee_bouclier_b1",
+        "or": 60,
+        "objets": {
+          "gourdin_bois": 2,
+          "armure_cuir_usee": 1,
+          "pelage_lapin": 4
+        }
+      },
+      {
+        "vers": "epee_bouclier_c1",
+        "or": 150,
+        "objets": {
+          "bois_vivant": 5,
+          "seve_ancienne": 1,
+          "pierre_foret": 1
+        }
+      }
+    ],
+    "epee_bouclier_a1": [
+      {
+        "vers": "epee_bouclier_a2",
+        "or": 100,
+        "objets": {
+          "ecaille_serpent": 10,
+          "fiole_poison": 4,
+          "pierre_eau": 1
+        }
+      }
+    ],
+    "epee_bouclier_a2": [
+      {
+        "vers": "epee_bouclier_a3",
+        "or": 250,
+        "objets": {
+          "dard_venimeux": 5,
+          "aile_guepe": 6,
+          "ecaille_serpent": 6
+        }
+      }
+    ],
+    "epee_bouclier_b1": [
+      {
+        "vers": "epee_bouclier_b2",
+        "or": 110,
+        "objets": {
+          "griffe_loup": 6,
+          "pelage_loup": 3
+        }
+      }
+    ],
+    "epee_bouclier_b2": [
+      {
+        "vers": "epee_bouclier_b3",
+        "or": 200,
+        "objets": {
+          "griffe_loup": 10,
+          "pelage_loup": 6,
+          "viande_crue": 5
+        }
+      }
+    ],
+    "epee_bouclier_c1": [
+      {
+        "vers": "epee_bouclier_c2",
+        "or": 300,
+        "objets": {
+          "bois_vivant": 8,
+          "seve_ancienne": 3,
+          "tete_guepe": 2,
+          "pierre_foret": 1
+        }
+      }
+    ],
+    "epee_bouclier_a3": [
+      {
+        "vers": "epee_bouclier_royal",
+        "or": 800,
+        "objets": {
+          "gelee_royale": 3,
+          "grand_noyau_royal": 1,
+          "couronne_or": 1
+        }
+      }
+    ],
+    "epee_bouclier_b3": [
+      {
+        "vers": "epee_bouclier_royal",
+        "or": 800,
+        "objets": {
+          "gelee_royale": 3,
+          "grand_noyau_royal": 1,
+          "couronne_or": 1
+        }
+      }
+    ],
+    "epee_bouclier_c2": [
+      {
+        "vers": "epee_bouclier_royal",
+        "or": 800,
+        "objets": {
+          "gelee_royale": 3,
+          "grand_noyau_royal": 1,
+          "couronne_or": 1
+        }
+      }
+    ],
+    "grande_epee_r1": [
+      {
+        "vers": "grande_epee_r2",
+        "or": 40,
+        "objets": {
+          "noyau_slime": 3,
+          "pelage_lapin": 3,
+          "champignon": 2
+        }
+      }
+    ],
+    "grande_epee_r2": [
+      {
+        "vers": "grande_epee_a1",
+        "or": 60,
+        "objets": {
+          "ecaille_serpent": 6,
+          "fiole_poison": 2
+        }
+      },
+      {
+        "vers": "grande_epee_b1",
+        "or": 60,
+        "objets": {
+          "gourdin_bois": 2,
+          "armure_cuir_usee": 1,
+          "pelage_lapin": 4
+        }
+      },
+      {
+        "vers": "grande_epee_c1",
+        "or": 150,
+        "objets": {
+          "bois_vivant": 5,
+          "seve_ancienne": 1,
+          "pierre_foret": 1
+        }
+      }
+    ],
+    "grande_epee_a1": [
+      {
+        "vers": "grande_epee_a2",
+        "or": 100,
+        "objets": {
+          "ecaille_serpent": 10,
+          "fiole_poison": 4,
+          "pierre_eau": 1
+        }
+      }
+    ],
+    "grande_epee_a2": [
+      {
+        "vers": "grande_epee_a3",
+        "or": 250,
+        "objets": {
+          "dard_venimeux": 5,
+          "aile_guepe": 6,
+          "ecaille_serpent": 6
+        }
+      }
+    ],
+    "grande_epee_b1": [
+      {
+        "vers": "grande_epee_b2",
+        "or": 110,
+        "objets": {
+          "griffe_loup": 6,
+          "pelage_loup": 3
+        }
+      }
+    ],
+    "grande_epee_b2": [
+      {
+        "vers": "grande_epee_b3",
+        "or": 200,
+        "objets": {
+          "griffe_loup": 10,
+          "pelage_loup": 6,
+          "viande_crue": 5
+        }
+      }
+    ],
+    "grande_epee_c1": [
+      {
+        "vers": "grande_epee_c2",
+        "or": 300,
+        "objets": {
+          "bois_vivant": 8,
+          "seve_ancienne": 3,
+          "tete_guepe": 2,
+          "pierre_foret": 1
+        }
+      }
+    ],
+    "grande_epee_a3": [
+      {
+        "vers": "grande_epee_royal",
+        "or": 800,
+        "objets": {
+          "gelee_royale": 3,
+          "grand_noyau_royal": 1,
+          "couronne_or": 1
+        }
+      }
+    ],
+    "grande_epee_b3": [
+      {
+        "vers": "grande_epee_royal",
+        "or": 800,
+        "objets": {
+          "gelee_royale": 3,
+          "grand_noyau_royal": 1,
+          "couronne_or": 1
+        }
+      }
+    ],
+    "grande_epee_c2": [
+      {
+        "vers": "grande_epee_royal",
+        "or": 800,
+        "objets": {
+          "gelee_royale": 3,
+          "grand_noyau_royal": 1,
+          "couronne_or": 1
+        }
+      }
+    ],
+    "marteau_r1": [
+      {
+        "vers": "marteau_r2",
+        "or": 40,
+        "objets": {
+          "noyau_slime": 3,
+          "pelage_lapin": 3,
+          "champignon": 2
+        }
+      }
+    ],
+    "marteau_r2": [
+      {
+        "vers": "marteau_a1",
+        "or": 60,
+        "objets": {
+          "ecaille_serpent": 6,
+          "fiole_poison": 2
+        }
+      },
+      {
+        "vers": "marteau_b1",
+        "or": 60,
+        "objets": {
+          "gourdin_bois": 2,
+          "armure_cuir_usee": 1,
+          "pelage_lapin": 4
+        }
+      },
+      {
+        "vers": "marteau_c1",
+        "or": 150,
+        "objets": {
+          "bois_vivant": 5,
+          "seve_ancienne": 1,
+          "pierre_foret": 1
+        }
+      }
+    ],
+    "marteau_a1": [
+      {
+        "vers": "marteau_a2",
+        "or": 100,
+        "objets": {
+          "ecaille_serpent": 10,
+          "fiole_poison": 4,
+          "pierre_eau": 1
+        }
+      }
+    ],
+    "marteau_a2": [
+      {
+        "vers": "marteau_a3",
+        "or": 250,
+        "objets": {
+          "dard_venimeux": 5,
+          "aile_guepe": 6,
+          "ecaille_serpent": 6
+        }
+      }
+    ],
+    "marteau_b1": [
+      {
+        "vers": "marteau_b2",
+        "or": 110,
+        "objets": {
+          "griffe_loup": 6,
+          "pelage_loup": 3
+        }
+      }
+    ],
+    "marteau_b2": [
+      {
+        "vers": "marteau_b3",
+        "or": 200,
+        "objets": {
+          "griffe_loup": 10,
+          "pelage_loup": 6,
+          "viande_crue": 5
+        }
+      }
+    ],
+    "marteau_c1": [
+      {
+        "vers": "marteau_c2",
+        "or": 300,
+        "objets": {
+          "bois_vivant": 8,
+          "seve_ancienne": 3,
+          "tete_guepe": 2,
+          "pierre_foret": 1
+        }
+      }
+    ],
+    "marteau_a3": [
+      {
+        "vers": "marteau_royal",
+        "or": 800,
+        "objets": {
+          "gelee_royale": 3,
+          "grand_noyau_royal": 1,
+          "couronne_or": 1
+        }
+      }
+    ],
+    "marteau_b3": [
+      {
+        "vers": "marteau_royal",
+        "or": 800,
+        "objets": {
+          "gelee_royale": 3,
+          "grand_noyau_royal": 1,
+          "couronne_or": 1
+        }
+      }
+    ],
+    "marteau_c2": [
+      {
+        "vers": "marteau_royal",
+        "or": 800,
+        "objets": {
+          "gelee_royale": 3,
+          "grand_noyau_royal": 1,
+          "couronne_or": 1
+        }
+      }
+    ],
+    "arc_r1": [
+      {
+        "vers": "arc_r2",
+        "or": 40,
+        "objets": {
+          "noyau_slime": 3,
+          "pelage_lapin": 3,
+          "champignon": 2
+        }
+      }
+    ],
+    "arc_r2": [
+      {
+        "vers": "arc_a1",
+        "or": 60,
+        "objets": {
+          "ecaille_serpent": 6,
+          "fiole_poison": 2
+        }
+      },
+      {
+        "vers": "arc_b1",
+        "or": 60,
+        "objets": {
+          "gourdin_bois": 2,
+          "armure_cuir_usee": 1,
+          "pelage_lapin": 4
+        }
+      },
+      {
+        "vers": "arc_c1",
+        "or": 150,
+        "objets": {
+          "bois_vivant": 5,
+          "seve_ancienne": 1,
+          "pierre_foret": 1
+        }
+      }
+    ],
+    "arc_a1": [
+      {
+        "vers": "arc_a2",
+        "or": 100,
+        "objets": {
+          "ecaille_serpent": 10,
+          "fiole_poison": 4,
+          "pierre_eau": 1
+        }
+      }
+    ],
+    "arc_a2": [
+      {
+        "vers": "arc_a3",
+        "or": 250,
+        "objets": {
+          "dard_venimeux": 5,
+          "aile_guepe": 6,
+          "ecaille_serpent": 6
+        }
+      }
+    ],
+    "arc_b1": [
+      {
+        "vers": "arc_b2",
+        "or": 110,
+        "objets": {
+          "griffe_loup": 6,
+          "pelage_loup": 3
+        }
+      }
+    ],
+    "arc_b2": [
+      {
+        "vers": "arc_b3",
+        "or": 200,
+        "objets": {
+          "griffe_loup": 10,
+          "pelage_loup": 6,
+          "viande_crue": 5
+        }
+      }
+    ],
+    "arc_c1": [
+      {
+        "vers": "arc_c2",
+        "or": 300,
+        "objets": {
+          "bois_vivant": 8,
+          "seve_ancienne": 3,
+          "tete_guepe": 2,
+          "pierre_foret": 1
+        }
+      }
+    ],
+    "arc_a3": [
+      {
+        "vers": "arc_royal",
+        "or": 800,
+        "objets": {
+          "gelee_royale": 3,
+          "grand_noyau_royal": 1,
+          "couronne_or": 1
+        }
+      }
+    ],
+    "arc_b3": [
+      {
+        "vers": "arc_royal",
+        "or": 800,
+        "objets": {
+          "gelee_royale": 3,
+          "grand_noyau_royal": 1,
+          "couronne_or": 1
+        }
+      }
+    ],
+    "arc_c2": [
+      {
+        "vers": "arc_royal",
+        "or": 800,
+        "objets": {
+          "gelee_royale": 3,
+          "grand_noyau_royal": 1,
+          "couronne_or": 1
+        }
+      }
+    ],
+    "arbalete_r1": [
+      {
+        "vers": "arbalete_r2",
+        "or": 40,
+        "objets": {
+          "noyau_slime": 3,
+          "pelage_lapin": 3,
+          "champignon": 2
+        }
+      }
+    ],
+    "arbalete_r2": [
+      {
+        "vers": "arbalete_a1",
+        "or": 60,
+        "objets": {
+          "ecaille_serpent": 6,
+          "fiole_poison": 2
+        }
+      },
+      {
+        "vers": "arbalete_b1",
+        "or": 60,
+        "objets": {
+          "gourdin_bois": 2,
+          "armure_cuir_usee": 1,
+          "pelage_lapin": 4
+        }
+      },
+      {
+        "vers": "arbalete_c1",
+        "or": 150,
+        "objets": {
+          "bois_vivant": 5,
+          "seve_ancienne": 1,
+          "pierre_foret": 1
+        }
+      }
+    ],
+    "arbalete_a1": [
+      {
+        "vers": "arbalete_a2",
+        "or": 100,
+        "objets": {
+          "ecaille_serpent": 10,
+          "fiole_poison": 4,
+          "pierre_eau": 1
+        }
+      }
+    ],
+    "arbalete_a2": [
+      {
+        "vers": "arbalete_a3",
+        "or": 250,
+        "objets": {
+          "dard_venimeux": 5,
+          "aile_guepe": 6,
+          "ecaille_serpent": 6
+        }
+      }
+    ],
+    "arbalete_b1": [
+      {
+        "vers": "arbalete_b2",
+        "or": 110,
+        "objets": {
+          "griffe_loup": 6,
+          "pelage_loup": 3
+        }
+      }
+    ],
+    "arbalete_b2": [
+      {
+        "vers": "arbalete_b3",
+        "or": 200,
+        "objets": {
+          "griffe_loup": 10,
+          "pelage_loup": 6,
+          "viande_crue": 5
+        }
+      }
+    ],
+    "arbalete_c1": [
+      {
+        "vers": "arbalete_c2",
+        "or": 300,
+        "objets": {
+          "bois_vivant": 8,
+          "seve_ancienne": 3,
+          "tete_guepe": 2,
+          "pierre_foret": 1
+        }
+      }
+    ],
+    "arbalete_a3": [
+      {
+        "vers": "arbalete_royal",
+        "or": 800,
+        "objets": {
+          "gelee_royale": 3,
+          "grand_noyau_royal": 1,
+          "couronne_or": 1
+        }
+      }
+    ],
+    "arbalete_b3": [
+      {
+        "vers": "arbalete_royal",
+        "or": 800,
+        "objets": {
+          "gelee_royale": 3,
+          "grand_noyau_royal": 1,
+          "couronne_or": 1
+        }
+      }
+    ],
+    "arbalete_c2": [
+      {
+        "vers": "arbalete_royal",
+        "or": 800,
+        "objets": {
+          "gelee_royale": 3,
+          "grand_noyau_royal": 1,
+          "couronne_or": 1
+        }
+      }
+    ],
+    "doubles_lames_r1": [
+      {
+        "vers": "doubles_lames_r2",
+        "or": 40,
+        "objets": {
+          "noyau_slime": 3,
+          "pelage_lapin": 3,
+          "champignon": 2
+        }
+      }
+    ],
+    "doubles_lames_r2": [
+      {
+        "vers": "doubles_lames_a1",
+        "or": 60,
+        "objets": {
+          "ecaille_serpent": 6,
+          "fiole_poison": 2
+        }
+      },
+      {
+        "vers": "doubles_lames_b1",
+        "or": 60,
+        "objets": {
+          "gourdin_bois": 2,
+          "armure_cuir_usee": 1,
+          "pelage_lapin": 4
+        }
+      },
+      {
+        "vers": "doubles_lames_c1",
+        "or": 150,
+        "objets": {
+          "bois_vivant": 5,
+          "seve_ancienne": 1,
+          "pierre_foret": 1
+        }
+      }
+    ],
+    "doubles_lames_a1": [
+      {
+        "vers": "doubles_lames_a2",
+        "or": 100,
+        "objets": {
+          "ecaille_serpent": 10,
+          "fiole_poison": 4,
+          "pierre_eau": 1
+        }
+      }
+    ],
+    "doubles_lames_a2": [
+      {
+        "vers": "doubles_lames_a3",
+        "or": 250,
+        "objets": {
+          "dard_venimeux": 5,
+          "aile_guepe": 6,
+          "ecaille_serpent": 6
+        }
+      }
+    ],
+    "doubles_lames_b1": [
+      {
+        "vers": "doubles_lames_b2",
+        "or": 110,
+        "objets": {
+          "griffe_loup": 6,
+          "pelage_loup": 3
+        }
+      }
+    ],
+    "doubles_lames_b2": [
+      {
+        "vers": "doubles_lames_b3",
+        "or": 200,
+        "objets": {
+          "griffe_loup": 10,
+          "pelage_loup": 6,
+          "viande_crue": 5
+        }
+      }
+    ],
+    "doubles_lames_c1": [
+      {
+        "vers": "doubles_lames_c2",
+        "or": 300,
+        "objets": {
+          "bois_vivant": 8,
+          "seve_ancienne": 3,
+          "tete_guepe": 2,
+          "pierre_foret": 1
+        }
+      }
+    ],
+    "doubles_lames_a3": [
+      {
+        "vers": "doubles_lames_royal",
+        "or": 800,
+        "objets": {
+          "gelee_royale": 3,
+          "grand_noyau_royal": 1,
+          "couronne_or": 1
+        }
+      }
+    ],
+    "doubles_lames_b3": [
+      {
+        "vers": "doubles_lames_royal",
+        "or": 800,
+        "objets": {
+          "gelee_royale": 3,
+          "grand_noyau_royal": 1,
+          "couronne_or": 1
+        }
+      }
+    ],
+    "doubles_lames_c2": [
+      {
+        "vers": "doubles_lames_royal",
+        "or": 800,
+        "objets": {
+          "gelee_royale": 3,
+          "grand_noyau_royal": 1,
+          "couronne_or": 1
+        }
+      }
+    ],
+    "dague_r1": [
+      {
+        "vers": "dague_r2",
+        "or": 40,
+        "objets": {
+          "noyau_slime": 3,
+          "pelage_lapin": 3,
+          "champignon": 2
+        }
+      }
+    ],
+    "dague_r2": [
+      {
+        "vers": "dague_a1",
+        "or": 60,
+        "objets": {
+          "ecaille_serpent": 6,
+          "fiole_poison": 2
+        }
+      },
+      {
+        "vers": "dague_b1",
+        "or": 60,
+        "objets": {
+          "gourdin_bois": 2,
+          "armure_cuir_usee": 1,
+          "pelage_lapin": 4
+        }
+      },
+      {
+        "vers": "dague_c1",
+        "or": 150,
+        "objets": {
+          "bois_vivant": 5,
+          "seve_ancienne": 1,
+          "pierre_foret": 1
+        }
+      }
+    ],
+    "dague_a1": [
+      {
+        "vers": "dague_a2",
+        "or": 100,
+        "objets": {
+          "ecaille_serpent": 10,
+          "fiole_poison": 4,
+          "pierre_eau": 1
+        }
+      }
+    ],
+    "dague_a2": [
+      {
+        "vers": "dague_a3",
+        "or": 250,
+        "objets": {
+          "dard_venimeux": 5,
+          "aile_guepe": 6,
+          "ecaille_serpent": 6
+        }
+      }
+    ],
+    "dague_b1": [
+      {
+        "vers": "dague_b2",
+        "or": 110,
+        "objets": {
+          "griffe_loup": 6,
+          "pelage_loup": 3
+        }
+      }
+    ],
+    "dague_b2": [
+      {
+        "vers": "dague_b3",
+        "or": 200,
+        "objets": {
+          "griffe_loup": 10,
+          "pelage_loup": 6,
+          "viande_crue": 5
+        }
+      }
+    ],
+    "dague_c1": [
+      {
+        "vers": "dague_c2",
+        "or": 300,
+        "objets": {
+          "bois_vivant": 8,
+          "seve_ancienne": 3,
+          "tete_guepe": 2,
+          "pierre_foret": 1
+        }
+      }
+    ],
+    "dague_a3": [
+      {
+        "vers": "dague_royal",
+        "or": 800,
+        "objets": {
+          "gelee_royale": 3,
+          "grand_noyau_royal": 1,
+          "couronne_or": 1
+        }
+      }
+    ],
+    "dague_b3": [
+      {
+        "vers": "dague_royal",
+        "or": 800,
+        "objets": {
+          "gelee_royale": 3,
+          "grand_noyau_royal": 1,
+          "couronne_or": 1
+        }
+      }
+    ],
+    "dague_c2": [
+      {
+        "vers": "dague_royal",
+        "or": 800,
+        "objets": {
+          "gelee_royale": 3,
+          "grand_noyau_royal": 1,
+          "couronne_or": 1
+        }
+      }
+    ],
+    "masse_r1": [
+      {
+        "vers": "masse_r2",
+        "or": 40,
+        "objets": {
+          "noyau_slime": 3,
+          "pelage_lapin": 3,
+          "champignon": 2
+        }
+      }
+    ],
+    "masse_r2": [
+      {
+        "vers": "masse_a1",
+        "or": 60,
+        "objets": {
+          "ecaille_serpent": 6,
+          "fiole_poison": 2
+        }
+      },
+      {
+        "vers": "masse_b1",
+        "or": 60,
+        "objets": {
+          "gourdin_bois": 2,
+          "armure_cuir_usee": 1,
+          "pelage_lapin": 4
+        }
+      },
+      {
+        "vers": "masse_c1",
+        "or": 150,
+        "objets": {
+          "bois_vivant": 5,
+          "seve_ancienne": 1,
+          "pierre_foret": 1
+        }
+      }
+    ],
+    "masse_a1": [
+      {
+        "vers": "masse_a2",
+        "or": 100,
+        "objets": {
+          "ecaille_serpent": 10,
+          "fiole_poison": 4,
+          "pierre_eau": 1
+        }
+      }
+    ],
+    "masse_a2": [
+      {
+        "vers": "masse_a3",
+        "or": 250,
+        "objets": {
+          "dard_venimeux": 5,
+          "aile_guepe": 6,
+          "ecaille_serpent": 6
+        }
+      }
+    ],
+    "masse_b1": [
+      {
+        "vers": "masse_b2",
+        "or": 110,
+        "objets": {
+          "griffe_loup": 6,
+          "pelage_loup": 3
+        }
+      }
+    ],
+    "masse_b2": [
+      {
+        "vers": "masse_b3",
+        "or": 200,
+        "objets": {
+          "griffe_loup": 10,
+          "pelage_loup": 6,
+          "viande_crue": 5
+        }
+      }
+    ],
+    "masse_c1": [
+      {
+        "vers": "masse_c2",
+        "or": 300,
+        "objets": {
+          "bois_vivant": 8,
+          "seve_ancienne": 3,
+          "tete_guepe": 2,
+          "pierre_foret": 1
+        }
+      }
+    ],
+    "masse_a3": [
+      {
+        "vers": "masse_royal",
+        "or": 800,
+        "objets": {
+          "gelee_royale": 3,
+          "grand_noyau_royal": 1,
+          "couronne_or": 1
+        }
+      }
+    ],
+    "masse_b3": [
+      {
+        "vers": "masse_royal",
+        "or": 800,
+        "objets": {
+          "gelee_royale": 3,
+          "grand_noyau_royal": 1,
+          "couronne_or": 1
+        }
+      }
+    ],
+    "masse_c2": [
+      {
+        "vers": "masse_royal",
+        "or": 800,
+        "objets": {
+          "gelee_royale": 3,
+          "grand_noyau_royal": 1,
+          "couronne_or": 1
+        }
+      }
+    ],
+    "baton_r1": [
+      {
+        "vers": "baton_r2",
+        "or": 40,
+        "objets": {
+          "noyau_slime": 3,
+          "pelage_lapin": 3,
+          "champignon": 2
+        }
+      }
+    ],
+    "baton_r2": [
+      {
+        "vers": "baton_a1",
+        "or": 60,
+        "objets": {
+          "ecaille_serpent": 6,
+          "fiole_poison": 2
+        }
+      },
+      {
+        "vers": "baton_b1",
+        "or": 60,
+        "objets": {
+          "gourdin_bois": 2,
+          "armure_cuir_usee": 1,
+          "pelage_lapin": 4
+        }
+      },
+      {
+        "vers": "baton_c1",
+        "or": 150,
+        "objets": {
+          "bois_vivant": 5,
+          "seve_ancienne": 1,
+          "pierre_foret": 1
+        }
+      }
+    ],
+    "baton_a1": [
+      {
+        "vers": "baton_a2",
+        "or": 100,
+        "objets": {
+          "ecaille_serpent": 10,
+          "fiole_poison": 4,
+          "pierre_eau": 1
+        }
+      }
+    ],
+    "baton_a2": [
+      {
+        "vers": "baton_a3",
+        "or": 250,
+        "objets": {
+          "dard_venimeux": 5,
+          "aile_guepe": 6,
+          "ecaille_serpent": 6
+        }
+      }
+    ],
+    "baton_b1": [
+      {
+        "vers": "baton_b2",
+        "or": 110,
+        "objets": {
+          "griffe_loup": 6,
+          "pelage_loup": 3,
+          "pierre_air": 1
+        }
+      }
+    ],
+    "baton_b2": [
+      {
+        "vers": "baton_b3",
+        "or": 200,
+        "objets": {
+          "griffe_loup": 10,
+          "pelage_loup": 6,
+          "viande_crue": 5,
+          "pierre_air": 2
+        }
+      }
+    ],
+    "baton_c1": [
+      {
+        "vers": "baton_c2",
+        "or": 300,
+        "objets": {
+          "bois_vivant": 8,
+          "seve_ancienne": 3,
+          "tete_guepe": 2,
+          "pierre_foret": 1
+        }
+      }
+    ],
+    "baton_a3": [
+      {
+        "vers": "baton_royal",
+        "or": 800,
+        "objets": {
+          "gelee_royale": 3,
+          "grand_noyau_royal": 1,
+          "couronne_or": 1
+        }
+      }
+    ],
+    "baton_b3": [
+      {
+        "vers": "baton_royal",
+        "or": 800,
+        "objets": {
+          "gelee_royale": 3,
+          "grand_noyau_royal": 1,
+          "couronne_or": 1
+        }
+      }
+    ],
+    "baton_c2": [
+      {
+        "vers": "baton_royal",
+        "or": 800,
+        "objets": {
+          "gelee_royale": 3,
+          "grand_noyau_royal": 1,
+          "couronne_or": 1
+        }
+      }
+    ],
+    "orbe_r1": [
+      {
+        "vers": "orbe_r2",
+        "or": 40,
+        "objets": {
+          "noyau_slime": 3,
+          "pelage_lapin": 3,
+          "champignon": 2
+        }
+      }
+    ],
+    "orbe_r2": [
+      {
+        "vers": "orbe_a1",
+        "or": 60,
+        "objets": {
+          "ecaille_serpent": 6,
+          "fiole_poison": 2
+        }
+      },
+      {
+        "vers": "orbe_b1",
+        "or": 60,
+        "objets": {
+          "gourdin_bois": 2,
+          "armure_cuir_usee": 1,
+          "pelage_lapin": 4
+        }
+      },
+      {
+        "vers": "orbe_c1",
+        "or": 150,
+        "objets": {
+          "bois_vivant": 5,
+          "seve_ancienne": 1,
+          "pierre_foret": 1
+        }
+      }
+    ],
+    "orbe_a1": [
+      {
+        "vers": "orbe_a2",
+        "or": 100,
+        "objets": {
+          "ecaille_serpent": 10,
+          "fiole_poison": 4,
+          "pierre_eau": 1
+        }
+      }
+    ],
+    "orbe_a2": [
+      {
+        "vers": "orbe_a3",
+        "or": 250,
+        "objets": {
+          "dard_venimeux": 5,
+          "aile_guepe": 6,
+          "ecaille_serpent": 6
+        }
+      }
+    ],
+    "orbe_b1": [
+      {
+        "vers": "orbe_b2",
+        "or": 110,
+        "objets": {
+          "griffe_loup": 6,
+          "pelage_loup": 3,
+          "pierre_air": 1
+        }
+      }
+    ],
+    "orbe_b2": [
+      {
+        "vers": "orbe_b3",
+        "or": 200,
+        "objets": {
+          "griffe_loup": 10,
+          "pelage_loup": 6,
+          "viande_crue": 5,
+          "pierre_air": 2
+        }
+      }
+    ],
+    "orbe_c1": [
+      {
+        "vers": "orbe_c2",
+        "or": 300,
+        "objets": {
+          "bois_vivant": 8,
+          "seve_ancienne": 3,
+          "tete_guepe": 2,
+          "pierre_foret": 1
+        }
+      }
+    ],
+    "orbe_a3": [
+      {
+        "vers": "orbe_royal",
+        "or": 800,
+        "objets": {
+          "gelee_royale": 3,
+          "grand_noyau_royal": 1,
+          "couronne_or": 1
+        }
+      }
+    ],
+    "orbe_b3": [
+      {
+        "vers": "orbe_royal",
+        "or": 800,
+        "objets": {
+          "gelee_royale": 3,
+          "grand_noyau_royal": 1,
+          "couronne_or": 1
+        }
+      }
+    ],
+    "orbe_c2": [
+      {
+        "vers": "orbe_royal",
+        "or": 800,
+        "objets": {
+          "gelee_royale": 3,
+          "grand_noyau_royal": 1,
+          "couronne_or": 1
+        }
+      }
+    ]
+  },
+  "_event": "Les recettes avec \"event\": \"noel\" ne s'affichent et ne se fabriquent que pendant l'event de Noël."
+}

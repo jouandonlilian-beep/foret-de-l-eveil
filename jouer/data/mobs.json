@@ -1,0 +1,1804 @@
+{
+  "_info": "Mobs. modificateurs = dégâts reçus selon le type (+50 = faiblesse, -30 = résistance). vitesse : 1 lente, 2 moyenne, 3 rapide. Les compétences utilisent les types : soin_self, attaque_speciale, poison_periodique, rage, buff_renfort, invocation, absorption. groupe (facultatif) = combat contre un groupe : le chef + des membres (nom, hp, atk, min, max). Il faut tous les vaincre.",
+  "slime": {
+    "nom": "Slime",
+    "emoji": "🟢",
+    "zone": "zone1",
+    "rang": "Sbire",
+    "niveau": 1,
+    "description": "Petite boule de gelée verte translucide, on voit son noyau briller à l'intérieur.",
+    "hp": 14,
+    "mp": 5,
+    "atk": 3,
+    "matk": 0,
+    "def": 0,
+    "res": 0,
+    "vitesse": 1,
+    "modificateurs": {
+      "feu": 50,
+      "tranchant": 20,
+      "contondant": -30,
+      "eau": -30
+    },
+    "immunites": [
+      "poison"
+    ],
+    "attaque": {
+      "nom": "Rebond gluant",
+      "type": "contondant"
+    },
+    "competences": [
+      {
+        "type": "soin_self",
+        "nom": "Gelée régénérante",
+        "seuil": 50,
+        "soin": 7,
+        "une_fois": true
+      }
+    ],
+    "xp": 5,
+    "or": [
+      0,
+      2
+    ],
+    "loot": [
+      {
+        "objet": "boule_slime",
+        "min": 1,
+        "max": 2,
+        "chance": 60
+      },
+      {
+        "objet": "noyau_slime",
+        "min": 1,
+        "max": 1,
+        "chance": 25
+      },
+      {
+        "objet": "boule_guerison",
+        "min": 1,
+        "max": 1,
+        "chance": 25
+      }
+    ],
+    "rare": {
+      "nom": "Slime Doré",
+      "emoji": "🟡",
+      "description": "Un slime doré qui brille comme un lingot. On entend un tintement de pièces quand il rebondit.",
+      "hp": 22,
+      "atk": 5,
+      "xp": 10,
+      "or": [
+        5,
+        14
+      ],
+      "competences": [
+        {
+          "type": "soin_self",
+          "nom": "Gelée régénérante",
+          "seuil": 50,
+          "soin": 8,
+          "une_fois": true
+        }
+      ],
+      "loot": [
+        {
+          "objet": "boule_slime",
+          "min": 2,
+          "max": 3,
+          "chance": 100
+        },
+        {
+          "objet": "noyau_slime",
+          "min": 1,
+          "max": 1,
+          "chance": 50
+        },
+        {
+          "objet": "boule_guerison",
+          "min": 1,
+          "max": 2,
+          "chance": 50
+        }
+      ]
+    }
+  },
+  "vorpalin": {
+    "nom": "Vorpalin",
+    "emoji": "🐰",
+    "zone": "zone1",
+    "rang": "Sbire",
+    "niveau": 5,
+    "description": "Lapin blanc à l'air innocent, avec des incisives tranchantes comme des lames.",
+    "hp": 38,
+    "mp": 0,
+    "atk": 4,
+    "matk": 0,
+    "def": 0,
+    "res": 0,
+    "vitesse": 3,
+    "modificateurs": {
+      "percant": 20,
+      "feu": 20
+    },
+    "immunites": [],
+    "attaque": {
+      "nom": "Morsure",
+      "type": "tranchant"
+    },
+    "competences": [
+      {
+        "type": "attaque_speciale",
+        "nom": "Bond Vorpalin",
+        "chance": 20,
+        "degats": 8,
+        "recharge": 3
+      }
+    ],
+    "xp": 25,
+    "or": [
+      2,
+      5
+    ],
+    "loot": [
+      {
+        "objet": "patte_lapin",
+        "min": 1,
+        "max": 1,
+        "chance": 60
+      },
+      {
+        "objet": "viande_crue",
+        "min": 1,
+        "max": 1,
+        "chance": 60
+      },
+      {
+        "objet": "pelage_lapin",
+        "min": 1,
+        "max": 1,
+        "chance": 25
+      },
+      {
+        "objet": "couteau_vorpalin_casse",
+        "min": 1,
+        "max": 1,
+        "chance": 0.01
+      }
+    ],
+    "rare": {
+      "nom": "Vorpalin Lunaire",
+      "emoji": "🌙",
+      "description": "Lapin au pelage argenté qui brille légèrement, avec des yeux rouges.",
+      "hp": 57,
+      "atk": 5,
+      "xp": 50,
+      "or": [
+        4,
+        10
+      ],
+      "competences": [
+        {
+          "type": "attaque_speciale",
+          "nom": "Bond Vorpalin",
+          "chance": 35,
+          "degats": 8,
+          "recharge": 3
+        }
+      ],
+      "loot": [
+        {
+          "objet": "patte_lapin",
+          "min": 1,
+          "max": 2,
+          "chance": 100
+        },
+        {
+          "objet": "viande_crue",
+          "min": 1,
+          "max": 2,
+          "chance": 100
+        },
+        {
+          "objet": "pelage_lapin",
+          "min": 1,
+          "max": 1,
+          "chance": 50
+        },
+        {
+          "objet": "couteau_vorpalin_casse",
+          "min": 1,
+          "max": 1,
+          "chance": 0.01
+        }
+      ]
+    }
+  },
+  "champignon": {
+    "nom": "Champignon Ambulant",
+    "emoji": "🍄",
+    "zone": "zone1",
+    "rang": "Sbire",
+    "niveau": 10,
+    "description": "Gros champignon à chapeau rouge tacheté qui marche sur de petites racines.",
+    "hp": 76,
+    "mp": 6,
+    "atk": 5,
+    "matk": 1,
+    "def": 1,
+    "res": 0,
+    "vitesse": 1,
+    "modificateurs": {
+      "feu": 50,
+      "tranchant": 20,
+      "contondant": -10,
+      "air": 30
+    },
+    "immunites": [
+      "poison"
+    ],
+    "attaque": {
+      "nom": "Coup de chapeau",
+      "type": "contondant"
+    },
+    "competences": [
+      {
+        "type": "poison_periodique",
+        "nom": "Nuage de spores",
+        "tous_les": 4,
+        "degats": 0,
+        "poison": 2,
+        "duree": 3
+      }
+    ],
+    "xp": 50,
+    "or": [
+      4,
+      8
+    ],
+    "loot": [
+      {
+        "objet": "champignon",
+        "min": 1,
+        "max": 2,
+        "chance": 60
+      },
+      {
+        "objet": "fiole_poison",
+        "min": 1,
+        "max": 1,
+        "chance": 25
+      }
+    ],
+    "rare": {
+      "nom": "Amanite Royale",
+      "emoji": "🟣",
+      "description": "Champignon blanc et violet, plus grand que les autres, qui laisse une traînée de spores brillantes.",
+      "hp": 114,
+      "atk": 7,
+      "xp": 100,
+      "or": [
+        8,
+        16
+      ],
+      "competences": [
+        {
+          "type": "poison_periodique",
+          "nom": "Nuage de spores",
+          "tous_les": 4,
+          "degats": 0,
+          "poison": 2,
+          "duree": 5
+        }
+      ],
+      "loot": [
+        {
+          "objet": "champignon",
+          "min": 2,
+          "max": 3,
+          "chance": 100
+        },
+        {
+          "objet": "fiole_poison",
+          "min": 1,
+          "max": 2,
+          "chance": 50
+        }
+      ]
+    }
+  },
+  "gobelin": {
+    "nom": "Gobelin",
+    "emoji": "👺",
+    "zone": "zone1",
+    "rang": "Sbire",
+    "niveau": 18,
+    "description": "Petit humanoïde à la peau verte, armé d'un gourdin et d'une vieille armure de cuir.",
+    "hp": 86,
+    "mp": 0,
+    "atk": 10,
+    "matk": 0,
+    "def": 5,
+    "res": 0,
+    "vitesse": 2,
+    "modificateurs": {
+      "magie": 30,
+      "feu": 20,
+      "tranchant": -20,
+      "contondant": -20,
+      "percant": -20,
+      "foret": 20
+    },
+    "immunites": [],
+    "attaque": {
+      "nom": "Coup de gourdin",
+      "type": "contondant"
+    },
+    "competences": [
+      {
+        "type": "rage",
+        "nom": "Rage gobeline",
+        "seuil": 30,
+        "atk_bonus": 50,
+        "def_malus": 2,
+        "duree": 3
+      }
+    ],
+    "xp": 90,
+    "or": [
+      8,
+      16
+    ],
+    "loot": [
+      {
+        "objet": "bourse",
+        "min": 1,
+        "max": 1,
+        "chance": 60
+      },
+      {
+        "objet": "gourdin_bois",
+        "min": 1,
+        "max": 1,
+        "chance": 25
+      },
+      {
+        "objet": "armure_cuir_usee",
+        "min": 1,
+        "max": 1,
+        "chance": 25
+      }
+    ],
+    "rare": {
+      "nom": "Gobelin Chef de Bande",
+      "emoji": "👹",
+      "description": "Gobelin plus grand, avec un casque cabossé et des colliers de dents.",
+      "hp": 129,
+      "atk": 13,
+      "xp": 180,
+      "or": [
+        16,
+        32
+      ],
+      "competences": [
+        {
+          "type": "rage",
+          "nom": "Rage gobeline",
+          "seuil": 50,
+          "atk_bonus": 50,
+          "def_malus": 2,
+          "duree": 3
+        }
+      ],
+      "loot": [
+        {
+          "objet": "bourse",
+          "min": 1,
+          "max": 2,
+          "chance": 100
+        },
+        {
+          "objet": "gourdin_bois",
+          "min": 1,
+          "max": 1,
+          "chance": 50
+        },
+        {
+          "objet": "armure_cuir_usee",
+          "min": 1,
+          "max": 1,
+          "chance": 50
+        }
+      ]
+    }
+  },
+  "loup": {
+    "nom": "Loup",
+    "emoji": "🐺",
+    "zone": "zone1",
+    "rang": "Sbire",
+    "niveau": 27,
+    "description": "Grand loup gris aux yeux jaunes qui rôde entre les arbres.",
+    "hp": 162,
+    "mp": 0,
+    "atk": 14,
+    "matk": 0,
+    "def": 4,
+    "res": 0,
+    "vitesse": 3,
+    "modificateurs": {
+      "feu": 30,
+      "percant": 10,
+      "froid": -30,
+      "air": 20
+    },
+    "immunites": [],
+    "attaque": {
+      "nom": "Morsure",
+      "type": "tranchant"
+    },
+    "competences": [
+      {
+        "type": "buff_renfort",
+        "nom": "Hurlement de meute",
+        "seuil": 50,
+        "atk_bonus": 20,
+        "duree": 3,
+        "recharge": 10,
+        "renfort_chance": 25,
+        "renfort": {
+          "nom": "Loup de la meute",
+          "hp": 81,
+          "atk": 8
+        }
+      }
+    ],
+    "xp": 135,
+    "or": [
+      12,
+      24
+    ],
+    "loot": [
+      {
+        "objet": "viande_crue",
+        "min": 1,
+        "max": 2,
+        "chance": 60
+      },
+      {
+        "objet": "griffe_loup",
+        "min": 1,
+        "max": 2,
+        "chance": 25
+      },
+      {
+        "objet": "pelage_loup",
+        "min": 1,
+        "max": 1,
+        "chance": 8
+      }
+    ],
+    "rare": {
+      "nom": "Loup Alpha",
+      "emoji": "🐺",
+      "description": "Énorme loup noir et argent avec une cicatrice sur l'œil.",
+      "hp": 243,
+      "atk": 18,
+      "xp": 270,
+      "or": [
+        24,
+        48
+      ],
+      "competences": [
+        {
+          "type": "buff_renfort",
+          "nom": "Hurlement de meute",
+          "seuil": 50,
+          "atk_bonus": 20,
+          "duree": 3,
+          "recharge": 10,
+          "renfort_chance": 50,
+          "renfort": {
+            "nom": "Loup de la meute",
+            "hp": 45,
+            "atk": 5
+          }
+        }
+      ],
+      "loot": [
+        {
+          "objet": "viande_crue",
+          "min": 2,
+          "max": 3,
+          "chance": 100
+        },
+        {
+          "objet": "griffe_loup",
+          "min": 2,
+          "max": 3,
+          "chance": 50
+        },
+        {
+          "objet": "pelage_loup",
+          "min": 1,
+          "max": 2,
+          "chance": 16
+        }
+      ]
+    }
+  },
+  "guepe": {
+    "nom": "Guêpe Géante",
+    "emoji": "🐝",
+    "zone": "zone1",
+    "rang": "Élite",
+    "niveau": 38,
+    "description": "Guêpe de la taille d'un chien, avec un dard aussi long qu'une dague.",
+    "hp": 342,
+    "mp": 0,
+    "atk": 18,
+    "matk": 0,
+    "def": 8,
+    "res": 3,
+    "vitesse": 3,
+    "modificateurs": {
+      "feu": 50,
+      "contondant": 20,
+      "percant": -20,
+      "eau": 30
+    },
+    "immunites": [
+      "poison"
+    ],
+    "attaque": {
+      "nom": "Piqûre",
+      "type": "percant"
+    },
+    "competences": [
+      {
+        "type": "poison_periodique",
+        "nom": "Dard venimeux",
+        "tous_les": 4,
+        "degats": 18,
+        "poison": 3,
+        "duree": 4
+      }
+    ],
+    "xp": 380,
+    "or": [
+      30,
+      50
+    ],
+    "loot": [
+      {
+        "objet": "aile_guepe",
+        "min": 1,
+        "max": 2,
+        "chance": 60
+      },
+      {
+        "objet": "dard_venimeux",
+        "min": 1,
+        "max": 1,
+        "chance": 25
+      },
+      {
+        "objet": "tete_guepe",
+        "min": 1,
+        "max": 1,
+        "chance": 8
+      }
+    ],
+    "rare": {
+      "nom": "Guêpe Émeraude",
+      "emoji": "💚",
+      "description": "Guêpe géante aux reflets verts métalliques, au venin encore plus puissant.",
+      "hp": 513,
+      "atk": 22,
+      "xp": 760,
+      "or": [
+        60,
+        100
+      ],
+      "competences": [
+        {
+          "type": "poison_periodique",
+          "nom": "Dard venimeux",
+          "tous_les": 4,
+          "degats": 15,
+          "poison": 4,
+          "duree": 4
+        }
+      ],
+      "loot": [
+        {
+          "objet": "aile_guepe",
+          "min": 2,
+          "max": 3,
+          "chance": 100
+        },
+        {
+          "objet": "dard_venimeux",
+          "min": 1,
+          "max": 2,
+          "chance": 50
+        },
+        {
+          "objet": "tete_guepe",
+          "min": 1,
+          "max": 1,
+          "chance": 16
+        }
+      ]
+    }
+  },
+  "serpent": {
+    "nom": "Serpent des rivières",
+    "emoji": "🐍",
+    "zone": "zone1",
+    "rang": "Sbire",
+    "niveau": 14,
+    "description": "Long serpent vert et bleu qui glisse entre les galets des rivières. Ses crochets sont pleins de venin.",
+    "hp": 94,
+    "mp": 0,
+    "atk": 8,
+    "matk": 0,
+    "def": 1,
+    "res": 0,
+    "vitesse": 3,
+    "modificateurs": {
+      "tranchant": 30,
+      "feu": 20,
+      "contondant": -10,
+      "eau": -30
+    },
+    "immunites": [
+      "poison"
+    ],
+    "attaque": {
+      "nom": "Morsure",
+      "type": "percant"
+    },
+    "competences": [
+      {
+        "type": "poison_periodique",
+        "nom": "Crochets venimeux",
+        "tous_les": 3,
+        "degats": 8,
+        "poison": 3,
+        "duree": 3
+      }
+    ],
+    "xp": 70,
+    "or": [
+      6,
+      14
+    ],
+    "loot": [
+      {
+        "objet": "ecaille_serpent",
+        "min": 1,
+        "max": 2,
+        "chance": 60
+      },
+      {
+        "objet": "fiole_poison",
+        "min": 1,
+        "max": 1,
+        "chance": 25
+      },
+      {
+        "objet": "pierre_eau",
+        "min": 1,
+        "max": 1,
+        "chance": 2
+      },
+      {
+        "objet": "parchemin_crochets_venin",
+        "min": 1,
+        "max": 1,
+        "chance": 1
+      }
+    ],
+    "rare": {
+      "nom": "Serpent Corail",
+      "emoji": "🪸",
+      "description": "Un serpent rouge et blanc aux reflets de corail. Son venin brûle comme du feu.",
+      "hp": 139,
+      "atk": 10,
+      "xp": 140,
+      "or": [
+        12,
+        28
+      ],
+      "competences": [
+        {
+          "type": "poison_periodique",
+          "nom": "Crochets venimeux",
+          "tous_les": 3,
+          "degats": 8,
+          "poison": 4,
+          "duree": 3
+        }
+      ],
+      "loot": [
+        {
+          "objet": "ecaille_serpent",
+          "min": 2,
+          "max": 3,
+          "chance": 100
+        },
+        {
+          "objet": "fiole_poison",
+          "min": 1,
+          "max": 2,
+          "chance": 50
+        },
+        {
+          "objet": "pierre_eau",
+          "min": 1,
+          "max": 1,
+          "chance": 5
+        },
+        {
+          "objet": "parchemin_crochets_venin",
+          "min": 1,
+          "max": 1,
+          "chance": 10
+        }
+      ]
+    }
+  },
+  "arbre_vivant": {
+    "nom": "Arbre vivant",
+    "emoji": "🌳",
+    "zone": "zone1",
+    "rang": "Élite",
+    "niveau": 32,
+    "description": "Un vieil arbre qui s'est arraché du sol. Ses racines marchent et ses branches frappent comme des massues.",
+    "hp": 272,
+    "mp": 0,
+    "atk": 16,
+    "matk": 0,
+    "def": 8,
+    "res": 3,
+    "vitesse": 1,
+    "modificateurs": {
+      "feu": 60,
+      "tranchant": 25,
+      "air": 10,
+      "percant": -30,
+      "contondant": -20,
+      "eau": -20
+    },
+    "immunites": [
+      "poison"
+    ],
+    "attaque": {
+      "nom": "Coup de branche",
+      "type": "contondant"
+    },
+    "competences": [
+      {
+        "type": "soin_self",
+        "nom": "Sève régénérante",
+        "seuil": 40,
+        "soin": 56,
+        "une_fois": true
+      },
+      {
+        "type": "attaque_speciale",
+        "nom": "Écrasement de racines",
+        "chance": 20,
+        "degats": 27,
+        "recharge": 4
+      }
+    ],
+    "xp": 200,
+    "or": [
+      16,
+      30
+    ],
+    "loot": [
+      {
+        "objet": "bois_vivant",
+        "min": 1,
+        "max": 2,
+        "chance": 60
+      },
+      {
+        "objet": "seve_ancienne",
+        "min": 1,
+        "max": 1,
+        "chance": 25
+      },
+      {
+        "objet": "pierre_foret",
+        "min": 1,
+        "max": 1,
+        "chance": 2
+      },
+      {
+        "objet": "parchemin_etreinte_racines",
+        "min": 1,
+        "max": 1,
+        "chance": 2
+      }
+    ],
+    "rare": {
+      "nom": "Chêne millénaire",
+      "emoji": "🌲",
+      "description": "Un arbre immense couvert de mousse dorée. On dit qu'il a vu naître la forêt.",
+      "hp": 408,
+      "atk": 20,
+      "xp": 400,
+      "or": [
+        32,
+        60
+      ],
+      "competences": [
+        {
+          "type": "soin_self",
+          "nom": "Sève régénérante",
+          "seuil": 40,
+          "soin": 60,
+          "une_fois": true
+        },
+        {
+          "type": "attaque_speciale",
+          "nom": "Écrasement de racines",
+          "chance": 25,
+          "degats": 22,
+          "recharge": 4
+        }
+      ],
+      "loot": [
+        {
+          "objet": "bois_vivant",
+          "min": 2,
+          "max": 3,
+          "chance": 100
+        },
+        {
+          "objet": "seve_ancienne",
+          "min": 1,
+          "max": 2,
+          "chance": 50
+        },
+        {
+          "objet": "pierre_foret",
+          "min": 1,
+          "max": 1,
+          "chance": 6
+        },
+        {
+          "objet": "parchemin_etreinte_racines",
+          "min": 1,
+          "max": 1,
+          "chance": 6
+        }
+      ]
+    }
+  },
+  "meute_loups": {
+    "nom": "Meute de loups",
+    "emoji": "🐺",
+    "zone": "zone1",
+    "rang": "Élite",
+    "niveau": 30,
+    "description": "Un chef de meute et ses loups. Ils chassent ensemble et encerclent leur proie.",
+    "chef": "Chef de meute",
+    "groupe": {
+      "nom": "Loup de la meute",
+      "hp": 52,
+      "atk": 5,
+      "min": 2,
+      "max": 3
+    },
+    "hp": 135,
+    "mp": 0,
+    "atk": 12,
+    "matk": 0,
+    "def": 4,
+    "res": 0,
+    "vitesse": 3,
+    "modificateurs": {
+      "feu": 30,
+      "percant": 10,
+      "air": 20,
+      "froid": -30
+    },
+    "immunites": [],
+    "attaque": {
+      "nom": "Morsure du chef",
+      "type": "tranchant"
+    },
+    "competences": [
+      {
+        "type": "buff_renfort",
+        "nom": "Hurlement de meute",
+        "seuil": 50,
+        "atk_bonus": 20,
+        "duree": 3,
+        "recharge": 10,
+        "renfort_chance": 30,
+        "renfort": {
+          "nom": "Loup de la meute",
+          "hp": 52,
+          "atk": 5
+        }
+      }
+    ],
+    "xp": 300,
+    "or": [
+      20,
+      40
+    ],
+    "loot": [
+      {
+        "objet": "viande_crue",
+        "min": 2,
+        "max": 3,
+        "chance": 80
+      },
+      {
+        "objet": "griffe_loup",
+        "min": 2,
+        "max": 3,
+        "chance": 40
+      },
+      {
+        "objet": "pelage_loup",
+        "min": 1,
+        "max": 2,
+        "chance": 15
+      }
+    ],
+    "rare": {
+      "nom": "Meute de l'Alpha",
+      "emoji": "🐺",
+      "description": "Le Loup Alpha mène sa meute. Ils sont plus nombreux et plus féroces.",
+      "hp": 202,
+      "atk": 15,
+      "xp": 600,
+      "or": [
+        40,
+        80
+      ],
+      "groupe": {
+        "nom": "Loup de la meute",
+        "hp": 40,
+        "atk": 5,
+        "min": 3,
+        "max": 4
+      },
+      "loot": [
+        {
+          "objet": "viande_crue",
+          "min": 3,
+          "max": 4,
+          "chance": 100
+        },
+        {
+          "objet": "griffe_loup",
+          "min": 3,
+          "max": 4,
+          "chance": 80
+        },
+        {
+          "objet": "pelage_loup",
+          "min": 1,
+          "max": 2,
+          "chance": 30
+        }
+      ]
+    }
+  },
+  "roi_slime": {
+    "nom": "Roi Slime",
+    "emoji": "👑",
+    "zone": "zone1",
+    "rang": "Boss",
+    "niveau": 50,
+    "boss": true,
+    "description": "Énorme slime vert, aussi grand qu'une maison, avec une couronne dorée sur le sommet.",
+    "hp": 621,
+    "mp": 30,
+    "atk": 37,
+    "matk": 8,
+    "def": 10,
+    "res": 5,
+    "vitesse": 1,
+    "modificateurs": {
+      "feu": 50,
+      "tranchant": 20,
+      "contondant": -30,
+      "eau": -30,
+      "air": 20
+    },
+    "immunites": [
+      "poison",
+      "etourdissement"
+    ],
+    "attaque": {
+      "nom": "Écrasement royal",
+      "type": "contondant"
+    },
+    "competences": [
+      {
+        "type": "invocation",
+        "nom": "Appel des Sujets",
+        "tous_les": 7,
+        "seuils": [
+          75,
+          50,
+          25
+        ],
+        "nombre": 2,
+        "nombre_bas": 3,
+        "seuil_bas": 25,
+        "garde": {
+          "nom": "Slime de la Garde",
+          "hp": 46,
+          "atk": 8
+        }
+      },
+      {
+        "type": "absorption",
+        "nom": "Absorption royale",
+        "seuil": 50,
+        "soin_par_garde": 23,
+        "recharge": 10
+      }
+    ],
+    "xp": 1250,
+    "or": [
+      150,
+      300
+    ],
+    "loot": [
+      {
+        "objet": "gelee_royale",
+        "min": 3,
+        "max": 5,
+        "chance": 100
+      },
+      {
+        "objet": "noyau_slime",
+        "min": 2,
+        "max": 3,
+        "chance": 25
+      },
+      {
+        "objet": "boule_guerison",
+        "min": 2,
+        "max": 2,
+        "chance": 25
+      },
+      {
+        "objet": "grand_noyau_royal",
+        "min": 1,
+        "max": 1,
+        "chance": 8
+      },
+      {
+        "objet": "couronne_or",
+        "min": 1,
+        "max": 1,
+        "chance": 1
+      },
+      {
+        "objet": "parchemin_eclat_gelee",
+        "min": 1,
+        "max": 1,
+        "chance": 5
+      }
+    ]
+  },
+  "empereur_slime": {
+    "nom": "Empereur Slime",
+    "emoji": "👑",
+    "zone": "zone1",
+    "rang": "Boss",
+    "niveau": 50,
+    "boss": true,
+    "est_rare": true,
+    "description": "Un slime rouge et or encore plus énorme, avec une couronne sertie de pierres précieuses et une cape de gelée.",
+    "hp": 800,
+    "mp": 50,
+    "atk": 43,
+    "matk": 10,
+    "def": 12,
+    "res": 6,
+    "vitesse": 1,
+    "modificateurs": {
+      "feu": 50,
+      "tranchant": 20,
+      "contondant": -30,
+      "eau": -30,
+      "air": 20
+    },
+    "immunites": [
+      "poison",
+      "etourdissement"
+    ],
+    "attaque": {
+      "nom": "Écrasement impérial",
+      "type": "contondant"
+    },
+    "competences": [
+      {
+        "type": "invocation",
+        "nom": "Appel des Sujets",
+        "tous_les": 7,
+        "seuils": [
+          75,
+          50,
+          25
+        ],
+        "nombre": 2,
+        "nombre_bas": 3,
+        "seuil_bas": 25,
+        "garde": {
+          "nom": "Garde Doré",
+          "hp": 60,
+          "atk": 10
+        }
+      },
+      {
+        "type": "absorption",
+        "nom": "Absorption royale",
+        "seuil": 50,
+        "soin_par_garde": 30,
+        "recharge": 10
+      }
+    ],
+    "xp": 2500,
+    "or": [
+      300,
+      600
+    ],
+    "loot": [
+      {
+        "objet": "gelee_royale",
+        "min": 5,
+        "max": 8,
+        "chance": 100
+      },
+      {
+        "objet": "noyau_slime",
+        "min": 3,
+        "max": 4,
+        "chance": 50
+      },
+      {
+        "objet": "boule_guerison",
+        "min": 3,
+        "max": 3,
+        "chance": 50
+      },
+      {
+        "objet": "grand_noyau_royal",
+        "min": 1,
+        "max": 1,
+        "chance": 16
+      },
+      {
+        "objet": "couronne_or",
+        "min": 1,
+        "max": 1,
+        "chance": 2
+      },
+      {
+        "objet": "gelee_imperiale",
+        "min": 1,
+        "max": 1,
+        "chance": 25
+      },
+      {
+        "objet": "sceptre_empereur",
+        "min": 1,
+        "max": 1,
+        "chance": 3
+      },
+      {
+        "objet": "parchemin_absorption",
+        "min": 1,
+        "max": 1,
+        "chance": 15
+      }
+    ]
+  },
+  "bonhomme_neige": {
+    "nom": "Bonhomme de neige maléfique",
+    "emoji": "⛄",
+    "zone": "zone1",
+    "rang": "Sbire",
+    "niveau": 6,
+    "noel": true,
+    "description": "Un bonhomme de neige au sourire tordu, avec des yeux de charbon qui brillent dans le noir.",
+    "hp": 45,
+    "mp": 0,
+    "atk": 5,
+    "matk": 0,
+    "def": 1,
+    "res": 0,
+    "vitesse": 1,
+    "modificateurs": {
+      "feu": 60,
+      "contondant": 20,
+      "eau": -20
+    },
+    "immunites": [],
+    "attaque": {
+      "nom": "Boule de neige",
+      "type": "contondant"
+    },
+    "competences": [
+      {
+        "type": "attaque_speciale",
+        "nom": "Avalanche miniature",
+        "chance": 20,
+        "degats": 10,
+        "recharge": 3
+      }
+    ],
+    "xp": 35,
+    "or": [
+      3,
+      7
+    ],
+    "loot": [
+      {
+        "objet": "boule_neige_eternelle",
+        "min": 1,
+        "max": 1,
+        "chance": 50
+      },
+      {
+        "objet": "baie_sauvage",
+        "min": 1,
+        "max": 2,
+        "chance": 25
+      }
+    ],
+    "rare": {
+      "nom": "Bonhomme de neige royal",
+      "emoji": "☃️",
+      "description": "Un bonhomme de neige géant coiffé d'un haut-de-forme en glace.",
+      "hp": 68,
+      "atk": 7,
+      "xp": 70,
+      "or": [
+        6,
+        14
+      ],
+      "competences": [
+        {
+          "type": "attaque_speciale",
+          "nom": "Avalanche",
+          "chance": 30,
+          "degats": 12,
+          "recharge": 3
+        }
+      ],
+      "loot": [
+        {
+          "objet": "boule_neige_eternelle",
+          "min": 2,
+          "max": 3,
+          "chance": 100
+        },
+        {
+          "objet": "baie_sauvage",
+          "min": 1,
+          "max": 3,
+          "chance": 50
+        }
+      ]
+    }
+  },
+  "lutin_voleur": {
+    "nom": "Lutin voleur",
+    "emoji": "🧝",
+    "zone": "zone1",
+    "rang": "Sbire",
+    "niveau": 15,
+    "noel": true,
+    "description": "Un petit lutin aux doigts agiles. Il fouille les sacs des aventuriers... et s'enfuit avec ce qu'il trouve.",
+    "hp": 85,
+    "mp": 0,
+    "atk": 8,
+    "matk": 0,
+    "def": 2,
+    "res": 0,
+    "vitesse": 3,
+    "modificateurs": {
+      "feu": 20,
+      "percant": 20,
+      "contondant": 10
+    },
+    "immunites": [],
+    "attaque": {
+      "nom": "Coup de sucre d'orge",
+      "type": "contondant"
+    },
+    "competences": [
+      {
+        "type": "vol",
+        "nom": "Doigts de fée",
+        "chance": 35,
+        "nombre": 1
+      },
+      {
+        "type": "attaque_speciale",
+        "nom": "Clochette assourdissante",
+        "chance": 20,
+        "degats": 14,
+        "recharge": 3
+      }
+    ],
+    "xp": 100,
+    "or": [
+      10,
+      20
+    ],
+    "loot": [
+      {
+        "objet": "clochette_lutin",
+        "min": 1,
+        "max": 1,
+        "chance": 45
+      },
+      {
+        "objet": "sucre_orge",
+        "min": 1,
+        "max": 2,
+        "chance": 35
+      }
+    ],
+    "rare": {
+      "nom": "Lutin chef",
+      "emoji": "🎩",
+      "description": "Le chef des lutins voleurs, avec un bonnet doré et un sac plein à craquer.",
+      "hp": 128,
+      "atk": 11,
+      "xp": 200,
+      "or": [
+        20,
+        40
+      ],
+      "competences": [
+        {
+          "type": "vol",
+          "nom": "Grande razzia",
+          "chance": 45,
+          "nombre": 2
+        },
+        {
+          "type": "attaque_speciale",
+          "nom": "Clochette assourdissante",
+          "chance": 25,
+          "degats": 16,
+          "recharge": 3
+        }
+      ],
+      "loot": [
+        {
+          "objet": "clochette_lutin",
+          "min": 2,
+          "max": 3,
+          "chance": 100
+        },
+        {
+          "objet": "sucre_orge",
+          "min": 2,
+          "max": 3,
+          "chance": 100
+        }
+      ]
+    }
+  },
+  "renne_enrage": {
+    "nom": "Renne enragé",
+    "emoji": "🦌",
+    "zone": "zone1",
+    "rang": "Élite",
+    "niveau": 30,
+    "noel": true,
+    "description": "Un renne égaré, les yeux rouges de colère. Ses bois sont couverts de givre.",
+    "hp": 200,
+    "mp": 0,
+    "atk": 15,
+    "matk": 0,
+    "def": 5,
+    "res": 1,
+    "vitesse": 3,
+    "modificateurs": {
+      "feu": 20,
+      "percant": 10,
+      "contondant": -10
+    },
+    "immunites": [],
+    "attaque": {
+      "nom": "Coup de sabot",
+      "type": "contondant"
+    },
+    "competences": [
+      {
+        "type": "rage",
+        "nom": "Fureur des neiges",
+        "seuil": 40,
+        "atk_bonus": 40,
+        "def_malus": 2,
+        "duree": 3
+      },
+      {
+        "type": "attaque_speciale",
+        "nom": "Charge des bois",
+        "chance": 25,
+        "degats": 26,
+        "recharge": 3
+      }
+    ],
+    "xp": 320,
+    "or": [
+      20,
+      40
+    ],
+    "loot": [
+      {
+        "objet": "bois_de_renne",
+        "min": 1,
+        "max": 1,
+        "chance": 45
+      },
+      {
+        "objet": "viande_crue",
+        "min": 1,
+        "max": 2,
+        "chance": 50
+      }
+    ],
+    "rare": {
+      "nom": "Renne au nez rouge",
+      "emoji": "🔴",
+      "description": "Un renne au nez qui brille comme une lanterne. Plus rapide, plus fort... et plus en colère.",
+      "hp": 300,
+      "atk": 19,
+      "xp": 640,
+      "or": [
+        40,
+        80
+      ],
+      "competences": [
+        {
+          "type": "rage",
+          "nom": "Fureur des neiges",
+          "seuil": 50,
+          "atk_bonus": 50,
+          "def_malus": 2,
+          "duree": 3
+        },
+        {
+          "type": "attaque_speciale",
+          "nom": "Charge lumineuse",
+          "chance": 30,
+          "degats": 30,
+          "recharge": 3
+        }
+      ],
+      "loot": [
+        {
+          "objet": "bois_de_renne",
+          "min": 2,
+          "max": 3,
+          "chance": 100
+        },
+        {
+          "objet": "viande_crue",
+          "min": 2,
+          "max": 3,
+          "chance": 100
+        }
+      ]
+    }
+  },
+  "golem_glace": {
+    "nom": "Golem de glace",
+    "emoji": "❄️",
+    "zone": "zone1",
+    "rang": "Élite",
+    "niveau": 40,
+    "noel": true,
+    "description": "Un colosse de glace taillé dans un glacier. Chaque pas fait trembler la neige.",
+    "hp": 330,
+    "mp": 0,
+    "atk": 18,
+    "matk": 0,
+    "def": 10,
+    "res": 4,
+    "vitesse": 1,
+    "modificateurs": {
+      "feu": 60,
+      "contondant": 30,
+      "tranchant": -10,
+      "percant": -15,
+      "eau": -50
+    },
+    "immunites": [
+      "poison"
+    ],
+    "attaque": {
+      "nom": "Poing de glace",
+      "type": "contondant"
+    },
+    "competences": [
+      {
+        "type": "soin_self",
+        "nom": "Regel",
+        "seuil": 40,
+        "soin": 80,
+        "une_fois": true
+      },
+      {
+        "type": "attaque_speciale",
+        "nom": "Pluie de grêle",
+        "chance": 25,
+        "degats": 30,
+        "recharge": 3
+      }
+    ],
+    "xp": 420,
+    "or": [
+      30,
+      55
+    ],
+    "loot": [
+      {
+        "objet": "coeur_de_glace",
+        "min": 1,
+        "max": 1,
+        "chance": 40
+      },
+      {
+        "objet": "pierre_eau",
+        "min": 1,
+        "max": 1,
+        "chance": 3
+      }
+    ],
+    "rare": {
+      "nom": "Golem de cristal",
+      "emoji": "💎",
+      "description": "Un golem de glace pure, transparent comme le cristal.",
+      "hp": 500,
+      "atk": 22,
+      "xp": 840,
+      "or": [
+        60,
+        110
+      ],
+      "competences": [
+        {
+          "type": "soin_self",
+          "nom": "Regel",
+          "seuil": 40,
+          "soin": 120,
+          "une_fois": true
+        },
+        {
+          "type": "attaque_speciale",
+          "nom": "Tempête de grêle",
+          "chance": 30,
+          "degats": 34,
+          "recharge": 3
+        }
+      ],
+      "loot": [
+        {
+          "objet": "coeur_de_glace",
+          "min": 2,
+          "max": 3,
+          "chance": 100
+        },
+        {
+          "objet": "pierre_eau",
+          "min": 1,
+          "max": 1,
+          "chance": 15
+        }
+      ]
+    }
+  },
+  "krampus": {
+    "nom": "Krampus des Glaces",
+    "emoji": "👹",
+    "zone": "zone1",
+    "rang": "Boss",
+    "niveau": 50,
+    "boss": true,
+    "noel": true,
+    "description": "La créature qui a volé les cadeaux de Firstia. Des cornes noires, une fourrure couverte de givre, et des chaînes qui tintent à chaque pas.",
+    "hp": 620,
+    "mp": 30,
+    "atk": 33,
+    "matk": 8,
+    "def": 10,
+    "res": 6,
+    "vitesse": 1,
+    "modificateurs": {
+      "feu": 40,
+      "tranchant": 10,
+      "eau": -30
+    },
+    "immunites": [
+      "poison"
+    ],
+    "attaque": {
+      "nom": "Coup de verges",
+      "type": "tranchant"
+    },
+    "competences": [
+      {
+        "type": "invocation",
+        "nom": "Appel des lutins",
+        "tous_les": 7,
+        "seuils": [
+          70,
+          40
+        ],
+        "nombre": 1,
+        "nombre_bas": 2,
+        "seuil_bas": 40,
+        "garde": {
+          "nom": "Lutin du Krampus",
+          "hp": 50,
+          "atk": 7
+        }
+      },
+      {
+        "type": "rage",
+        "nom": "Colère de l'hiver",
+        "seuil": 35,
+        "atk_bonus": 20,
+        "def_malus": 3,
+        "duree": 4
+      },
+      {
+        "type": "attaque_speciale",
+        "nom": "Chaînes de glace",
+        "chance": 20,
+        "degats": 44,
+        "recharge": 3
+      }
+    ],
+    "xp": 1500,
+    "or": [
+      200,
+      350
+    ],
+    "loot": [
+      {
+        "objet": "corne_krampus",
+        "min": 1,
+        "max": 2,
+        "chance": 100
+      },
+      {
+        "objet": "sac_mystere_noel",
+        "min": 1,
+        "max": 1,
+        "chance": 30
+      },
+      {
+        "objet": "plan_forge_noel",
+        "min": 1,
+        "max": 1,
+        "chance": 10
+      },
+      {
+        "objet": "coeur_de_glace",
+        "min": 1,
+        "max": 2,
+        "chance": 50
+      }
+    ]
+  },
+  "krampus_dore": {
+    "nom": "Krampus Doré",
+    "emoji": "🌟",
+    "zone": "zone1",
+    "rang": "Boss",
+    "niveau": 50,
+    "boss": true,
+    "noel": true,
+    "description": "Une légende : un Krampus à la fourrure dorée, qui garde le plus beau des cadeaux volés.",
+    "hp": 690,
+    "mp": 40,
+    "atk": 33,
+    "matk": 10,
+    "def": 12,
+    "res": 8,
+    "vitesse": 2,
+    "modificateurs": {
+      "feu": 40,
+      "tranchant": 10,
+      "eau": -30
+    },
+    "immunites": [
+      "poison"
+    ],
+    "attaque": {
+      "nom": "Coup de verges dorées",
+      "type": "tranchant"
+    },
+    "competences": [
+      {
+        "type": "invocation",
+        "nom": "Appel des lutins dorés",
+        "tous_les": 6,
+        "seuils": [
+          75,
+          50,
+          25
+        ],
+        "nombre": 1,
+        "nombre_bas": 2,
+        "seuil_bas": 30,
+        "garde": {
+          "nom": "Lutin doré",
+          "hp": 55,
+          "atk": 8
+        }
+      },
+      {
+        "type": "rage",
+        "nom": "Colère dorée",
+        "seuil": 35,
+        "atk_bonus": 25,
+        "def_malus": 3,
+        "duree": 4
+      },
+      {
+        "type": "attaque_speciale",
+        "nom": "Chaînes d'or",
+        "chance": 20,
+        "degats": 44,
+        "recharge": 3
+      }
+    ],
+    "xp": 3000,
+    "or": [
+      400,
+      700
+    ],
+    "loot": [
+      {
+        "objet": "corne_krampus",
+        "min": 3,
+        "max": 3,
+        "chance": 100
+      },
+      {
+        "objet": "sac_mystere_noel",
+        "min": 1,
+        "max": 2,
+        "chance": 100
+      },
+      {
+        "objet": "plan_forge_noel",
+        "min": 1,
+        "max": 1,
+        "chance": 50
+      },
+      {
+        "objet": "hotte_pere_hiver",
+        "min": 1,
+        "max": 1,
+        "chance": 10
+      }
+    ]
+  },
+  "_noel": "Mobs de Noël (\"noel\": true) : n'apparaissent que pendant l'event (config.json → noel), dans les zones listées dans noel.mobs. Type de compétence 'vol' : vole 'nombre' objet(s) du sac d'expédition ; on les récupère en battant le mob."
+}

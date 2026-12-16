@@ -1,0 +1,2027 @@
+{
+  "_info": "Habitants (PNJ) des villages, utilisés par /parler. Chaque PNJ a un dialogue avec 2 réponses. role : histoire (quête principale), quete (donne une quête), rumeur, habitant. quete = id d'une quête de la liste 'quetes' plus bas, proposée par ce PNJ : 'proposition' contient la question, la bonne réponse a \"bon\": true. Une MAUVAISE réponse bloque le PNJ jusqu'au lendemain (minuit, heure de Paris). pickpocket = % de chance que le PNJ vole de l'argent ou un objet pendant la discussion, puis s'enfuie jusqu'au lendemain. Les quêtes de cette liste ne s'acceptent qu'en parlant au PNJ, mais se rendent avec /quetes dans le village. Étape 'parler' : il faut parler au PNJ indiqué (il pose alors sa propre question).",
+  "pnj": {
+    "firstia": [
+      {
+        "id": "aldric",
+        "nom": "Aldric l'Ancien",
+        "emoji": "👴",
+        "role": "histoire",
+        "presentation": "Le doyen du village, assis près de la fontaine.",
+        "dialogue": {
+          "texte": "« J'ai vu passer bien des aventuriers, petit. Peu sont revenus avec des histoires dignes d'être racontées. »",
+          "choix": [
+            {
+              "label": "Je serai celui qui reviendra.",
+              "reponse": "« Hé hé... J'aime ce regard. Reviens me voir quand tu auras grandi. »"
+            },
+            {
+              "label": "Vous racontez ça à tout le monde ?",
+              "reponse": "« Seulement à ceux qui m'écoutent. Toi, tu m'écoutes. C'est déjà ça. »"
+            }
+          ]
+        },
+        "quete": "h1",
+        "proposition": {
+          "texte": "« Depuis quelques lunes, la forêt murmure la nuit. Les slimes s'agitent jusqu'aux remparts, et personne ne sait pourquoi. J'ai besoin de quelqu'un de patient... Tu sais écouter les anciens ? »",
+          "choix": [
+            {
+              "label": "Oui. Racontez-moi ce qui se passe.",
+              "reponse": "« Bien. Commence par calmer les slimes, puis va voir Mila : elle a remarqué quelque chose. »",
+              "bon": true
+            },
+            {
+              "label": "Les vieux, ça radote. Donnez-moi juste l'or.",
+              "reponse": "« ... L'or ? Reviens quand tu auras appris le respect. Demain, peut-être. »",
+              "bon": false
+            }
+          ]
+        },
+        "pendant": "« Alors, ces slimes ? Et as-tu parlé à Mila ? »"
+      },
+      {
+        "id": "mila",
+        "nom": "Mila l'Herboriste",
+        "emoji": "🌿",
+        "role": "rumeur",
+        "presentation": "La marchande du village, les mains vertes de plantes.",
+        "dialogue": {
+          "texte": "« Une potion pour la route ? Mes herbes viennent des clairières près de la rivière. Enfin... celles qui n'ont pas fané. »",
+          "choix": [
+            {
+              "label": "Pourquoi elles fanent ?",
+              "reponse": "« Si je le savais ! Toujours celles près de l'eau. Comme si l'eau était... fatiguée. »"
+            },
+            {
+              "label": "Tu as une potion gratuite ?",
+              "reponse": "« Gratuite ? Ha ! Rapporte-moi des herbes et on en reparle. »"
+            }
+          ]
+        }
+      },
+      {
+        "id": "agathe",
+        "nom": "Sœur Agathe",
+        "emoji": "⛑️",
+        "role": "habitant",
+        "presentation": "Elle tient l'hôpital de Firstia.",
+        "dialogue": {
+          "texte": "« Encore toi ? Ah non, c'était quelqu'un d'autre. Vous vous ressemblez tous quand vous arrivez couverts de bave de slime. »",
+          "choix": [
+            {
+              "label": "Merci de soigner tout le monde.",
+              "reponse": "« C'est mon travail. Mais un merci, ça fait toujours plaisir. Fais attention à toi. »"
+            },
+            {
+              "label": "Vos soins sont trop chers !",
+              "reponse": "« Les bandages ne poussent pas sur les arbres, mon grand. Enfin... pas encore. »"
+            }
+          ]
+        }
+      },
+      {
+        "id": "brom",
+        "nom": "Brom le Forgeron",
+        "emoji": "🔨",
+        "role": "habitant",
+        "presentation": "Les bras couverts de suie, il tape sur son enclume.",
+        "dialogue": {
+          "texte": "« Une bonne arme, c'est une arme qu'on entretient. Les griffes de loup, ça fait de très bonnes lames, tu savais ? »",
+          "choix": [
+            {
+              "label": "Tu peux améliorer mon arme ?",
+              "reponse": "« Bien sûr ! Passe par /forgeron, bouton 🌳 Mon arme. Chaque arme a son arbre : rapporte-moi les bons morceaux de monstres et je la transforme en une arme plus forte. Avec moi, ça ne rate jamais. Les armures, elles, je les renforce de +1 à +5... et là, ça peut rater. »"
+            },
+            {
+              "label": "Tu as déjà vu une carte du monde ?",
+              "reponse": "« Une carte ? Il paraît qu'un cartographe nomade en dessine. Avec son plan, je pourrais t'en fabriquer une. »"
+            }
+          ]
+        }
+      },
+      {
+        "id": "roland",
+        "nom": "Capitaine Roland",
+        "emoji": "🛡️",
+        "role": "quete",
+        "presentation": "Le chef de la garde, toujours en armure.",
+        "dialogue": {
+          "texte": "« Le Roi Slime... Mon père l'a affronté. Il dit qu'il avait quelque chose qui brillait dans le ventre. Moi, je reste derrière mes remparts. »",
+          "choix": [
+            {
+              "label": "Un jour, je le vaincrai.",
+              "reponse": "« Niveau 50 au moins, et beaucoup de potions. Je dis ça, je dis rien. »"
+            },
+            {
+              "label": "Vous avez peur ?",
+              "reponse": "« Peur ? Non. Je suis... prudent. C'est différent. Rompez ! »"
+            }
+          ]
+        },
+        "quete": "fi_ronde",
+        "proposition": {
+          "texte": "« Mes gardes sont épuisés. Des champignons rôdent sur la route et on a vu des serpents dans le fossé. Tu fais la ronde à leur place ? Mais je ne prends que des recrues disciplinées. Garde à vous ! »",
+          "choix": [
+            {
+              "label": "*Se mettre au garde-à-vous* Oui, capitaine !",
+              "reponse": "« Parfait ! Voilà une recrue comme je les aime. Au travail ! »",
+              "bon": true
+            },
+            {
+              "label": "*Bâiller* Pas besoin de crier...",
+              "reponse": "« INDISCIPLINE ! Hors de ma vue jusqu'à demain ! »",
+              "bon": false
+            }
+          ]
+        },
+        "pendant": "« La ronde n'est pas finie, soldat ! »"
+      },
+      {
+        "id": "pip",
+        "nom": "Pip le gamin des rues",
+        "emoji": "🧒",
+        "role": "habitant",
+        "presentation": "Un petit garçon aux poches bien remplies...",
+        "pickpocket": 35,
+        "dialogue": {
+          "texte": "« M'sieur, m'dame ! Vous êtes un vrai aventurier ? Vous avez tué un loup ? Deux loups ? CENT loups ? »",
+          "choix": [
+            {
+              "label": "Des centaines, au moins.",
+              "reponse": "« WOAAAH ! Quand je serai grand, je ferai pareil ! »"
+            },
+            {
+              "label": "Juste quelques slimes, pour l'instant.",
+              "reponse": "« Bah... Tout le monde commence par les slimes. Même le Capitaine ! »"
+            }
+          ]
+        }
+      },
+      {
+        "id": "lysandre",
+        "nom": "Lysandre le Barde",
+        "emoji": "🎻",
+        "role": "rumeur",
+        "presentation": "Il chante près de la taverne pour quelques pièces.",
+        "dialogue": {
+          "texte": "« ♪ Au-dessus des arbres flottent des tours de pierre bleue, où les mages lisent le ciel et parlent avec les feux ♪ ... Tu connais la Ville des Magiciens ? »",
+          "choix": [
+            {
+              "label": "Elle existe vraiment ?",
+              "reponse": "« Bien sûr ! On la trouve parfois en expédition, si on a de la chance. Les mages y étudient les grimoires et les sorts. »"
+            },
+            {
+              "label": "Tu chantes faux.",
+              "reponse": "« L'art est incompris de son vivant. Comme moi. Comme toujours. »"
+            }
+          ]
+        }
+      },
+      {
+        "id": "tom",
+        "nom": "Vieux Tom le pêcheur",
+        "emoji": "🎣",
+        "role": "rumeur",
+        "presentation": "Il pêche dans la rivière depuis 60 ans.",
+        "dialogue": {
+          "texte": "« Dans la rivière, on ne trouve plus que des serpents. Mais parfois... des pierres qui brillent. Bleues, vertes, et même blanches comme le vent. »",
+          "choix": [
+            {
+              "label": "Des pierres précieuses ?",
+              "reponse": "« Eau, Forêt et Air, qu'on les appelle. Longe les rivières pendant tes expéditions, tu en trouveras. Les forgerons les adorent. »"
+            },
+            {
+              "label": "Ça mord, aujourd'hui ?",
+              "reponse": "« Seulement les serpents. Et eux, ils mordent fort. »"
+            }
+          ]
+        }
+      },
+      {
+        "id": "pere_hiver",
+        "nom": "Le Père Hiver",
+        "emoji": "🎅",
+        "role": "histoire",
+        "event": "noel",
+        "presentation": "Un vieil homme à la longue barbe blanche, assis près de la fontaine gelée. Son traîneau est vide.",
+        "dialogue": {
+          "texte": "« Ho... ho... Pardon, je n'ai plus vraiment le cœur à rire. Mon traîneau était plein de cadeaux pour les enfants de Firstia. »",
+          "choix": [
+            {
+              "label": "Qui a fait ça ?",
+              "reponse": "« Le Krampus des Glaces. Une vieille créature qui déteste la joie... Il rôde dans la forêt avec ses lutins. »"
+            },
+            {
+              "label": "Vous êtes le vrai Père Noël ?",
+              "reponse": "« Ici, on m'appelle le Père Hiver. Le nom change selon les pays... mais le sourire des enfants, lui, est partout pareil. »"
+            }
+          ]
+        },
+        "quetes_chaine": [
+          "noel1",
+          "noel2",
+          "noel3",
+          "noel4"
+        ],
+        "propositions": {
+          "noel1": {
+            "texte": "« Les cadeaux sont tombés du sac du Krampus pendant sa fuite. Ils sont éparpillés dans la neige... et des bonshommes de neige maléfiques les gardent. Tu veux bien m'aider ? »",
+            "choix": [
+              {
+                "label": "Bien sûr ! Pas de Noël sans cadeaux.",
+                "reponse": "« Ho ho ho ! Voilà qui réchauffe mon vieux cœur ! Commence par les Plaines, près de Firstia. »",
+                "bon": true
+              },
+              {
+                "label": "Si je trouve des cadeaux, je les garde.",
+                "reponse": "« ... Je vois. Le Krampus a des disciples, finalement. Reviens demain, quand tu auras réfléchi. »",
+                "bon": false
+              }
+            ]
+          },
+          "noel2": {
+            "texte": "« Les cadeaux que tu as rapportés portaient de petites traces de pas... des lutins ! Des lutins voleurs, qui pillent les sacs des voyageurs. Ils doivent savoir où se cache le Krampus. »",
+            "choix": [
+              {
+                "label": "Des lutins ? C'est mignon, je les laisse tranquilles.",
+                "reponse": "« Mignons ? Ils t'auraient volé tes chaussettes sans hésiter. Reviens demain, quand tu les auras vus à l'œuvre. »",
+                "bon": false
+              },
+              {
+                "label": "Faisons-les parler !",
+                "reponse": "« Doucement, ce sont de petites créatures... mais chaque clochette qu'ils portent sonne quand le Krampus les appelle. Rapporte-m'en quelques-unes. »",
+                "bon": true
+              }
+            ]
+          },
+          "noel3": {
+            "texte": "« Les clochettes sonnent toutes vers le cœur de la forêt. Le Krampus a réveillé le froid ancien : des rennes devenus fous, des golems de glace... Ils gardent le chemin de son repaire. »",
+            "choix": [
+              {
+                "label": "Je passerai, quoi qu'il en coûte.",
+                "reponse": "« Prends ce chocolat chaud pour la route. Et rapporte-moi des cœurs de glace : avec eux, je pourrai sentir où il se cache. »",
+                "bon": true
+              },
+              {
+                "label": "Le froid ? Je vais plutôt rester au chaud.",
+                "reponse": "« Je comprends... Le froid fait peur à tout le monde. Reviens demain, quand ton courage sera réchauffé. »",
+                "bon": false
+              }
+            ]
+          },
+          "noel4": {
+            "texte": "« Je le sens... Le Krampus des Glaces rôde dans la forêt, son sac plein de cadeaux. Il se montrera à ceux qui ont vaincu assez de ses créatures. C'est le moment, petit. »",
+            "choix": [
+              {
+                "label": "Et si on lui laissait les cadeaux ?",
+                "reponse": "« ... Et les enfants, alors ? Non. Reviens demain, quand tu penseras un peu plus aux autres. »",
+                "bon": false
+              },
+              {
+                "label": "Je vais lui reprendre ces cadeaux.",
+                "reponse": "« Alors va. Et souviens-toi : on ne le bat pas avec la force seule. Le feu le fait reculer. »",
+                "bon": true
+              }
+            ]
+          }
+        },
+        "pendant": "« Alors, ces cadeaux ? Les enfants regardent ma charrette vide tous les matins... »"
+      },
+      {
+        "id": "pimprenelle",
+        "nom": "Pimprenelle la Lutine",
+        "emoji": "🧝‍♀️",
+        "role": "quete",
+        "event": "noel",
+        "presentation": "Une petite lutine au bonnet vert, une liste interminable à la main. Elle, au moins, ne vole rien.",
+        "dialogue": {
+          "texte": "« Pas tous les lutins sont des voleurs, hein ! Moi, je travaille pour le Père Hiver. J'ai une liste de missions longue comme ça ! »",
+          "choix": [
+            {
+              "label": "Tu as encore du travail pour moi ?",
+              "reponse": "« Une mission par jour, pas plus ! Le Père Hiver dit qu'il faut dormir aussi. Reviens demain ! »"
+            },
+            {
+              "label": "Pourquoi les autres lutins volent ?",
+              "reponse": "« Le Krampus leur a promis tous les bonbons du monde. Ils sont... très gourmands. »"
+            }
+          ]
+        },
+        "quetes_du_jour": [
+          "nq_bonhommes",
+          "nq_cadeaux",
+          "nq_lutins",
+          "nq_clochettes",
+          "nq_rennes",
+          "nq_golems"
+        ],
+        "proposition": {
+          "texte": "« Coucou ! J'ai une mission pour aujourd'hui, pour aider le Père Hiver. Tu es partant ? Attention, c'est sérieux : le Père Hiver compte sur nous ! »",
+          "choix": [
+            {
+              "label": "Je suis partant ! Donne-moi la liste.",
+              "reponse": "« Super ! Voilà ta mission du jour. Reviens me voir à Firstia quand c'est fait ! »",
+              "bon": true
+            },
+            {
+              "label": "Une lutine ? Tu vas me voler mon sac, oui !",
+              "reponse": "« Hé ! Je ne suis PAS comme eux ! Bon... reviens demain, et sois plus poli. »",
+              "bon": false
+            }
+          ]
+        }
+      }
+    ],
+    "pierrelune": [
+      {
+        "id": "berthe",
+        "nom": "Berthe l'Épicière",
+        "emoji": "🧺",
+        "role": "habitant",
+        "presentation": "La marchande du hameau.",
+        "dialogue": {
+          "texte": "« Encore les gobelins cette nuit ! Ils ont pris trois sacs de grain et ma meilleure casserole. Ma CASSEROLE ! »",
+          "choix": [
+            {
+              "label": "Je vais les chasser.",
+              "reponse": "« Ah, merci ! Regarde le tableau des quêtes, il y a du travail. »"
+            },
+            {
+              "label": "Une casserole, c'est pas grave.",
+              "reponse": "« Pas grave ?! C'était celle de ma grand-mère ! »"
+            }
+          ]
+        }
+      },
+      {
+        "id": "tobias",
+        "nom": "Tobias, gardien du puits",
+        "emoji": "🪣",
+        "role": "histoire",
+        "presentation": "Un vieil homme qui ne quitte jamais son puits.",
+        "dialogue": {
+          "texte": "« Ce puits est plus vieux que le village. On dit qu'il descend jusqu'aux racines de la forêt. »",
+          "choix": [
+            {
+              "label": "Il descend vraiment si loin ?",
+              "reponse": "« Personne n'est allé voir. Et personne n'ira, tant que je serai là. »"
+            },
+            {
+              "label": "Je peux y jeter une pièce ?",
+              "reponse": "« Si tu veux. Mais le puits n'exauce pas les vœux. Il les écoute, c'est tout. »"
+            }
+          ]
+        },
+        "quete": "h3",
+        "proposition": {
+          "texte": "« Écoute... Tu entends ? Le puits chante. Depuis que des serpents remontent la rivière jusqu'ici, l'eau brille la nuit. Gaspard m'a dit que tu cherches la vérité. Tu sais garder un secret ? »",
+          "choix": [
+            {
+              "label": "Oui. Rien ne sortira d'ici.",
+              "reponse": "« Alors écoute bien : chasse ces serpents et trouve ce qui fait briller l'eau. Une pierre, je crois. »",
+              "bon": true
+            },
+            {
+              "label": "Ça dépend combien on me paie.",
+              "reponse": "« Un secret qui se vend n'est plus un secret. Va-t'en. Reviens demain, peut-être. »",
+              "bon": false
+            }
+          ]
+        },
+        "pendant": "« L'eau chante toujours... As-tu trouvé la pierre ? »"
+      },
+      {
+        "id": "lina",
+        "nom": "Lina",
+        "emoji": "👧",
+        "role": "quete",
+        "presentation": "Une petite fille qui serre un chat dans ses bras.",
+        "dialogue": {
+          "texte": "« Mon chat s'appelle Moustache. Il a peur des lapins. Les lapins d'ici, ils ont des dents comme des couteaux ! »",
+          "choix": [
+            {
+              "label": "Moustache est très courageux.",
+              "reponse": "« Tu crois ? Il a l'air content que tu dises ça. Miaou ! »"
+            },
+            {
+              "label": "Un chat qui a peur des lapins ?",
+              "reponse": "« T'as jamais vu un Vorpalin de près, toi. »"
+            }
+          ]
+        },
+        "quete": "p_lina",
+        "proposition": {
+          "texte": "« Les Vorpalins ont encore fait peur à Moustache. Il ne veut plus sortir... Tu peux les faire partir ? Tu promets de ne pas leur faire peur à LUI, hein ? »",
+          "choix": [
+            {
+              "label": "Promis. Moustache est mon ami.",
+              "reponse": "« Merci ! Moustache te fait un câlin. Enfin, presque. »",
+              "bon": true
+            },
+            {
+              "label": "Je préfère les chiens, moi.",
+              "reponse": "« ... Moustache t'a entendu. On ne te parle plus. Jusqu'à demain ! »",
+              "bon": false
+            }
+          ]
+        },
+        "pendant": "« Les lapins sont encore là... Moustache tremble. »"
+      },
+      {
+        "id": "bernard",
+        "nom": "Gros Bernard",
+        "emoji": "🍺",
+        "role": "habitant",
+        "presentation": "Le patron de la taverne, toujours de bonne humeur.",
+        "dialogue": {
+          "texte": "« Bienvenue au Puits Joyeux ! Le seul endroit où le puits ne chante pas. Moi, je chante, par contre. »",
+          "choix": [
+            {
+              "label": "Une tisane, s'il vous plaît.",
+              "reponse": "« Une tisane ! Hahaha ! Bon, d'accord, mais tu ne le dis à personne. »"
+            },
+            {
+              "label": "Pitié, ne chantez pas.",
+              "reponse": "« Trop tard ! ♪ La la laaaa ♪ ... Tu vois, ce n'était pas si terrible. »"
+            }
+          ]
+        }
+      },
+      {
+        "id": "encapuchonne",
+        "nom": "Un voyageur encapuchonné",
+        "emoji": "🕵️",
+        "role": "habitant",
+        "presentation": "On ne voit pas son visage.",
+        "pickpocket": 40,
+        "dialogue": {
+          "texte": "« ... Tu me regardes trop longtemps, étranger. Les gens curieux perdent des choses, par ici. »",
+          "choix": [
+            {
+              "label": "Je ne voulais pas vous déranger.",
+              "reponse": "« Hm. Sage décision. Continue ta route. »"
+            },
+            {
+              "label": "Qui êtes-vous ?",
+              "reponse": "« Personne. Et c'est très bien comme ça. »"
+            }
+          ]
+        }
+      },
+      {
+        "id": "rose",
+        "nom": "Mamie Rose",
+        "emoji": "👵",
+        "role": "rumeur",
+        "presentation": "Elle tricote sur le pas de sa porte.",
+        "dialogue": {
+          "texte": "« Quand j'étais petite, ma mère parlait d'un village perdu dans une brume d'argent. Les lapins blancs y montent la garde. Personne ne le trouve exprès. »",
+          "choix": [
+            {
+              "label": "Comment on le trouve ?",
+              "reponse": "« Par hasard, mon petit. Seulement par hasard. Et c'est très, très rare. »"
+            },
+            {
+              "label": "C'est juste une légende.",
+              "reponse": "« Comme le Roi Slime, hein ? Et pourtant il existe. »"
+            }
+          ]
+        }
+      }
+    ],
+    "ferme_trois_collines": [
+      {
+        "id": "gaspard",
+        "nom": "Gaspard le Fermier",
+        "emoji": "🧑‍🌾",
+        "role": "histoire",
+        "presentation": "Le propriétaire de la ferme, l'air inquiet.",
+        "dialogue": {
+          "texte": "« Entre les Vorpalins qui mangent mes carottes et les loups qui rôdent la nuit, je ne dors plus beaucoup. »",
+          "choix": [
+            {
+              "label": "Je peux vous aider.",
+              "reponse": "« Regarde le tableau des quêtes, il y a toujours des lapins à chasser. »"
+            },
+            {
+              "label": "Achetez un chien.",
+              "reponse": "« J'en ai un. Biscuit. Il a peur de tout. »"
+            }
+          ]
+        },
+        "quete": "h2",
+        "proposition": {
+          "texte": "« Aldric t'envoie ? Alors écoute : des cercles de champignons ont poussé dans mes champs, et ils... bougent. La nuit, je les entends marcher. Tu me crois, au moins ? »",
+          "choix": [
+            {
+              "label": "Je vous crois. Montrez-moi.",
+              "reponse": "« Enfin quelqu'un qui ne se moque pas ! Détruis-les et rapporte-m'en quelques-uns. »",
+              "bon": true
+            },
+            {
+              "label": "Des champignons qui marchent ? Vous avez trop bu.",
+              "reponse": "« Tout le monde dit ça ! Va-t'en ! Reviens demain si tu as changé d'avis. »",
+              "bon": false
+            }
+          ]
+        },
+        "pendant": "« Ces champignons sont toujours là... Je les entends encore la nuit. »"
+      },
+      {
+        "id": "margot",
+        "nom": "Margot la fermière",
+        "emoji": "👩‍🌾",
+        "role": "habitant",
+        "presentation": "Elle trait les vaches en chantonnant.",
+        "dialogue": {
+          "texte": "« Le lait est frais du matin ! Enfin, les vaches sont un peu stressées avec les loups. Le lait est... nerveux. »",
+          "choix": [
+            {
+              "label": "Du lait nerveux ?",
+              "reponse": "« Il tourne tout seul. Même dans le seau. C'est bizarre, hein ? »"
+            },
+            {
+              "label": "Je vais protéger vos vaches.",
+              "reponse": "« Oh, merci ! Les vaches te remercient aussi. Meuh. »"
+            }
+          ]
+        }
+      },
+      {
+        "id": "jules",
+        "nom": "Jules le vacher",
+        "emoji": "🐄",
+        "role": "rumeur",
+        "presentation": "Il garde le troupeau avec un long bâton.",
+        "dialogue": {
+          "texte": "« Avant, les loups chassaient seuls. Maintenant, ils viennent en meute, avec un chef. Ils encerclent leur proie. C'est nouveau, ça. »",
+          "choix": [
+            {
+              "label": "Comment on bat une meute ?",
+              "reponse": "« Frappe tous les loups, pas seulement le chef. Les archers et leur pluie de flèches font des merveilles. »"
+            },
+            {
+              "label": "Les loups, c'est pas si dangereux.",
+              "reponse": "« Un loup, non. Quatre loups en même temps... reviens me dire ça après. »"
+            }
+          ]
+        }
+      },
+      {
+        "id": "leon",
+        "nom": "Petit Léon",
+        "emoji": "🧸",
+        "role": "quete",
+        "presentation": "Le fils de Gaspard construit un épouvantail.",
+        "dialogue": {
+          "texte": "« Mon épouvantail fait peur aux corbeaux. Mais pas aux Vorpalins. Eux, ils le mangent. »",
+          "choix": [
+            {
+              "label": "Il est très réussi !",
+              "reponse": "« Merci ! Il s'appelle Monsieur Paille. »"
+            },
+            {
+              "label": "Il ne fait peur à personne.",
+              "reponse": "« Hé ! Monsieur Paille fait de son mieux ! »"
+            }
+          ]
+        },
+        "quete": "fe_leon",
+        "proposition": {
+          "texte": "« Je veux faire un épouvantail qui fait peur aux LAPINS. Avec de la fourrure de lapin, ils croiront que c'est un gros lapin méchant ! Tu m'aides ? Tu trouves que c'est une bonne idée, hein ? »",
+          "choix": [
+            {
+              "label": "C'est une idée géniale !",
+              "reponse": "« Ouiii ! Rapporte-moi des pelages de lapin et des baies pour les yeux ! »",
+              "bon": true
+            },
+            {
+              "label": "C'est l'idée la plus bête du monde.",
+              "reponse": "« ... *snif* ... Papa ! Le monsieur est méchant ! » (Léon boude jusqu'à demain.)",
+              "bon": false
+            }
+          ]
+        },
+        "pendant": "« Tu as les pelages et les baies ? Monsieur Paille 2 attend ! »"
+      },
+      {
+        "id": "biscuit",
+        "nom": "Biscuit le chien",
+        "emoji": "🐕",
+        "role": "habitant",
+        "presentation": "Le chien de la ferme. Il remue la queue.",
+        "dialogue": {
+          "texte": "« Wouf ? »",
+          "choix": [
+            {
+              "label": "*Le caresser*",
+              "reponse": "« Wouf wouf ! » *Biscuit se roule par terre de bonheur.*"
+            },
+            {
+              "label": "*Lui lancer un bâton*",
+              "reponse": "*Biscuit regarde le bâton, te regarde, puis va se cacher derrière Margot.*"
+            }
+          ]
+        }
+      }
+    ],
+    "camp_bucherons": [
+      {
+        "id": "olaf",
+        "nom": "Olaf le Bûcheron",
+        "emoji": "🪓",
+        "role": "histoire",
+        "presentation": "Un géant barbu, la hache sur l'épaule.",
+        "dialogue": {
+          "texte": "« Le bois, c'est la vie ! Enfin, sauf quand le bois essaie de te tuer. Ça, c'est nouveau. »",
+          "choix": [
+            {
+              "label": "Le bois essaie de vous tuer ?",
+              "reponse": "« Des arbres qui marchent, l'ami. J'ai vu ça de mes yeux. »"
+            },
+            {
+              "label": "Vous vendez des haches ?",
+              "reponse": "« Les haches, c'est le forgeron de Firstia qui les fabrique. Ici, on vend des boucliers en bois et de quoi tenir le coup : va voir /marchand. »"
+            }
+          ]
+        },
+        "quete": "h4",
+        "proposition": {
+          "texte": "« Tobias t'envoie, hein ? Alors écoute : des arbres se sont arrachés du sol. J'ai perdu trois haches contre eux. On dirait qu'ils protègent quelque chose au fond des bois. Tu es sûr d'être assez solide pour ça ? »",
+          "choix": [
+            {
+              "label": "Je suis prêt. On y va ensemble ?",
+              "reponse": "« Ha ! J'aime ça. Toi devant, moi derrière... très loin derrière. Abats-les et trouve ce qu'ils cachent. »",
+              "bon": true
+            },
+            {
+              "label": "Des arbres ? Je vais juste les éviter.",
+              "reponse": "« Un froussard ! Reviens demain quand tu auras du courage. »",
+              "bon": false
+            }
+          ]
+        },
+        "pendant": "« Alors, ces arbres ? Tu as trouvé ce qu'ils protégeaient ? »"
+      },
+      {
+        "id": "ingrid",
+        "nom": "Ingrid la Hache",
+        "emoji": "💪",
+        "role": "habitant",
+        "presentation": "La meilleure bûcheronne du camp.",
+        "dialogue": {
+          "texte": "« Je coupe trois arbres pendant qu'Olaf en coupe un. Mais ne lui dis pas, il est susceptible. »",
+          "choix": [
+            {
+              "label": "Votre secret ?",
+              "reponse": "« Frapper toujours au même endroit. Et le petit déjeuner. Surtout le petit déjeuner. »"
+            },
+            {
+              "label": "Je le dirai à Olaf.",
+              "reponse": "« Fais ça et tu dors dehors avec les loups. »"
+            }
+          ]
+        }
+      },
+      {
+        "id": "sven",
+        "nom": "Vieux Sven",
+        "emoji": "🧓",
+        "role": "rumeur",
+        "presentation": "Il sculpte des petits animaux en bois.",
+        "dialogue": {
+          "texte": "« Les arbres vivants ont peur du feu. Et leur bois ne se laisse pas couper facilement par les flèches. Prends une bonne lame. Ou une bonne flamme. »",
+          "choix": [
+            {
+              "label": "Merci du conseil.",
+              "reponse": "« Et ramasse leur bois. Le bois vivant vaut cher chez les mages. »"
+            },
+            {
+              "label": "Vous sculptez quoi ?",
+              "reponse": "« Un Vorpalin. Il te regarde, tu vois ? Ses dents sont un peu trop longues... »"
+            }
+          ]
+        }
+      },
+      {
+        "id": "kalle",
+        "nom": "Kalle le cuisinier",
+        "emoji": "🍲",
+        "role": "quete",
+        "presentation": "Une grosse marmite fume devant sa tente.",
+        "dialogue": {
+          "texte": "« Les bûcherons ont faim. Toujours faim. Je cuisine du matin au soir et la marmite est toujours vide. »",
+          "choix": [
+            {
+              "label": "Ça sent super bon !",
+              "reponse": "« Ah ! Enfin quelqu'un qui a du goût ! »"
+            },
+            {
+              "label": "C'est quoi cette odeur ?",
+              "reponse": "« De la soupe de champignons. Ne demande pas lesquels. »"
+            }
+          ]
+        },
+        "quete": "cb_kalle",
+        "proposition": {
+          "texte": "« Je veux faire mon fameux ragoût pour le camp. Mais il me manque de la viande et des champignons. Beaucoup. Dis-moi, toi, tu aimes la bonne cuisine ? »",
+          "choix": [
+            {
+              "label": "J'adore ! Je vous rapporte tout ça.",
+              "reponse": "« Un gourmet ! Rapporte la viande et les champignons, et tu auras une part. »",
+              "bon": true
+            },
+            {
+              "label": "Je mange que des potions.",
+              "reponse": "« Des POTIONS ? Hors de ma cuisine ! Reviens demain quand tu auras retrouvé le goût ! »",
+              "bon": false
+            }
+          ]
+        },
+        "pendant": "« La marmite attend ! Viande et champignons, l'ami ! »"
+      },
+      {
+        "id": "lars",
+        "nom": "Lars le joueur de dés",
+        "emoji": "🎲",
+        "role": "habitant",
+        "presentation": "Il secoue des dés dans un gobelet.",
+        "pickpocket": 30,
+        "dialogue": {
+          "texte": "« Une petite partie ? Si tu fais 6, tu gagnes. Si tu fais autre chose... je gagne. C'est simple ! »",
+          "choix": [
+            {
+              "label": "Ça a l'air truqué.",
+              "reponse": "« Truqué ? Moi ? Jamais ! ... Bon, peut-être un peu. »"
+            },
+            {
+              "label": "Non merci, je garde mon argent.",
+              "reponse": "« Dommage ! La chance sourit aux audacieux. Et à moi. Surtout à moi. »"
+            }
+          ]
+        }
+      },
+      {
+        "id": "freya",
+        "nom": "Freya la sentinelle",
+        "emoji": "🏹",
+        "role": "rumeur",
+        "presentation": "Elle surveille la forêt depuis une tour de bois.",
+        "dialogue": {
+          "texte": "« D'ici, je vois tout. Les guêpes géantes nichent dans la cime des grands arbres, à l'est. Et la nuit, des lumières bleues flottent au-dessus de la forêt. »",
+          "choix": [
+            {
+              "label": "Des lumières bleues ?",
+              "reponse": "« La Ville des Magiciens, d'après les nomades. Elle ne reste jamais au même endroit. »"
+            },
+            {
+              "label": "Les guêpes, c'est dangereux ?",
+              "reponse": "« Leur venin, oui. Prends des antidotes. Ou un casque en tête de guêpe, si tu es courageux. »"
+            }
+          ]
+        }
+      }
+    ],
+    "campement_nomades": [
+      {
+        "id": "zahir",
+        "nom": "Zahir le Voyageur",
+        "emoji": "🧳",
+        "role": "histoire",
+        "presentation": "Le marchand du campement, qui a tout vu.",
+        "dialogue": {
+          "texte": "« Le campement ne reste jamais longtemps au même endroit. Profite de mes trésors tant que je suis là, ami ! »",
+          "choix": [
+            {
+              "label": "D'où viennent vos trésors ?",
+              "reponse": "« D'ici, de là-bas, d'au-delà de la forêt... Un bon marchand ne dit jamais tout. »"
+            },
+            {
+              "label": "Vos prix sont fous !",
+              "reponse": "« Fous ? Ils sont RARES. Ce n'est pas pareil. »"
+            }
+          ]
+        },
+        "quete": "h5",
+        "proposition": {
+          "texte": "« Olaf t'a parlé des pierres, hein ? Mon grand-père me racontait la Nuit sans Lune, quand le Cœur de l'Éveil s'est brisé. Ce soir-là, les loups se sont mis à chasser en meute. Avant de te confier la suite... dis-moi : pourquoi fais-tu tout ça ? »",
+          "choix": [
+            {
+              "label": "Pour protéger les villages de la forêt.",
+              "reponse": "« Un cœur noble. Prouve-le : bats deux meutes et réunis les trois pierres. »",
+              "bon": true
+            },
+            {
+              "label": "Pour devenir riche et célèbre.",
+              "reponse": "« La gloire... Le Cœur ne parle pas aux cœurs avides. Reviens demain, quand tu auras réfléchi. »",
+              "bon": false
+            }
+          ]
+        },
+        "pendant": "« Deux meutes, trois pierres. Le Cœur attend, ami. »"
+      },
+      {
+        "id": "amina",
+        "nom": "Amina la chamelière",
+        "emoji": "🐪",
+        "role": "habitant",
+        "presentation": "Elle brosse un chameau très grognon.",
+        "dialogue": {
+          "texte": "« Il s'appelle Sultan. Il crache sur les gens qu'il n'aime pas. Il t'aime bien, je crois. Il n'a pas encore craché. »",
+          "choix": [
+            {
+              "label": "*Saluer Sultan poliment*",
+              "reponse": "*Sultan te renifle, puis tourne la tête avec dignité. C'est un oui.*"
+            },
+            {
+              "label": "Il sent vraiment mauvais.",
+              "reponse": "*PTOU !* « ... Ah. Il ne t'aime plus. »"
+            }
+          ]
+        }
+      },
+      {
+        "id": "saida",
+        "nom": "Saïda la diseuse de bonne aventure",
+        "emoji": "🔮",
+        "role": "rumeur",
+        "presentation": "Elle lit l'avenir dans une boule de cristal.",
+        "dialogue": {
+          "texte": "« Je vois... je vois... un roi de gelée qui garde un trésor noir dans son ventre. Et toi, face à lui. Veux-tu connaître la fin ? »",
+          "choix": [
+            {
+              "label": "Oui, dites-moi !",
+              "reponse": "« La boule est floue... Reviens quand tu seras plus fort. L'avenir n'aime pas les faibles. »"
+            },
+            {
+              "label": "Je préfère la découvrir moi-même.",
+              "reponse": "« Sage réponse. L'avenir est plus beau quand on l'écrit soi-même. »"
+            }
+          ]
+        }
+      },
+      {
+        "id": "fennec",
+        "nom": "Fennec le jongleur",
+        "emoji": "🤹",
+        "role": "habitant",
+        "presentation": "Il jongle avec cinq balles... et parfois avec des bourses.",
+        "pickpocket": 45,
+        "dialogue": {
+          "texte": "« Regarde bien mes mains ! Une balle, deux balles, trois balles... Où est passée la quatrième ? Hop ! »",
+          "choix": [
+            {
+              "label": "Bravo ! Encore !",
+              "reponse": "« Merci, merci ! Le spectacle continue ! »"
+            },
+            {
+              "label": "Je garde un œil sur mes poches.",
+              "reponse": "« Tes poches ? Quelle drôle d'idée ! Hé hé... »"
+            }
+          ]
+        }
+      },
+      {
+        "id": "rashid",
+        "nom": "Rashid le cartographe",
+        "emoji": "🗺️",
+        "role": "quete",
+        "presentation": "Il dessine des cartes sur de longs rouleaux.",
+        "dialogue": {
+          "texte": "« Une carte, c'est un monde qu'on peut plier dans sa poche. Celle de la Forêt de l'Éveil est presque finie. Presque. »",
+          "choix": [
+            {
+              "label": "Qu'est-ce qui manque ?",
+              "reponse": "« Les rivières bougent, les arbres marchent... Cette forêt ne tient pas en place ! »"
+            },
+            {
+              "label": "Je peux voir ?",
+              "reponse": "« Pas touche ! L'encre n'est pas sèche. »"
+            }
+          ]
+        },
+        "quete": "cn_rashid",
+        "proposition": {
+          "texte": "« Il me faut des notes sur les serpents des rivières et les arbres qui marchent, pour finir ma carte. En échange, je te donne mon plan de la Carte du Monde : avec, le forgeron de Firstia pourra t'en fabriquer une. Tu sais lire une carte, au moins ? »",
+          "choix": [
+            {
+              "label": "Le nord est en haut, toujours.",
+              "reponse": "« Bien ! Les bases. Va observer les serpents et les arbres, et rapporte-moi des échantillons. »",
+              "bon": true
+            },
+            {
+              "label": "Une carte ? Je me fie à mon instinct.",
+              "reponse": "« Ton instinct t'a mené ici par hasard. Reviens demain, quand tu voudras apprendre. »",
+              "bon": false
+            }
+          ]
+        },
+        "pendant": "« Mes notes ! Les serpents, les arbres, les échantillons ! »"
+      },
+      {
+        "id": "yasmina",
+        "nom": "Yasmina la tisserande",
+        "emoji": "🧕",
+        "role": "habitant",
+        "presentation": "Elle tisse des tapis aux mille couleurs.",
+        "dialogue": {
+          "texte": "« Ce motif raconte la Nuit sans Lune. Les trois pierres, là. Le cœur brisé, au centre. Et cette ombre, en haut... personne ne sait ce que c'est. »",
+          "choix": [
+            {
+              "label": "Une ombre ? Venant d'où ?",
+              "reponse": "« D'au-delà de la forêt, dit la légende. Mais ce n'est qu'un tapis. N'est-ce pas ? »"
+            },
+            {
+              "label": "Il coûte combien, ce tapis ?",
+              "reponse": "« Celui-là n'est pas à vendre. Il est à ma famille depuis cent ans. »"
+            }
+          ]
+        }
+      }
+    ],
+    "ville_magiciens": [
+      {
+        "id": "elyndra",
+        "nom": "L'Archimage Elyndra",
+        "emoji": "🧙‍♀️",
+        "role": "histoire",
+        "presentation": "La plus puissante magicienne de la ville. Ses yeux brillent.",
+        "dialogue": {
+          "texte": "« Bienvenue dans notre ville, voyageur. Ici, on n'apprend pas la magie : on l'écoute. »",
+          "choix": [
+            {
+              "label": "Comment on écoute la magie ?",
+              "reponse": "« Avec patience. Et un bon grimoire, ça aide. Dame Orsine pourra t'expliquer. »"
+            },
+            {
+              "label": "Vous pouvez me rendre plus fort ?",
+              "reponse": "« Je peux te montrer le chemin. Le marcher, c'est ton travail. »"
+            }
+          ]
+        },
+        "quete": "h6",
+        "proposition": {
+          "texte": "« Les pierres m'ont parlé de toi avant même que tu arrives. Le Cœur de l'Éveil a été brisé, et son plus gros fragment a été avalé... par le Roi Slime. C'est pour cela qu'il est devenu si énorme. Es-tu prêt à entendre toute la vérité, même si elle fait peur ? »",
+          "choix": [
+            {
+              "label": "Je veux toute la vérité.",
+              "reponse": "« Alors commence par les archives de Dame Orsine. Puis tu devras affronter le Roi et reprendre le fragment. »",
+              "bon": true
+            },
+            {
+              "label": "Gardez les mauvaises nouvelles pour vous.",
+              "reponse": "« Celui qui fuit la vérité ne peut pas porter le fragment. Reviens demain. »",
+              "bon": false
+            }
+          ]
+        },
+        "pendant": "« Les archives, le Roi, le fragment. Le temps presse, Éveilleur. »"
+      },
+      {
+        "id": "vael",
+        "nom": "Maître Vael, le Passe-Portail",
+        "emoji": "🌀",
+        "role": "quete",
+        "presentation": "Il apparaît et disparaît dans des éclairs violets.",
+        "dialogue": {
+          "texte": "« *Pouf* Ah, te voilà. *Pouf* Non, je suis là. *Pouf* Tu suis ? La téléportation, c'est tout un art. »",
+          "choix": [
+            {
+              "label": "Apprenez-moi !",
+              "reponse": "« Seulement aux Mages, et seulement aux plus forts. Reviens au niveau 40 avec un grimoire. »"
+            },
+            {
+              "label": "Ça donne pas mal au cœur ?",
+              "reponse": "« Les premières centaines de fois, oui. Après, on s'habitue. *Pouf* »"
+            }
+          ]
+        },
+        "quete": "m_vael",
+        "proposition": {
+          "texte": "« Tu veux le sort de Téléportation ? Il faut un corps solide et un esprit encore plus solide. Mon épreuve est la plus dure de toute la forêt. Une dernière question : pourquoi veux-tu voyager ? »",
+          "choix": [
+            {
+              "label": "Pour aider partout où on a besoin de moi.",
+              "reponse": "« Bonne réponse. Le portail s'ouvre pour ceux qui reviennent aider. L'épreuve commence. »",
+              "bon": true
+            },
+            {
+              "label": "Pour ne plus jamais marcher.",
+              "reponse": "« Paresseux ! *Pouf* ... Reviens demain. À pied. »",
+              "bon": false
+            }
+          ]
+        },
+        "pendant": "« L'épreuve n'est pas finie. *Pouf* Courage. »"
+      },
+      {
+        "id": "pyros",
+        "nom": "Pyros l'apprenti",
+        "emoji": "🔥",
+        "role": "quete",
+        "presentation": "Un jeune mage aux sourcils un peu brûlés.",
+        "dialogue": {
+          "texte": "« J'ai presque réussi ma Boule de feu ! Bon, j'ai aussi presque brûlé la bibliothèque. Dame Orsine ne me parle plus. »",
+          "choix": [
+            {
+              "label": "Le feu, c'est dangereux.",
+              "reponse": "« C'est justement ça qui est génial ! ... Enfin, dangereux, oui. »"
+            },
+            {
+              "label": "Tes sourcils ont l'air... grillés.",
+              "reponse": "« Ils repousseront ! Ils repoussent toujours. Normalement. »"
+            }
+          ]
+        },
+        "quete": "m_pyros",
+        "proposition": {
+          "texte": "« Pour fabriquer un parchemin de Boule de feu, il me faut une encre spéciale : poison, écailles... et je dois voir si le bois vivant brûle bien. Tu m'aides ? Mais attention : il faut être prudent avec le feu. Tu es prudent, toi ? »",
+          "choix": [
+            {
+              "label": "Toujours. On fait ça proprement.",
+              "reponse": "« Parfait ! Rapporte les ingrédients, puis on teste sur ces fichus arbres. »",
+              "bon": true
+            },
+            {
+              "label": "Prudent ? On fait tout exploser !",
+              "reponse": "« NON ! Déjà que Dame Orsine me déteste... Reviens demain quand tu seras plus calme. »",
+              "bon": false
+            }
+          ]
+        },
+        "pendant": "« L'encre ! Les arbres ! Et ensuite : BOUM. Proprement. »"
+      },
+      {
+        "id": "orsine",
+        "nom": "Dame Orsine, la bibliothécaire",
+        "emoji": "📚",
+        "role": "habitant",
+        "presentation": "Elle range des milliers de livres. En silence.",
+        "dialogue": {
+          "texte": "« Chut. Ici, on peut changer les sorts de son grimoire (/grimoire). Placer un sort dans une page vide est gratuit. Remplacer un sort coûte 10 000 $. La magie, ça s'efface mal. »",
+          "choix": [
+            {
+              "label": "Où trouver un grimoire ?",
+              "reponse": "« Seul un forgeron habile peut en relier un : celui de Firstia en est capable, avec des pierres d'Eau, de Forêt et d'Air. C'est très cher. Seuls les Mages savent s'en servir. »"
+            },
+            {
+              "label": "Comment apprendre des sorts ?",
+              "reponse": "« Avec des parchemins. Certains boss en gardent, et Pyros... essaie d'en fabriquer. »"
+            }
+          ]
+        }
+      },
+      {
+        "id": "archibald",
+        "nom": "Archibald le hibou savant",
+        "emoji": "🦉",
+        "role": "rumeur",
+        "presentation": "Un hibou qui porte des lunettes. Il parle.",
+        "dialogue": {
+          "texte": "« Hou hou. Le savais-tu ? Le Serpent des rivières résiste à l'eau, mais pas au tranchant. Et l'Arbre vivant craint le feu plus que tout. Hou. »",
+          "choix": [
+            {
+              "label": "Un hibou qui parle !",
+              "reponse": "« Un humain qui parle, c'est bien plus étonnant, si tu veux mon avis. Hou. »"
+            },
+            {
+              "label": "Et le Roi Slime ?",
+              "reponse": "« Feu et tranchant. Jamais d'eau. Et frappe ses gardes avant qu'il ne les avale. Hou hou. »"
+            }
+          ]
+        }
+      },
+      {
+        "id": "neree",
+        "nom": "Nérée l'alchimiste",
+        "emoji": "🧪",
+        "role": "habitant",
+        "presentation": "Des fioles fument sur sa table.",
+        "dialogue": {
+          "texte": "« La sève ancienne des arbres vivants ? Mélangée à des herbes médicinales, ça donne une potion qui soigne le corps ET l'esprit. »",
+          "choix": [
+            {
+              "label": "Comment on la fabrique ?",
+              "reponse": "« /craft potion de sève, à partir du niveau 25. Une sève, deux herbes. Facile ! »"
+            },
+            {
+              "label": "Ça a quel goût ?",
+              "reponse": "« De bois. De vieux bois. Mais ça marche, c'est le principal. »"
+            }
+          ]
+        }
+      },
+      {
+        "id": "zinzolin",
+        "nom": "Zinzolin le prestidigitateur",
+        "emoji": "🎩",
+        "role": "habitant",
+        "presentation": "Un magicien de rue avec un grand chapeau.",
+        "pickpocket": 50,
+        "dialogue": {
+          "texte": "« Approchez, approchez ! Je vais faire disparaître... quelque chose ! Abracadabra ! »",
+          "choix": [
+            {
+              "label": "Faites apparaître un lapin !",
+              "reponse": "« Un lapin ? Avec les Vorpalins du coin, très mauvaise idée. Voilà une colombe ! »"
+            },
+            {
+              "label": "Les vrais mages, c'est dans les tours.",
+              "reponse": "« Les vrais mages n'ont aucun sens du spectacle ! »"
+            }
+          ]
+        }
+      },
+      {
+        "id": "tim",
+        "nom": "Tim l'étudiant raté",
+        "emoji": "🧑‍🎓",
+        "role": "habitant",
+        "presentation": "Il a raté son examen de lévitation. Trois fois.",
+        "dialogue": {
+          "texte": "« Je devais faire léviter une plume. J'ai fait léviter le professeur. Il n'a pas trouvé ça drôle. »",
+          "choix": [
+            {
+              "label": "C'est déjà impressionnant !",
+              "reponse": "« Tu trouves ? Merci ! Tu es la première personne à me dire ça. »"
+            },
+            {
+              "label": "Tu devrais peut-être changer de métier.",
+              "reponse": "« Mes parents disent pareil... Je pourrais être bûcheron ? Non, les arbres marchent maintenant. »"
+            }
+          ]
+        }
+      }
+    ],
+    "village_oublie": [
+      {
+        "id": "morgane",
+        "nom": "La Vieille Morgane",
+        "emoji": "🧙",
+        "role": "habitant",
+        "presentation": "La marchande du village, qui semble tout savoir.",
+        "dialogue": {
+          "texte": "« Peu de gens trouvent notre village. Encore moins y reviennent. La brume choisit ses invités. »",
+          "choix": [
+            {
+              "label": "Pourquoi m'a-t-elle choisi ?",
+              "reponse": "« Peut-être que tu as quelque chose qu'elle cherche. Ou peut-être pas encore. »"
+            },
+            {
+              "label": "Je peux partir quand je veux ?",
+              "reponse": "« Bien sûr. La brume ne retient personne. Elle oublie, c'est tout. »"
+            }
+          ]
+        }
+      },
+      {
+        "id": "lapin_blanc",
+        "nom": "Le lapin blanc",
+        "emoji": "🐇",
+        "role": "habitant",
+        "presentation": "Un lapin blanc aux yeux rouges. Il te fixe.",
+        "dialogue": {
+          "texte": "*Le lapin blanc te fixe sans cligner des yeux. Il ne bouge pas. Pas du tout.*",
+          "choix": [
+            {
+              "label": "*Le fixer en retour*",
+              "reponse": "*Après une longue minute, le lapin hoche la tête. Tu as l'impression d'avoir réussi un test.*"
+            },
+            {
+              "label": "*Reculer doucement*",
+              "reponse": "*Le lapin penche la tête. Ses dents brillent un instant dans la brume.*"
+            }
+          ]
+        }
+      },
+      {
+        "id": "silhouette",
+        "nom": "Une silhouette dans la brume",
+        "emoji": "👻",
+        "role": "rumeur",
+        "presentation": "On ne sait pas si elle est vraiment là.",
+        "dialogue": {
+          "texte": "« ... Le Cœur battait, autrefois. Je l'entendais d'ici. Puis la Nuit sans Lune est venue, et le silence... »",
+          "choix": [
+            {
+              "label": "Qui a brisé le Cœur ?",
+              "reponse": "« Quelqu'un... venu d'au-delà... » *La silhouette se dissout dans la brume.*"
+            },
+            {
+              "label": "Vous êtes un fantôme ?",
+              "reponse": "« Je suis un souvenir. C'est presque pareil. »"
+            }
+          ]
+        }
+      },
+      {
+        "id": "ysolde",
+        "nom": "Ysolde, gardienne des tombes",
+        "emoji": "🕯️",
+        "role": "rumeur",
+        "presentation": "Elle allume des bougies sur de vieilles tombes.",
+        "dialogue": {
+          "texte": "« Ici reposent les gardiens du Cœur. Ils l'ont protégé pendant mille ans. Il a suffi d'une seule nuit pour tout perdre. »",
+          "choix": [
+            {
+              "label": "Je finirai leur travail.",
+              "reponse": "« Alors allume une bougie pour eux. Et ne les déçois pas. »"
+            },
+            {
+              "label": "C'est triste, ici.",
+              "reponse": "« Triste ? Non. Calme. Les morts ne se disputent jamais. »"
+            }
+          ]
+        }
+      },
+      {
+        "id": "corvin",
+        "nom": "L'ermite Corvin",
+        "emoji": "🧔",
+        "role": "quete",
+        "presentation": "Un vieil ermite entouré de fleurs argentées.",
+        "dialogue": {
+          "texte": "« La brume pleure, parfois. Ses larmes deviennent des fleurs de lune. Je les garde précieusement. »",
+          "choix": [
+            {
+              "label": "C'est très poétique.",
+              "reponse": "« C'est surtout très vrai. Regarde, en voilà une qui pousse. »"
+            },
+            {
+              "label": "La brume ne pleure pas.",
+              "reponse": "« Tout pleure, voyageur. Même les pierres. Surtout les pierres. »"
+            }
+          ]
+        },
+        "quete": "vo_corvin",
+        "proposition": {
+          "texte": "« Si tu me rapportes des larmes de la brume (des fleurs de lune) et un peu de sève ancienne, je te préparerai un élixir comme on n'en fait plus. Mais dis-moi... crois-tu à la magie ? »",
+          "choix": [
+            {
+              "label": "J'y crois. Je l'ai vue.",
+              "reponse": "« Bien. La magie aime ceux qui la voient. Rapporte-moi ce qu'il faut. »",
+              "bon": true
+            },
+            {
+              "label": "La magie, c'est des trucs de forains.",
+              "reponse": "« ... La brume t'a entendu. Elle n'aime pas ça. Reviens demain. »",
+              "bon": false
+            }
+          ]
+        },
+        "pendant": "« Les fleurs de lune et la sève, voyageur. La brume attend. »"
+      }
+    ]
+  },
+  "quetes": [
+    {
+      "id": "h1",
+      "nom": "⭐ Chapitre 1.1 — Les murmures de la forêt",
+      "village": "firstia",
+      "pnj": "aldric",
+      "histoire": true,
+      "niveau": 5,
+      "intro": "Aldric : « La forêt murmure la nuit, et les slimes s'agitent. Calme-les, puis va voir Mila. »",
+      "etapes": [
+        {
+          "type": "tuer",
+          "mob": "slime",
+          "nombre": 10,
+          "texte": "Calmer les slimes agités"
+        },
+        {
+          "type": "parler",
+          "pnj": "mila",
+          "texte": "Demander à Mila ce qu'elle a remarqué",
+          "dialogue": {
+            "texte": "« Aldric t'envoie ? Mes herbes médicinales fanent en une seule nuit, toujours celles qui poussent près de la rivière. Et l'eau... l'eau a un goût de pierre. Tu crois que c'est grave ? »",
+            "choix": [
+              {
+                "label": "Raconte-moi tout, chaque détail compte.",
+                "reponse": "« Les vieux disent que la forêt s'appelle \"de l'Éveil\" à cause d'un cœur de cristal caché en son centre... Va répéter ça à Aldric. »",
+                "bon": true
+              },
+              {
+                "label": "Des herbes qui fanent ? Pas mon problème.",
+                "reponse": "« ... Très bien. Débrouille-toi sans moi. Reviens demain si tu changes d'avis. »",
+                "bon": false
+              }
+            ]
+          }
+        }
+      ],
+      "fin": "Aldric pâlit : « Le Cœur de l'Éveil... Ce n'est donc pas une légende. Gaspard, à la **Ferme des Trois Collines**, m'a envoyé un message inquiétant. Va le voir quand tu passeras par là (en expédition). »",
+      "recompense": {
+        "xp": 200,
+        "or": 60,
+        "objets": {
+          "petite_potion_soin": 3
+        }
+      }
+    },
+    {
+      "id": "h2",
+      "nom": "⭐ Chapitre 1.2 — Les cercles de champignons",
+      "village": "ferme_trois_collines",
+      "pnj": "gaspard",
+      "histoire": true,
+      "niveau": 10,
+      "requiert": "h1",
+      "intro": "Gaspard : « Des cercles de champignons ont poussé dans mes champs. La nuit, ils marchent ! »",
+      "etapes": [
+        {
+          "type": "tuer",
+          "mob": "champignon",
+          "nombre": 15,
+          "texte": "Détruire les champignons ambulants"
+        },
+        {
+          "type": "rapporter",
+          "objets": {
+            "champignon": 5
+          },
+          "texte": "Rapporter des champignons pour que Gaspard les examine"
+        }
+      ],
+      "fin": "Gaspard : « Regarde : leurs racines sont bleues, comme si elles avaient bu une eau magique. Tobias, le gardien du puits de **Pierrelune**, dit que son puits \"chante\" la nuit. Ça doit être lié ! »",
+      "recompense": {
+        "xp": 500,
+        "or": 120,
+        "objets": {
+          "potion_soin": 2
+        }
+      }
+    },
+    {
+      "id": "h3",
+      "nom": "⭐ Chapitre 1.3 — Le puits qui chante",
+      "village": "pierrelune",
+      "pnj": "tobias",
+      "histoire": true,
+      "niveau": 15,
+      "requiert": "h2",
+      "intro": "Tobias : « Depuis que des serpents remontent la rivière, l'eau du puits brille la nuit. Trouve pourquoi. »",
+      "etapes": [
+        {
+          "type": "tuer",
+          "mob": "serpent",
+          "nombre": 6,
+          "texte": "Chasser les serpents de la rivière"
+        },
+        {
+          "type": "rapporter",
+          "objets": {
+            "pierre_eau": 1
+          },
+          "texte": "Trouver la pierre bleue qui fait chanter l'eau (cherche dans les rivières)"
+        }
+      ],
+      "fin": "Tobias : « Une Pierre d'eau ! Elle vibre dans ma main... Les anciens disaient que le Cœur de l'Éveil contenait trois pierres : l'Eau, la Forêt et l'Air. Si celle-ci était dans la rivière, alors le Cœur s'est brisé. Olaf, au **Camp des Bûcherons**, a vu des arbres marcher. Va le voir. »",
+      "recompense": {
+        "xp": 1000,
+        "or": 200,
+        "objets": {
+          "potion_soin": 2,
+          "antidote": 2
+        }
+      }
+    },
+    {
+      "id": "h4",
+      "nom": "⭐ Chapitre 1.4 — Les arbres qui marchent",
+      "village": "camp_bucherons",
+      "pnj": "olaf",
+      "histoire": true,
+      "niveau": 25,
+      "requiert": "h3",
+      "intro": "Olaf : « Des arbres se sont arrachés du sol. Ils protègent quelque chose au fond des bois. »",
+      "etapes": [
+        {
+          "type": "tuer",
+          "mob": "arbre_vivant",
+          "nombre": 4,
+          "texte": "Abattre les arbres vivants"
+        },
+        {
+          "type": "rapporter",
+          "objets": {
+            "pierre_foret": 1,
+            "bois_vivant": 3
+          },
+          "texte": "Rapporter la pierre verte qu'ils protégeaient et du bois vivant"
+        }
+      ],
+      "fin": "Olaf : « La Pierre de forêt... Elle pulse comme un cœur. Zahir le Voyageur connaît toutes les légendes. Son **campement des Nomades** bouge souvent : garde l'œil ouvert. »",
+      "recompense": {
+        "xp": 2500,
+        "or": 400,
+        "objets": {
+          "potion_seve": 2
+        }
+      }
+    },
+    {
+      "id": "h5",
+      "nom": "⭐ Chapitre 1.5 — Le chant des trois pierres",
+      "village": "campement_nomades",
+      "pnj": "zahir",
+      "histoire": true,
+      "niveau": 30,
+      "requiert": "h4",
+      "intro": "Zahir : « La Nuit sans Lune, les loups se sont mis à chasser en meute. Prouve ta valeur et réunis les trois pierres. »",
+      "etapes": [
+        {
+          "type": "tuer",
+          "mob": "meute_loups",
+          "nombre": 2,
+          "texte": "Vaincre deux meutes de loups"
+        },
+        {
+          "type": "rapporter",
+          "objets": {
+            "pierre_eau": 1,
+            "pierre_foret": 1,
+            "pierre_air": 1
+          },
+          "texte": "Réunir les trois pierres"
+        }
+      ],
+      "fin": "Zahir : « Regarde ! Réunies, les pierres chantent ensemble. Seule l'Archimage Elyndra, à la **Ville des Magiciens**, peut comprendre ce chant. On dit que sa ville flotte au-dessus de la forêt... »",
+      "recompense": {
+        "xp": 4000,
+        "or": 700,
+        "objets": {
+          "sac_mystere": 1
+        }
+      }
+    },
+    {
+      "id": "h6",
+      "nom": "⭐ Chapitre 1.6 — Le Cœur de l'Éveil",
+      "village": "ville_magiciens",
+      "pnj": "elyndra",
+      "histoire": true,
+      "niveau": 40,
+      "requiert": "h5",
+      "intro": "Elyndra : « Le plus gros fragment du Cœur a été avalé par le Roi Slime. Il faut le reprendre. »",
+      "etapes": [
+        {
+          "type": "parler",
+          "pnj": "orsine",
+          "texte": "Consulter les archives de Dame Orsine",
+          "dialogue": {
+            "texte": "« L'Archimage t'envoie... Voici les archives de la Nuit sans Lune. Une page a été arrachée. Il ne reste qu'une phrase : \"Celui qui brisa le Cœur ne venait pas de la forêt.\" Que comprends-tu ? »",
+            "choix": [
+              {
+                "label": "Quelqu'un venu d'ailleurs a attaqué la forêt.",
+                "reponse": "« Exactement. Et rien ne dit qu'il ne reviendra pas. Va, et ramène le fragment à l'Archimage. »",
+                "bon": true
+              },
+              {
+                "label": "Que les archives racontent n'importe quoi.",
+                "reponse": "« Les archives ne mentent JAMAIS. Sors de ma bibliothèque ! Et reviens demain, calmé. »",
+                "bon": false
+              }
+            ]
+          }
+        },
+        {
+          "type": "boss",
+          "mob": "roi_slime",
+          "nombre": 1,
+          "texte": "Vaincre le Roi Slime"
+        },
+        {
+          "type": "rapporter",
+          "objets": {
+            "grand_noyau_royal": 1
+          },
+          "texte": "Rapporter le fragment (un Grand noyau royal)"
+        }
+      ],
+      "fin": "Elyndra prend le noyau... il est **noir** à l'intérieur. « Le fragment a été corrompu. Ce qui a brisé le Cœur il y a cent ans est toujours là, quelque part au-delà de la Forêt de l'Éveil. Tu as fait ta part, Éveilleur. La suite de l'histoire t'attend dans les terres suivantes... »\n📖 **Fin du Chapitre 1 — Les Murmures de l'Éveil.**",
+      "recompense": {
+        "xp": 8000,
+        "or": 1500,
+        "objets": {
+          "elixir_lunaire": 1
+        },
+        "titre": "Éveilleur"
+      }
+    },
+    {
+      "id": "fi_ronde",
+      "nom": "🛡️ La ronde du capitaine",
+      "village": "firstia",
+      "pnj": "roland",
+      "niveau": 12,
+      "intro": "Roland : « Champignons sur la route, serpents dans le fossé. Nettoie tout ça, soldat ! »",
+      "etapes": [
+        {
+          "type": "tuer",
+          "mob": "champignon",
+          "nombre": 10,
+          "texte": "Nettoyer la route"
+        },
+        {
+          "type": "tuer",
+          "mob": "serpent",
+          "nombre": 3,
+          "texte": "Chasser les serpents du fossé"
+        }
+      ],
+      "fin": "Roland : « Beau travail, soldat ! Repos. »",
+      "recompense": {
+        "xp": 500,
+        "or": 100,
+        "objets": {
+          "potion_soin": 2
+        }
+      }
+    },
+    {
+      "id": "p_lina",
+      "nom": "🐱 Le chat de Lina",
+      "village": "pierrelune",
+      "pnj": "lina",
+      "niveau": 6,
+      "intro": "Lina : « Fais partir les Vorpalins, Moustache a trop peur ! »",
+      "etapes": [
+        {
+          "type": "tuer",
+          "mob": "vorpalin",
+          "nombre": 8,
+          "texte": "Faire fuir les Vorpalins"
+        }
+      ],
+      "fin": "Lina : « Moustache est sorti ! Il est allé dormir au soleil. Merci ! »",
+      "recompense": {
+        "xp": 200,
+        "or": 50,
+        "objets": {
+          "tisane_baies": 3
+        }
+      }
+    },
+    {
+      "id": "fe_leon",
+      "nom": "🧸 L'épouvantail de Léon",
+      "village": "ferme_trois_collines",
+      "pnj": "leon",
+      "niveau": 3,
+      "intro": "Léon : « Des pelages de lapin pour le costume, des baies pour les yeux ! »",
+      "etapes": [
+        {
+          "type": "rapporter",
+          "objets": {
+            "pelage_lapin": 3,
+            "baie_sauvage": 5
+          },
+          "texte": "Rapporter de quoi faire Monsieur Paille 2"
+        }
+      ],
+      "fin": "Léon : « Monsieur Paille 2 est terminé ! Regarde, il fait VRAIMENT peur ! » *(Il ne fait pas peur du tout.)*",
+      "recompense": {
+        "xp": 150,
+        "or": 40,
+        "objets": {
+          "viande_grillee": 3
+        }
+      }
+    },
+    {
+      "id": "cb_kalle",
+      "nom": "🍲 Le ragoût de Kalle",
+      "village": "camp_bucherons",
+      "pnj": "kalle",
+      "niveau": 20,
+      "intro": "Kalle : « De la viande et des champignons, beaucoup ! »",
+      "etapes": [
+        {
+          "type": "rapporter",
+          "objets": {
+            "viande_crue": 10,
+            "champignon": 5
+          },
+          "texte": "Rapporter les ingrédients du ragoût"
+        }
+      ],
+      "fin": "Kalle : « Le ragoût est prêt ! Tiens, ta part, et quelques potions pour la route. »",
+      "recompense": {
+        "xp": 700,
+        "or": 150,
+        "objets": {
+          "potion_soin": 3
+        }
+      }
+    },
+    {
+      "id": "cn_rashid",
+      "nom": "🗺️ Les notes du cartographe",
+      "village": "campement_nomades",
+      "pnj": "rashid",
+      "niveau": 28,
+      "intro": "Rashid : « Observe les serpents et les arbres vivants, et rapporte-moi des échantillons. »",
+      "etapes": [
+        {
+          "type": "tuer",
+          "mob": "serpent",
+          "nombre": 10,
+          "texte": "Observer les serpents des rivières"
+        },
+        {
+          "type": "tuer",
+          "mob": "arbre_vivant",
+          "nombre": 3,
+          "texte": "Observer les arbres qui marchent"
+        },
+        {
+          "type": "rapporter",
+          "objets": {
+            "ecaille_serpent": 5,
+            "bois_vivant": 3
+          },
+          "texte": "Rapporter des échantillons"
+        }
+      ],
+      "fin": "Rashid : « Ma carte est finie ! Voilà mon plan de la **Carte du Monde 1** : montre-le au forgeron de Firstia (/forgeron), il pourra t'en fabriquer une. Elle coûte une fortune, mais avec elle tu voyageras librement entre les villages que tu connais (/voyager). »",
+      "recompense": {
+        "xp": 2000,
+        "or": 300
+      }
+    },
+    {
+      "id": "m_pyros",
+      "nom": "🔥 Les étincelles de Pyros",
+      "village": "ville_magiciens",
+      "pnj": "pyros",
+      "niveau": 26,
+      "intro": "Pyros : « D'abord l'encre, ensuite le test sur les arbres. Proprement ! »",
+      "etapes": [
+        {
+          "type": "rapporter",
+          "objets": {
+            "fiole_poison": 3,
+            "ecaille_serpent": 5
+          },
+          "texte": "Rapporter les ingrédients de l'encre de feu"
+        },
+        {
+          "type": "tuer",
+          "mob": "arbre_vivant",
+          "nombre": 3,
+          "texte": "Vérifier si le bois vivant brûle bien"
+        }
+      ],
+      "fin": "Pyros : « Ça brûle ! Ça brûle PROPREMENT ! Voilà le parchemin de Boule de feu. Un Mage peut l'apprendre avec /utiliser, puis le placer dans son grimoire. »",
+      "recompense": {
+        "xp": 1500,
+        "or": 200,
+        "objets": {
+          "parchemin_boule_feu": 1
+        }
+      }
+    },
+    {
+      "id": "m_vael",
+      "nom": "🌀 L'épreuve du Passe-Portail",
+      "village": "ville_magiciens",
+      "pnj": "vael",
+      "niveau": 40,
+      "classes": [
+        "mage"
+      ],
+      "intro": "Vael : « Cinq meutes, huit arbres, deux fois le Roi Slime, et les trois pierres. Rien que ça. *Pouf* »",
+      "etapes": [
+        {
+          "type": "tuer",
+          "mob": "meute_loups",
+          "nombre": 5,
+          "texte": "Vaincre cinq meutes de loups"
+        },
+        {
+          "type": "tuer",
+          "mob": "arbre_vivant",
+          "nombre": 8,
+          "texte": "Abattre huit arbres vivants"
+        },
+        {
+          "type": "boss",
+          "mob": "roi_slime",
+          "nombre": 2,
+          "texte": "Vaincre deux fois le Roi Slime"
+        },
+        {
+          "type": "rapporter",
+          "objets": {
+            "pierre_eau": 3,
+            "pierre_foret": 3,
+            "pierre_air": 3,
+            "grand_noyau_royal": 1
+          },
+          "texte": "Rapporter les trois pierres (×3) et un Grand noyau royal"
+        }
+      ],
+      "fin": "Vael : « *Pouf* Impressionnant. Voilà le parchemin de **Téléportation**. Apprends-le (/utiliser), place-le dans ton grimoire (/grimoire), puis utilise /voyager. *Pouf* »",
+      "recompense": {
+        "xp": 6000,
+        "or": 1000,
+        "objets": {
+          "parchemin_teleportation": 1
+        },
+        "titre": "Passe-Portail"
+      }
+    },
+    {
+      "id": "vo_corvin",
+      "nom": "🌫️ Les larmes de la brume",
+      "village": "village_oublie",
+      "pnj": "corvin",
+      "niveau": 30,
+      "intro": "Corvin : « Des fleurs de lune et de la sève ancienne, voyageur. »",
+      "etapes": [
+        {
+          "type": "rapporter",
+          "objets": {
+            "fleur_de_lune": 5,
+            "seve_ancienne": 2
+          },
+          "texte": "Rapporter les larmes de la brume et la sève"
+        }
+      ],
+      "fin": "Corvin : « Voilà. Un élixir lunaire, comme au temps des gardiens. Bois-le quand tout semblera perdu. »",
+      "recompense": {
+        "xp": 1500,
+        "or": 300,
+        "objets": {
+          "elixir_lunaire": 1
+        }
+      }
+    },
+    {
+      "id": "noel1",
+      "nom": "🎄 Noël 1 — Les cadeaux dans la neige",
+      "village": "firstia",
+      "pnj": "pere_hiver",
+      "event": "noel",
+      "niveau": 5,
+      "intro": "Le Père Hiver : « Les cadeaux sont éparpillés dans les Plaines. Méfie-toi des bonshommes de neige, ils ne sont pas aussi gentils qu'ils en ont l'air ! »",
+      "etapes": [
+        {
+          "type": "tuer",
+          "mob": "bonhomme_neige",
+          "nombre": 5,
+          "texte": "Vaincre les bonshommes de neige qui gardent les cadeaux"
+        },
+        {
+          "type": "cadeau",
+          "nombre": 3,
+          "texte": "Retrouver et ouvrir 3 cadeaux perdus"
+        }
+      ],
+      "fin": "Le Père Hiver : « Regarde ces papiers déchirés... de toutes petites traces de dents. Des lutins ! Reviens me voir, j'ai une idée. »",
+      "recompense": {
+        "xp": 300,
+        "or": 80,
+        "flocons": 30
+      }
+    },
+    {
+      "id": "noel2",
+      "nom": "🎄 Noël 2 — La piste des lutins",
+      "village": "firstia",
+      "pnj": "pere_hiver",
+      "event": "noel",
+      "niveau": 15,
+      "requiert": "noel1",
+      "intro": "Le Père Hiver : « Les lutins volent les sacs des voyageurs. Protège bien le tien... et si l'un d'eux te vole quelque chose, ne le laisse pas s'enfuir ! »",
+      "etapes": [
+        {
+          "type": "tuer",
+          "mob": "lutin_voleur",
+          "nombre": 6,
+          "texte": "Attraper des lutins voleurs (Rives du Serpent, Bois Profond)"
+        },
+        {
+          "type": "rapporter",
+          "objets": {
+            "clochette_lutin": 3
+          },
+          "texte": "Rapporter 3 clochettes de lutin"
+        }
+      ],
+      "fin": "Le Père Hiver : « Écoute... *ding... ding...* Elles sonnent toutes vers le cœur de la forêt. Le Krampus est là-bas. »",
+      "recompense": {
+        "xp": 1200,
+        "or": 200,
+        "flocons": 60
+      }
+    },
+    {
+      "id": "noel3",
+      "nom": "🎄 Noël 3 — Les gardiens du froid",
+      "village": "firstia",
+      "pnj": "pere_hiver",
+      "event": "noel",
+      "niveau": 35,
+      "requiert": "noel2",
+      "intro": "Le Père Hiver : « Le froid ancien s'est réveillé. Les rennes ont perdu la tête et des golems de glace gardent le chemin. Sois prudent. »",
+      "etapes": [
+        {
+          "type": "tuer",
+          "mob": "renne_enrage",
+          "nombre": 5,
+          "texte": "Calmer les rennes enragés (Bois Profond)"
+        },
+        {
+          "type": "tuer",
+          "mob": "golem_glace",
+          "nombre": 3,
+          "texte": "Briser les golems de glace (Cœur de la Forêt)"
+        },
+        {
+          "type": "rapporter",
+          "objets": {
+            "coeur_de_glace": 2
+          },
+          "texte": "Rapporter 2 cœurs de glace"
+        }
+      ],
+      "fin": "Le Père Hiver : « Ces cœurs battent encore... Ils me montrent le chemin. Le Krampus se cache dans la forêt, et il se montrera bientôt. »",
+      "recompense": {
+        "xp": 4000,
+        "or": 500,
+        "flocons": 100,
+        "objets": {
+          "chocolat_chaud": 3
+        }
+      }
+    },
+    {
+      "id": "noel4",
+      "nom": "🎄 Noël 4 — Le Krampus des Glaces",
+      "village": "firstia",
+      "pnj": "pere_hiver",
+      "event": "noel",
+      "niveau": 40,
+      "requiert": "noel3",
+      "intro": "Le Père Hiver : « Il est là, quelque part dans la forêt. Bats ses créatures, et il finira par sortir de sa cachette. Le feu le fait reculer ! »",
+      "etapes": [
+        {
+          "type": "boss",
+          "mob": "krampus",
+          "nombre": 1,
+          "texte": "Vaincre le Krampus des Glaces (il apparaît après 50 créatures de Noël vaincues)"
+        }
+      ],
+      "fin": "Le Père Hiver : « Ho ho ho ! HO HO HO ! Les cadeaux sont de retour ! Grâce à toi, les enfants de Firstia auront un vrai Noël. Tiens, ce plan secret est pour toi : montre-le au forgeron. Joyeux Noël, Sauveur de Noël ! »",
+      "recompense": {
+        "xp": 8000,
+        "or": 1000,
+        "flocons": 200,
+        "objets": {
+          "plan_forge_noel": 1
+        },
+        "titre": "Sauveur de Noël"
+      }
+    },
+    {
+      "id": "nq_bonhommes",
+      "nom": "🧝‍♀️ Mission du jour — Les bonshommes de neige",
+      "village": "firstia",
+      "pnj": "pimprenelle",
+      "event": "noel",
+      "niveau": 3,
+      "quotidienne": true,
+      "intro": "Pimprenelle : « Les bonshommes de neige terrorisent les enfants. 8, ça suffira pour aujourd'hui ! »",
+      "etapes": [
+        {
+          "type": "tuer",
+          "mob": "bonhomme_neige",
+          "nombre": 8,
+          "texte": "Vaincre 8 bonshommes de neige (Plaines)"
+        }
+      ],
+      "recompense": {
+        "xp": 150,
+        "or": 40,
+        "flocons": 15
+      }
+    },
+    {
+      "id": "nq_cadeaux",
+      "nom": "🧝‍♀️ Mission du jour — Les cadeaux perdus",
+      "village": "firstia",
+      "pnj": "pimprenelle",
+      "event": "noel",
+      "niveau": 5,
+      "quotidienne": true,
+      "intro": "Pimprenelle : « Il reste plein de cadeaux dans la neige ! Ramènes-en au moins 3. »",
+      "etapes": [
+        {
+          "type": "cadeau",
+          "nombre": 3,
+          "texte": "Retrouver et ouvrir 3 cadeaux perdus"
+        }
+      ],
+      "recompense": {
+        "xp": 200,
+        "or": 50,
+        "flocons": 20
+      }
+    },
+    {
+      "id": "nq_lutins",
+      "nom": "🧝‍♀️ Mission du jour — Les lutins voleurs",
+      "village": "firstia",
+      "pnj": "pimprenelle",
+      "event": "noel",
+      "niveau": 15,
+      "quotidienne": true,
+      "intro": "Pimprenelle : « Mes cousins font encore des bêtises. Attrape-en 5 ! »",
+      "etapes": [
+        {
+          "type": "tuer",
+          "mob": "lutin_voleur",
+          "nombre": 5,
+          "texte": "Attraper 5 lutins voleurs"
+        }
+      ],
+      "recompense": {
+        "xp": 600,
+        "or": 100,
+        "flocons": 25
+      }
+    },
+    {
+      "id": "nq_clochettes",
+      "nom": "🧝‍♀️ Mission du jour — Les clochettes",
+      "village": "firstia",
+      "pnj": "pimprenelle",
+      "event": "noel",
+      "niveau": 15,
+      "quotidienne": true,
+      "intro": "Pimprenelle : « Il me faut des clochettes pour décorer le sapin de Firstia ! »",
+      "etapes": [
+        {
+          "type": "rapporter",
+          "objets": {
+            "clochette_lutin": 4
+          },
+          "texte": "Rapporter 4 clochettes de lutin"
+        }
+      ],
+      "recompense": {
+        "xp": 500,
+        "or": 80,
+        "flocons": 25
+      }
+    },
+    {
+      "id": "nq_rennes",
+      "nom": "🧝‍♀️ Mission du jour — Les rennes perdus",
+      "village": "firstia",
+      "pnj": "pimprenelle",
+      "event": "noel",
+      "niveau": 30,
+      "quotidienne": true,
+      "intro": "Pimprenelle : « Les rennes du Père Hiver se sont enfuis et ils sont devenus fous ! Calme-en 4. »",
+      "etapes": [
+        {
+          "type": "tuer",
+          "mob": "renne_enrage",
+          "nombre": 4,
+          "texte": "Calmer 4 rennes enragés"
+        }
+      ],
+      "recompense": {
+        "xp": 1500,
+        "or": 200,
+        "flocons": 35
+      }
+    },
+    {
+      "id": "nq_golems",
+      "nom": "🧝‍♀️ Mission du jour — Les golems",
+      "village": "firstia",
+      "pnj": "pimprenelle",
+      "event": "noel",
+      "niveau": 40,
+      "quotidienne": true,
+      "intro": "Pimprenelle : « Les golems bloquent le chemin du Cœur de la Forêt. Brise-en 3 ! »",
+      "etapes": [
+        {
+          "type": "tuer",
+          "mob": "golem_glace",
+          "nombre": 3,
+          "texte": "Briser 3 golems de glace"
+        }
+      ],
+      "recompense": {
+        "xp": 2500,
+        "or": 300,
+        "flocons": 45
+      }
+    }
+  ]
+}

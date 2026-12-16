@@ -1,0 +1,5627 @@
+{
+  "_info": "Tous les objets. rarete : 1 à 6 étoiles, 7 = mythique. vente = prix de rachat en or (× multiplicateur_argent). secret = caché aux autres joueurs et jamais perdu. unique = ni vendable, ni donnable. competences (armes) : liste { id (voir competences.json), niveau (niveau du joueur requis pour l'utiliser), classes (facultatif) }. slot 'grimoire' : emplacements = nombre de sorts. indisponible = objet prévu pour plus tard (pas encore obtenable). type 'parchemin' : /utiliser apprend le sort 'sort'. type 'outil' : objet utile gardé dans l'inventaire (ex. Carte du Monde).",
+  "boule_slime": {
+    "nom": "Boule de slime",
+    "emoji": "🟢",
+    "type": "materiau",
+    "rarete": 1,
+    "vente": 1
+  },
+  "noyau_slime": {
+    "nom": "Noyau de slime",
+    "emoji": "🔮",
+    "type": "materiau",
+    "rarete": 2,
+    "vente": 4
+  },
+  "boule_guerison": {
+    "nom": "Boule de guérison",
+    "emoji": "💚",
+    "type": "materiau",
+    "rarete": 2,
+    "vente": 5
+  },
+  "patte_lapin": {
+    "nom": "Patte de lapin",
+    "emoji": "🐾",
+    "type": "materiau",
+    "rarete": 1,
+    "vente": 1
+  },
+  "pelage_lapin": {
+    "nom": "Pelage de lapin",
+    "emoji": "🐇",
+    "type": "materiau",
+    "rarete": 2,
+    "vente": 4
+  },
+  "viande_crue": {
+    "nom": "Viande crue",
+    "emoji": "🥩",
+    "type": "materiau",
+    "rarete": 1,
+    "vente": 2
+  },
+  "champignon": {
+    "nom": "Champignon",
+    "emoji": "🍄",
+    "type": "materiau",
+    "rarete": 1,
+    "vente": 1
+  },
+  "fiole_poison": {
+    "nom": "Fiole de poison",
+    "emoji": "☠️",
+    "type": "materiau",
+    "rarete": 2,
+    "vente": 5
+  },
+  "pelage_loup": {
+    "nom": "Pelage de loup",
+    "emoji": "🐺",
+    "type": "materiau",
+    "rarete": 3,
+    "vente": 12
+  },
+  "griffe_loup": {
+    "nom": "Griffe de loup",
+    "emoji": "🦴",
+    "type": "materiau",
+    "rarete": 2,
+    "vente": 5
+  },
+  "aile_guepe": {
+    "nom": "Aile de guêpe",
+    "emoji": "🪽",
+    "type": "materiau",
+    "rarete": 1,
+    "vente": 2
+  },
+  "dard_venimeux": {
+    "nom": "Dard venimeux",
+    "emoji": "🪡",
+    "type": "materiau",
+    "rarete": 2,
+    "vente": 6
+  },
+  "tete_guepe": {
+    "nom": "Tête de guêpe",
+    "emoji": "🐝",
+    "type": "materiau",
+    "rarete": 3,
+    "vente": 15
+  },
+  "gelee_royale": {
+    "nom": "Gelée royale",
+    "emoji": "🍯",
+    "type": "materiau",
+    "rarete": 2,
+    "vente": 10
+  },
+  "grand_noyau_royal": {
+    "nom": "Grand noyau royal",
+    "emoji": "💎",
+    "type": "materiau",
+    "rarete": 3,
+    "vente": 40
+  },
+  "gelee_imperiale": {
+    "nom": "Gelée impériale",
+    "emoji": "🏵️",
+    "type": "materiau",
+    "rarete": 4,
+    "vente": 80
+  },
+  "herbe_medicinale": {
+    "nom": "Herbe médicinale",
+    "emoji": "🌿",
+    "type": "materiau",
+    "rarete": 1,
+    "vente": 1
+  },
+  "baie_sauvage": {
+    "nom": "Baie sauvage",
+    "emoji": "🍓",
+    "type": "materiau",
+    "rarete": 1,
+    "vente": 1
+  },
+  "fleur_de_lune": {
+    "nom": "Fleur de lune",
+    "emoji": "🌸",
+    "type": "materiau",
+    "rarete": 3,
+    "vente": 10
+  },
+  "bourse": {
+    "nom": "Bourse",
+    "emoji": "👛",
+    "type": "bourse",
+    "rarete": 1,
+    "vente": 0,
+    "or": [
+      10,
+      20
+    ],
+    "description": "S'ouvre avec /utiliser et donne de l'or."
+  },
+  "couteau_vorpalin_casse": {
+    "nom": "Couteau Vorpalin cassé",
+    "emoji": "🗡️",
+    "type": "secret",
+    "rarete": 6,
+    "vente": 0,
+    "secret": true,
+    "unique": true,
+    "description": "Une vieille lame brisée... Elle semble attendre quelque chose."
+  },
+  "petite_potion_soin": {
+    "nom": "Petite potion de soin",
+    "emoji": "🧪",
+    "type": "consommable",
+    "rarete": 1,
+    "vente": 5,
+    "effet": {
+      "soin_pct": 10,
+      "soin_min": 10
+    }
+  },
+  "potion_soin": {
+    "nom": "Potion de soin",
+    "emoji": "🧪",
+    "type": "consommable",
+    "rarete": 2,
+    "vente": 15,
+    "niveau": 10,
+    "effet": {
+      "soin_pct": 20,
+      "soin_min": 25
+    }
+  },
+  "potion_mana": {
+    "nom": "Potion de mana",
+    "emoji": "🔵",
+    "type": "consommable",
+    "rarete": 2,
+    "vente": 8,
+    "effet": {
+      "mana_pct": 25,
+      "mana_min": 8
+    }
+  },
+  "tisane_baies": {
+    "nom": "Tisane de baies",
+    "emoji": "🍵",
+    "type": "consommable",
+    "rarete": 1,
+    "vente": 1,
+    "effet": {
+      "mana_pct": 10,
+      "mana_min": 4
+    }
+  },
+  "antidote": {
+    "nom": "Antidote",
+    "emoji": "💚",
+    "type": "consommable",
+    "rarete": 1,
+    "vente": 4,
+    "effet": {
+      "antidote": true
+    }
+  },
+  "viande_grillee": {
+    "nom": "Viande grillée",
+    "emoji": "🍖",
+    "type": "consommable",
+    "rarete": 1,
+    "vente": 3,
+    "effet": {
+      "soin_pct": 6,
+      "soin_min": 8
+    }
+  },
+  "huile_empoisonnee": {
+    "nom": "Huile empoisonnée",
+    "emoji": "☠️",
+    "type": "consommable",
+    "rarete": 2,
+    "vente": 8,
+    "niveau": 10,
+    "effet": {
+      "huile": {
+        "combats": 3,
+        "chance": 20,
+        "poison": 3,
+        "duree": 3
+      }
+    }
+  },
+  "potion_royale": {
+    "nom": "Potion royale",
+    "emoji": "👑",
+    "type": "consommable",
+    "rarete": 3,
+    "vente": 40,
+    "niveau": 30,
+    "effet": {
+      "soin_pct": 40,
+      "mana_pct": 20
+    }
+  },
+  "elixir_lunaire": {
+    "nom": "Élixir lunaire",
+    "emoji": "🌙",
+    "type": "consommable",
+    "rarete": 4,
+    "vente": 100,
+    "effet": {
+      "soin_pct": 100,
+      "mana_pct": 100
+    }
+  },
+  "fronde_gluante": {
+    "nom": "Fronde gluante",
+    "emoji": "🪃",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 1,
+    "vente": 5,
+    "niveau": 1,
+    "classes": [
+      "toutes"
+    ],
+    "atk": 2,
+    "type_degats": "contondant"
+  },
+  "gourdin_bois": {
+    "nom": "Gourdin en bois",
+    "emoji": "🏏",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 2,
+    "vente": 6,
+    "niveau": 1,
+    "classes": [
+      "toutes"
+    ],
+    "atk": 3,
+    "type_degats": "contondant"
+  },
+  "fourche_fermier": {
+    "nom": "Fourche de fermier",
+    "emoji": "🌾",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 2,
+    "vente": 20,
+    "niveau": 8,
+    "classes": [
+      "toutes"
+    ],
+    "atk": 4,
+    "hp": 10,
+    "type_degats": "percant"
+  },
+  "sceptre_empereur": {
+    "nom": "Sceptre de l'Empereur",
+    "emoji": "🔱",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 5,
+    "vente": 300,
+    "niveau": 50,
+    "classes": [
+      "mage",
+      "pretre"
+    ],
+    "matk": 18,
+    "mp": 20,
+    "type_degats": "eau",
+    "competences": [
+      {
+        "id": "jet_eau",
+        "niveau": 50
+      }
+    ]
+  },
+  "epee_bouclier_r1": {
+    "nom": "Épée et bouclier en os",
+    "emoji": "🛡️",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 2,
+    "vente": 18,
+    "niveau": 10,
+    "classes": [
+      "guerrier"
+    ],
+    "arme_type": "epee_bouclier",
+    "branche": "R",
+    "atk": 4,
+    "type_degats": "tranchant",
+    "def": 1,
+    "effets": {
+      "blocage": 8
+    },
+    "tranchant": [
+      5,
+      8,
+      10,
+      5,
+      0,
+      0
+    ],
+    "competences": [
+      {
+        "id": "coup_bouclier",
+        "niveau": 10
+      }
+    ],
+    "description": "Équilibrée : bloque les coups avec le bouclier. Arbre « Épée et bouclier » — branche Base."
+  },
+  "epee_bouclier_r2": {
+    "nom": "Épée et bouclier de chasseur",
+    "emoji": "🛡️",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 2,
+    "vente": 25,
+    "niveau": 14,
+    "classes": [
+      "guerrier"
+    ],
+    "arme_type": "epee_bouclier",
+    "branche": "R",
+    "atk": 5,
+    "type_degats": "tranchant",
+    "def": 1,
+    "effets": {
+      "blocage": 8
+    },
+    "tranchant": [
+      5,
+      6,
+      10,
+      10,
+      0,
+      0
+    ],
+    "competences": [
+      {
+        "id": "coup_bouclier",
+        "niveau": 14
+      }
+    ],
+    "description": "Équilibrée : bloque les coups avec le bouclier. Arbre « Épée et bouclier » — branche Base."
+  },
+  "epee_bouclier_a1": {
+    "nom": "Épée et bouclier d'écailles",
+    "emoji": "🛡️",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 3,
+    "vente": 29,
+    "niveau": 16,
+    "classes": [
+      "guerrier"
+    ],
+    "arme_type": "epee_bouclier",
+    "branche": "A",
+    "atk": 6,
+    "type_degats": "tranchant",
+    "def": 2,
+    "effets": {
+      "poison_chance": 10,
+      "poison": 3,
+      "duree": 3,
+      "blocage": 9
+    },
+    "tranchant": [
+      4,
+      6,
+      8,
+      14,
+      0,
+      0
+    ],
+    "competences": [
+      {
+        "id": "coup_bouclier",
+        "niveau": 16
+      },
+      {
+        "id": "lame_empoisonnee",
+        "niveau": 18
+      }
+    ],
+    "description": "Équilibrée : bloque les coups avec le bouclier. Arbre « Épée et bouclier » — branche ☠️ Venin."
+  },
+  "epee_bouclier_a2": {
+    "nom": "Épée et bouclier du Serpent",
+    "emoji": "🛡️",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 3,
+    "vente": 45,
+    "niveau": 25,
+    "classes": [
+      "guerrier"
+    ],
+    "arme_type": "epee_bouclier",
+    "branche": "A",
+    "atk": 8,
+    "type_degats": "tranchant",
+    "def": 3,
+    "effets": {
+      "poison_chance": 15,
+      "poison": 4,
+      "duree": 3,
+      "blocage": 10
+    },
+    "tranchant": [
+      4,
+      5,
+      8,
+      12,
+      5,
+      0
+    ],
+    "competences": [
+      {
+        "id": "coup_bouclier",
+        "niveau": 25
+      },
+      {
+        "id": "lame_empoisonnee",
+        "niveau": 27
+      },
+      {
+        "id": "fendoir",
+        "niveau": 29
+      }
+    ],
+    "description": "Équilibrée : bloque les coups avec le bouclier. Arbre « Épée et bouclier » — branche ☠️ Venin."
+  },
+  "epee_bouclier_a3": {
+    "nom": "Épée et bouclier dard de guêpe",
+    "emoji": "🛡️",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 4,
+    "vente": 72,
+    "niveau": 40,
+    "classes": [
+      "guerrier"
+    ],
+    "arme_type": "epee_bouclier",
+    "branche": "A",
+    "atk": 12,
+    "type_degats": "tranchant",
+    "def": 4,
+    "effets": {
+      "poison_chance": 20,
+      "poison": 5,
+      "duree": 3,
+      "blocage": 11
+    },
+    "tranchant": [
+      3,
+      5,
+      6,
+      12,
+      10,
+      0
+    ],
+    "competences": [
+      {
+        "id": "coup_bouclier",
+        "niveau": 40
+      },
+      {
+        "id": "lame_empoisonnee",
+        "niveau": 42
+      },
+      {
+        "id": "fendoir",
+        "niveau": 44
+      }
+    ],
+    "description": "Équilibrée : bloque les coups avec le bouclier. Arbre « Épée et bouclier » — branche ☠️ Venin."
+  },
+  "epee_bouclier_b1": {
+    "nom": "Épée et bouclier du Gobelin",
+    "emoji": "🛡️",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 3,
+    "vente": 36,
+    "niveau": 20,
+    "classes": [
+      "guerrier"
+    ],
+    "arme_type": "epee_bouclier",
+    "branche": "B",
+    "atk": 7,
+    "type_degats": "tranchant",
+    "def": 2,
+    "effets": {
+      "saignement_chance": 10,
+      "saignement": 3,
+      "duree": 3,
+      "blocage": 9
+    },
+    "tranchant": [
+      4,
+      6,
+      8,
+      14,
+      0,
+      0
+    ],
+    "competences": [
+      {
+        "id": "coup_bouclier",
+        "niveau": 20
+      },
+      {
+        "id": "frappe_tranchante",
+        "niveau": 22
+      }
+    ],
+    "description": "Équilibrée : bloque les coups avec le bouclier. Arbre « Épée et bouclier » — branche 🩸 Croc."
+  },
+  "epee_bouclier_b2": {
+    "nom": "Épée et bouclier en crocs de loup",
+    "emoji": "🛡️",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 3,
+    "vente": 50,
+    "niveau": 28,
+    "classes": [
+      "guerrier"
+    ],
+    "arme_type": "epee_bouclier",
+    "branche": "B",
+    "atk": 9,
+    "type_degats": "tranchant",
+    "def": 3,
+    "effets": {
+      "saignement_chance": 15,
+      "saignement": 4,
+      "duree": 3,
+      "blocage": 10
+    },
+    "tranchant": [
+      4,
+      5,
+      8,
+      12,
+      5,
+      0
+    ],
+    "competences": [
+      {
+        "id": "coup_bouclier",
+        "niveau": 28
+      },
+      {
+        "id": "frappe_tranchante",
+        "niveau": 30
+      },
+      {
+        "id": "fendoir",
+        "niveau": 32
+      }
+    ],
+    "description": "Équilibrée : bloque les coups avec le bouclier. Arbre « Épée et bouclier » — branche 🩸 Croc."
+  },
+  "epee_bouclier_b3": {
+    "nom": "Épée et bouclier de l'Alpha",
+    "emoji": "🛡️",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 4,
+    "vente": 65,
+    "niveau": 36,
+    "classes": [
+      "guerrier"
+    ],
+    "arme_type": "epee_bouclier",
+    "branche": "B",
+    "atk": 11,
+    "type_degats": "tranchant",
+    "def": 4,
+    "effets": {
+      "saignement_chance": 20,
+      "saignement": 5,
+      "duree": 3,
+      "blocage": 11
+    },
+    "tranchant": [
+      3,
+      5,
+      6,
+      12,
+      10,
+      0
+    ],
+    "competences": [
+      {
+        "id": "coup_bouclier",
+        "niveau": 36
+      },
+      {
+        "id": "frappe_tranchante",
+        "niveau": 38
+      },
+      {
+        "id": "fendoir",
+        "niveau": 40
+      }
+    ],
+    "description": "Équilibrée : bloque les coups avec le bouclier. Arbre « Épée et bouclier » — branche 🩸 Croc."
+  },
+  "epee_bouclier_c1": {
+    "nom": "Épée et bouclier de bois vivant",
+    "emoji": "🛡️",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 3,
+    "vente": 59,
+    "niveau": 33,
+    "classes": [
+      "guerrier"
+    ],
+    "arme_type": "epee_bouclier",
+    "branche": "C",
+    "atk": 10,
+    "type_degats": "tranchant",
+    "def": 3,
+    "effets": {
+      "regen": 1,
+      "blocage": 10
+    },
+    "tranchant": [
+      4,
+      5,
+      8,
+      10,
+      8,
+      0
+    ],
+    "competences": [
+      {
+        "id": "coup_bouclier",
+        "niveau": 33
+      },
+      {
+        "id": "seve_guerisseuse",
+        "niveau": 35
+      },
+      {
+        "id": "fendoir",
+        "niveau": 37
+      }
+    ],
+    "description": "Équilibrée : bloque les coups avec le bouclier. Arbre « Épée et bouclier » — branche 🌿 Sylve."
+  },
+  "epee_bouclier_c2": {
+    "nom": "Épée et bouclier de l'Ancien Sylvain",
+    "emoji": "🛡️",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 4,
+    "vente": 76,
+    "niveau": 42,
+    "classes": [
+      "guerrier"
+    ],
+    "arme_type": "epee_bouclier",
+    "branche": "C",
+    "atk": 12,
+    "type_degats": "tranchant",
+    "def": 4,
+    "effets": {
+      "regen": 2,
+      "blocage": 11
+    },
+    "tranchant": [
+      3,
+      4,
+      6,
+      10,
+      14,
+      0
+    ],
+    "competences": [
+      {
+        "id": "coup_bouclier",
+        "niveau": 42
+      },
+      {
+        "id": "seve_guerisseuse",
+        "niveau": 44
+      },
+      {
+        "id": "fendoir",
+        "niveau": 46
+      }
+    ],
+    "description": "Équilibrée : bloque les coups avec le bouclier. Arbre « Épée et bouclier » — branche 🌿 Sylve."
+  },
+  "epee_bouclier_royal": {
+    "nom": "Épée et bouclier du Roi Slime",
+    "emoji": "🛡️",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 5,
+    "vente": 150,
+    "niveau": 50,
+    "classes": [
+      "guerrier"
+    ],
+    "arme_type": "epee_bouclier",
+    "branche": "Royal",
+    "atk": 16,
+    "type_degats": "tranchant",
+    "def": 5,
+    "effets": {
+      "crit_bonus": 5,
+      "regen": 1,
+      "saignement_chance": 15,
+      "saignement": 5,
+      "duree": 3,
+      "blocage": 14
+    },
+    "tranchant": [
+      3,
+      4,
+      5,
+      10,
+      12,
+      8
+    ],
+    "competences": [
+      {
+        "id": "coup_bouclier",
+        "niveau": 50
+      },
+      {
+        "id": "fendoir",
+        "niveau": 50
+      }
+    ],
+    "description": "Équilibrée : bloque les coups avec le bouclier. Arbre « Épée et bouclier » — branche 👑 Royale."
+  },
+  "grande_epee_r1": {
+    "nom": "Grande épée en os",
+    "emoji": "🗡️",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 2,
+    "vente": 18,
+    "niveau": 10,
+    "classes": [
+      "guerrier"
+    ],
+    "arme_type": "grande_epee",
+    "branche": "R",
+    "atk": 6,
+    "type_degats": "tranchant",
+    "deux_mains": true,
+    "tranchant": [
+      5,
+      8,
+      10,
+      5,
+      0,
+      0
+    ],
+    "competences": [
+      {
+        "id": "frappe_chargee",
+        "niveau": 10
+      }
+    ],
+    "description": "Lente et dévastatrice : ses critiques font ×2. Technique : charger un coup énorme. Arbre « Grande épée » — branche Base."
+  },
+  "grande_epee_r2": {
+    "nom": "Grande épée de chasseur",
+    "emoji": "🗡️",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 2,
+    "vente": 25,
+    "niveau": 14,
+    "classes": [
+      "guerrier"
+    ],
+    "arme_type": "grande_epee",
+    "branche": "R",
+    "atk": 8,
+    "type_degats": "tranchant",
+    "deux_mains": true,
+    "tranchant": [
+      5,
+      6,
+      10,
+      10,
+      0,
+      0
+    ],
+    "competences": [
+      {
+        "id": "frappe_chargee",
+        "niveau": 14
+      }
+    ],
+    "description": "Lente et dévastatrice : ses critiques font ×2. Technique : charger un coup énorme. Arbre « Grande épée » — branche Base."
+  },
+  "grande_epee_a1": {
+    "nom": "Grande épée d'écailles",
+    "emoji": "🗡️",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 3,
+    "vente": 29,
+    "niveau": 16,
+    "classes": [
+      "guerrier"
+    ],
+    "arme_type": "grande_epee",
+    "branche": "A",
+    "atk": 9,
+    "type_degats": "tranchant",
+    "bonus": {
+      "FOR": 1
+    },
+    "effets": {
+      "poison_chance": 10,
+      "poison": 3,
+      "duree": 3
+    },
+    "deux_mains": true,
+    "tranchant": [
+      4,
+      6,
+      8,
+      14,
+      0,
+      0
+    ],
+    "competences": [
+      {
+        "id": "frappe_chargee",
+        "niveau": 16
+      },
+      {
+        "id": "lame_empoisonnee",
+        "niveau": 18
+      }
+    ],
+    "description": "Lente et dévastatrice : ses critiques font ×2. Technique : charger un coup énorme. Arbre « Grande épée » — branche ☠️ Venin."
+  },
+  "grande_epee_a2": {
+    "nom": "Grande épée du Serpent",
+    "emoji": "🗡️",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 3,
+    "vente": 45,
+    "niveau": 25,
+    "classes": [
+      "guerrier"
+    ],
+    "arme_type": "grande_epee",
+    "branche": "A",
+    "atk": 12,
+    "type_degats": "tranchant",
+    "bonus": {
+      "FOR": 1
+    },
+    "effets": {
+      "poison_chance": 15,
+      "poison": 4,
+      "duree": 3
+    },
+    "deux_mains": true,
+    "tranchant": [
+      4,
+      5,
+      8,
+      12,
+      5,
+      0
+    ],
+    "competences": [
+      {
+        "id": "frappe_chargee",
+        "niveau": 25
+      },
+      {
+        "id": "lame_empoisonnee",
+        "niveau": 27
+      },
+      {
+        "id": "tourbillon",
+        "niveau": 29
+      }
+    ],
+    "description": "Lente et dévastatrice : ses critiques font ×2. Technique : charger un coup énorme. Arbre « Grande épée » — branche ☠️ Venin."
+  },
+  "grande_epee_a3": {
+    "nom": "Grande épée dard de guêpe",
+    "emoji": "🗡️",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 4,
+    "vente": 72,
+    "niveau": 40,
+    "classes": [
+      "guerrier"
+    ],
+    "arme_type": "grande_epee",
+    "branche": "A",
+    "atk": 18,
+    "type_degats": "tranchant",
+    "bonus": {
+      "FOR": 2
+    },
+    "effets": {
+      "poison_chance": 20,
+      "poison": 5,
+      "duree": 3
+    },
+    "deux_mains": true,
+    "tranchant": [
+      3,
+      5,
+      6,
+      12,
+      10,
+      0
+    ],
+    "competences": [
+      {
+        "id": "frappe_chargee",
+        "niveau": 40
+      },
+      {
+        "id": "lame_empoisonnee",
+        "niveau": 42
+      },
+      {
+        "id": "tourbillon",
+        "niveau": 44
+      }
+    ],
+    "description": "Lente et dévastatrice : ses critiques font ×2. Technique : charger un coup énorme. Arbre « Grande épée » — branche ☠️ Venin."
+  },
+  "grande_epee_b1": {
+    "nom": "Grande épée du Gobelin",
+    "emoji": "🗡️",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 3,
+    "vente": 36,
+    "niveau": 20,
+    "classes": [
+      "guerrier"
+    ],
+    "arme_type": "grande_epee",
+    "branche": "B",
+    "atk": 11,
+    "type_degats": "tranchant",
+    "bonus": {
+      "FOR": 1
+    },
+    "effets": {
+      "saignement_chance": 10,
+      "saignement": 3,
+      "duree": 3
+    },
+    "deux_mains": true,
+    "tranchant": [
+      4,
+      6,
+      8,
+      14,
+      0,
+      0
+    ],
+    "competences": [
+      {
+        "id": "frappe_chargee",
+        "niveau": 20
+      },
+      {
+        "id": "frappe_tranchante",
+        "niveau": 22
+      }
+    ],
+    "description": "Lente et dévastatrice : ses critiques font ×2. Technique : charger un coup énorme. Arbre « Grande épée » — branche 🩸 Croc."
+  },
+  "grande_epee_b2": {
+    "nom": "Grande épée en crocs de loup",
+    "emoji": "🗡️",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 3,
+    "vente": 50,
+    "niveau": 28,
+    "classes": [
+      "guerrier"
+    ],
+    "arme_type": "grande_epee",
+    "branche": "B",
+    "atk": 14,
+    "type_degats": "tranchant",
+    "bonus": {
+      "FOR": 1
+    },
+    "effets": {
+      "saignement_chance": 15,
+      "saignement": 4,
+      "duree": 3
+    },
+    "deux_mains": true,
+    "tranchant": [
+      4,
+      5,
+      8,
+      12,
+      5,
+      0
+    ],
+    "competences": [
+      {
+        "id": "frappe_chargee",
+        "niveau": 28
+      },
+      {
+        "id": "frappe_tranchante",
+        "niveau": 30
+      },
+      {
+        "id": "tourbillon",
+        "niveau": 32
+      }
+    ],
+    "description": "Lente et dévastatrice : ses critiques font ×2. Technique : charger un coup énorme. Arbre « Grande épée » — branche 🩸 Croc."
+  },
+  "grande_epee_b3": {
+    "nom": "Grande épée de l'Alpha",
+    "emoji": "🗡️",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 4,
+    "vente": 65,
+    "niveau": 36,
+    "classes": [
+      "guerrier"
+    ],
+    "arme_type": "grande_epee",
+    "branche": "B",
+    "atk": 17,
+    "type_degats": "tranchant",
+    "bonus": {
+      "FOR": 2
+    },
+    "effets": {
+      "saignement_chance": 20,
+      "saignement": 5,
+      "duree": 3
+    },
+    "deux_mains": true,
+    "tranchant": [
+      3,
+      5,
+      6,
+      12,
+      10,
+      0
+    ],
+    "competences": [
+      {
+        "id": "frappe_chargee",
+        "niveau": 36
+      },
+      {
+        "id": "frappe_tranchante",
+        "niveau": 38
+      },
+      {
+        "id": "tourbillon",
+        "niveau": 40
+      }
+    ],
+    "description": "Lente et dévastatrice : ses critiques font ×2. Technique : charger un coup énorme. Arbre « Grande épée » — branche 🩸 Croc."
+  },
+  "grande_epee_c1": {
+    "nom": "Grande épée de bois vivant",
+    "emoji": "🗡️",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 3,
+    "vente": 59,
+    "niveau": 33,
+    "classes": [
+      "guerrier"
+    ],
+    "arme_type": "grande_epee",
+    "branche": "C",
+    "atk": 14,
+    "type_degats": "tranchant",
+    "bonus": {
+      "FOR": 1
+    },
+    "effets": {
+      "regen": 1
+    },
+    "deux_mains": true,
+    "tranchant": [
+      4,
+      5,
+      8,
+      10,
+      8,
+      0
+    ],
+    "competences": [
+      {
+        "id": "frappe_chargee",
+        "niveau": 33
+      },
+      {
+        "id": "seve_guerisseuse",
+        "niveau": 35
+      },
+      {
+        "id": "tourbillon",
+        "niveau": 37
+      }
+    ],
+    "description": "Lente et dévastatrice : ses critiques font ×2. Technique : charger un coup énorme. Arbre « Grande épée » — branche 🌿 Sylve."
+  },
+  "grande_epee_c2": {
+    "nom": "Grande épée de l'Ancien Sylvain",
+    "emoji": "🗡️",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 4,
+    "vente": 76,
+    "niveau": 42,
+    "classes": [
+      "guerrier"
+    ],
+    "arme_type": "grande_epee",
+    "branche": "C",
+    "atk": 18,
+    "type_degats": "tranchant",
+    "bonus": {
+      "FOR": 2
+    },
+    "effets": {
+      "regen": 2
+    },
+    "deux_mains": true,
+    "tranchant": [
+      3,
+      4,
+      6,
+      10,
+      14,
+      0
+    ],
+    "competences": [
+      {
+        "id": "frappe_chargee",
+        "niveau": 42
+      },
+      {
+        "id": "seve_guerisseuse",
+        "niveau": 44
+      },
+      {
+        "id": "tourbillon",
+        "niveau": 46
+      }
+    ],
+    "description": "Lente et dévastatrice : ses critiques font ×2. Technique : charger un coup énorme. Arbre « Grande épée » — branche 🌿 Sylve."
+  },
+  "grande_epee_royal": {
+    "nom": "Grande épée du Roi Slime",
+    "emoji": "🗡️",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 5,
+    "vente": 150,
+    "niveau": 50,
+    "classes": [
+      "guerrier"
+    ],
+    "arme_type": "grande_epee",
+    "branche": "Royal",
+    "atk": 24,
+    "type_degats": "tranchant",
+    "bonus": {
+      "FOR": 3
+    },
+    "effets": {
+      "crit_bonus": 5,
+      "regen": 1,
+      "saignement_chance": 15,
+      "saignement": 5,
+      "duree": 3
+    },
+    "deux_mains": true,
+    "tranchant": [
+      3,
+      4,
+      5,
+      10,
+      12,
+      8
+    ],
+    "competences": [
+      {
+        "id": "frappe_chargee",
+        "niveau": 50
+      },
+      {
+        "id": "tourbillon",
+        "niveau": 50
+      }
+    ],
+    "description": "Lente et dévastatrice : ses critiques font ×2. Technique : charger un coup énorme. Arbre « Grande épée » — branche 👑 Royale."
+  },
+  "marteau_r1": {
+    "nom": "Marteau en os",
+    "emoji": "🔨",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 2,
+    "vente": 18,
+    "niveau": 10,
+    "classes": [
+      "guerrier"
+    ],
+    "arme_type": "marteau",
+    "branche": "R",
+    "atk": 6,
+    "type_degats": "contondant",
+    "deux_mains": true,
+    "tranchant": [
+      5,
+      8,
+      10,
+      5,
+      0,
+      0
+    ],
+    "competences": [
+      {
+        "id": "coup_ascendant",
+        "niveau": 10
+      }
+    ],
+    "description": "Chaque coup sonne l'ennemi : au bout de quelques coups, il est assommé (même les boss, en 7 coups). Arbre « Marteau » — branche Base."
+  },
+  "marteau_r2": {
+    "nom": "Marteau de chasseur",
+    "emoji": "🔨",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 2,
+    "vente": 25,
+    "niveau": 14,
+    "classes": [
+      "guerrier"
+    ],
+    "arme_type": "marteau",
+    "branche": "R",
+    "atk": 8,
+    "type_degats": "contondant",
+    "deux_mains": true,
+    "tranchant": [
+      5,
+      6,
+      10,
+      10,
+      0,
+      0
+    ],
+    "competences": [
+      {
+        "id": "coup_ascendant",
+        "niveau": 14
+      }
+    ],
+    "description": "Chaque coup sonne l'ennemi : au bout de quelques coups, il est assommé (même les boss, en 7 coups). Arbre « Marteau » — branche Base."
+  },
+  "marteau_a1": {
+    "nom": "Marteau d'écailles",
+    "emoji": "🔨",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 3,
+    "vente": 29,
+    "niveau": 16,
+    "classes": [
+      "guerrier"
+    ],
+    "arme_type": "marteau",
+    "branche": "A",
+    "atk": 8,
+    "type_degats": "contondant",
+    "bonus": {
+      "FOR": 1
+    },
+    "effets": {
+      "poison_chance": 10,
+      "poison": 3,
+      "duree": 3
+    },
+    "deux_mains": true,
+    "tranchant": [
+      4,
+      6,
+      8,
+      14,
+      0,
+      0
+    ],
+    "competences": [
+      {
+        "id": "coup_ascendant",
+        "niveau": 16
+      },
+      {
+        "id": "lame_empoisonnee",
+        "niveau": 18
+      }
+    ],
+    "description": "Chaque coup sonne l'ennemi : au bout de quelques coups, il est assommé (même les boss, en 7 coups). Arbre « Marteau » — branche ☠️ Venin."
+  },
+  "marteau_a2": {
+    "nom": "Marteau du Serpent",
+    "emoji": "🔨",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 3,
+    "vente": 45,
+    "niveau": 25,
+    "classes": [
+      "guerrier"
+    ],
+    "arme_type": "marteau",
+    "branche": "A",
+    "atk": 12,
+    "type_degats": "contondant",
+    "bonus": {
+      "FOR": 1
+    },
+    "effets": {
+      "poison_chance": 15,
+      "poison": 4,
+      "duree": 3
+    },
+    "deux_mains": true,
+    "tranchant": [
+      4,
+      5,
+      8,
+      12,
+      5,
+      0
+    ],
+    "competences": [
+      {
+        "id": "coup_ascendant",
+        "niveau": 25
+      },
+      {
+        "id": "lame_empoisonnee",
+        "niveau": 27
+      },
+      {
+        "id": "seisme",
+        "niveau": 29
+      }
+    ],
+    "description": "Chaque coup sonne l'ennemi : au bout de quelques coups, il est assommé (même les boss, en 7 coups). Arbre « Marteau » — branche ☠️ Venin."
+  },
+  "marteau_a3": {
+    "nom": "Marteau dard de guêpe",
+    "emoji": "🔨",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 4,
+    "vente": 72,
+    "niveau": 40,
+    "classes": [
+      "guerrier"
+    ],
+    "arme_type": "marteau",
+    "branche": "A",
+    "atk": 17,
+    "type_degats": "contondant",
+    "bonus": {
+      "FOR": 2,
+      "END": 1
+    },
+    "effets": {
+      "poison_chance": 20,
+      "poison": 5,
+      "duree": 3
+    },
+    "deux_mains": true,
+    "tranchant": [
+      3,
+      5,
+      6,
+      12,
+      10,
+      0
+    ],
+    "competences": [
+      {
+        "id": "coup_ascendant",
+        "niveau": 40
+      },
+      {
+        "id": "lame_empoisonnee",
+        "niveau": 42
+      },
+      {
+        "id": "seisme",
+        "niveau": 44
+      }
+    ],
+    "description": "Chaque coup sonne l'ennemi : au bout de quelques coups, il est assommé (même les boss, en 7 coups). Arbre « Marteau » — branche ☠️ Venin."
+  },
+  "marteau_b1": {
+    "nom": "Marteau du Gobelin",
+    "emoji": "🔨",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 3,
+    "vente": 36,
+    "niveau": 20,
+    "classes": [
+      "guerrier"
+    ],
+    "arme_type": "marteau",
+    "branche": "B",
+    "atk": 10,
+    "type_degats": "contondant",
+    "bonus": {
+      "FOR": 1
+    },
+    "effets": {
+      "saignement_chance": 10,
+      "saignement": 3,
+      "duree": 3
+    },
+    "deux_mains": true,
+    "tranchant": [
+      4,
+      6,
+      8,
+      14,
+      0,
+      0
+    ],
+    "competences": [
+      {
+        "id": "coup_ascendant",
+        "niveau": 20
+      },
+      {
+        "id": "fendoir",
+        "niveau": 22
+      }
+    ],
+    "description": "Chaque coup sonne l'ennemi : au bout de quelques coups, il est assommé (même les boss, en 7 coups). Arbre « Marteau » — branche 🩸 Croc."
+  },
+  "marteau_b2": {
+    "nom": "Marteau en crocs de loup",
+    "emoji": "🔨",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 3,
+    "vente": 50,
+    "niveau": 28,
+    "classes": [
+      "guerrier"
+    ],
+    "arme_type": "marteau",
+    "branche": "B",
+    "atk": 13,
+    "type_degats": "contondant",
+    "bonus": {
+      "FOR": 1
+    },
+    "effets": {
+      "saignement_chance": 15,
+      "saignement": 4,
+      "duree": 3
+    },
+    "deux_mains": true,
+    "tranchant": [
+      4,
+      5,
+      8,
+      12,
+      5,
+      0
+    ],
+    "competences": [
+      {
+        "id": "coup_ascendant",
+        "niveau": 28
+      },
+      {
+        "id": "fendoir",
+        "niveau": 30
+      },
+      {
+        "id": "seisme",
+        "niveau": 32
+      }
+    ],
+    "description": "Chaque coup sonne l'ennemi : au bout de quelques coups, il est assommé (même les boss, en 7 coups). Arbre « Marteau » — branche 🩸 Croc."
+  },
+  "marteau_b3": {
+    "nom": "Marteau de l'Alpha",
+    "emoji": "🔨",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 4,
+    "vente": 65,
+    "niveau": 36,
+    "classes": [
+      "guerrier"
+    ],
+    "arme_type": "marteau",
+    "branche": "B",
+    "atk": 16,
+    "type_degats": "contondant",
+    "bonus": {
+      "FOR": 2,
+      "END": 1
+    },
+    "effets": {
+      "saignement_chance": 20,
+      "saignement": 5,
+      "duree": 3
+    },
+    "deux_mains": true,
+    "tranchant": [
+      3,
+      5,
+      6,
+      12,
+      10,
+      0
+    ],
+    "competences": [
+      {
+        "id": "coup_ascendant",
+        "niveau": 36
+      },
+      {
+        "id": "fendoir",
+        "niveau": 38
+      },
+      {
+        "id": "seisme",
+        "niveau": 40
+      }
+    ],
+    "description": "Chaque coup sonne l'ennemi : au bout de quelques coups, il est assommé (même les boss, en 7 coups). Arbre « Marteau » — branche 🩸 Croc."
+  },
+  "marteau_c1": {
+    "nom": "Marteau de bois vivant",
+    "emoji": "🔨",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 3,
+    "vente": 59,
+    "niveau": 33,
+    "classes": [
+      "guerrier"
+    ],
+    "arme_type": "marteau",
+    "branche": "C",
+    "atk": 14,
+    "type_degats": "contondant",
+    "bonus": {
+      "FOR": 1
+    },
+    "effets": {
+      "regen": 1
+    },
+    "deux_mains": true,
+    "tranchant": [
+      4,
+      5,
+      8,
+      10,
+      8,
+      0
+    ],
+    "competences": [
+      {
+        "id": "coup_ascendant",
+        "niveau": 33
+      },
+      {
+        "id": "seve_guerisseuse",
+        "niveau": 35
+      },
+      {
+        "id": "seisme",
+        "niveau": 37
+      }
+    ],
+    "description": "Chaque coup sonne l'ennemi : au bout de quelques coups, il est assommé (même les boss, en 7 coups). Arbre « Marteau » — branche 🌿 Sylve."
+  },
+  "marteau_c2": {
+    "nom": "Marteau de l'Ancien Sylvain",
+    "emoji": "🔨",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 4,
+    "vente": 76,
+    "niveau": 42,
+    "classes": [
+      "guerrier"
+    ],
+    "arme_type": "marteau",
+    "branche": "C",
+    "atk": 17,
+    "type_degats": "contondant",
+    "bonus": {
+      "FOR": 2,
+      "END": 1
+    },
+    "effets": {
+      "regen": 2
+    },
+    "deux_mains": true,
+    "tranchant": [
+      3,
+      4,
+      6,
+      10,
+      14,
+      0
+    ],
+    "competences": [
+      {
+        "id": "coup_ascendant",
+        "niveau": 42
+      },
+      {
+        "id": "seve_guerisseuse",
+        "niveau": 44
+      },
+      {
+        "id": "seisme",
+        "niveau": 46
+      }
+    ],
+    "description": "Chaque coup sonne l'ennemi : au bout de quelques coups, il est assommé (même les boss, en 7 coups). Arbre « Marteau » — branche 🌿 Sylve."
+  },
+  "marteau_royal": {
+    "nom": "Marteau du Roi Slime",
+    "emoji": "🔨",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 5,
+    "vente": 150,
+    "niveau": 50,
+    "classes": [
+      "guerrier"
+    ],
+    "arme_type": "marteau",
+    "branche": "Royal",
+    "atk": 23,
+    "type_degats": "contondant",
+    "bonus": {
+      "FOR": 3,
+      "END": 2
+    },
+    "effets": {
+      "crit_bonus": 5,
+      "regen": 1,
+      "saignement_chance": 15,
+      "saignement": 5,
+      "duree": 3
+    },
+    "deux_mains": true,
+    "tranchant": [
+      3,
+      4,
+      5,
+      10,
+      12,
+      8
+    ],
+    "competences": [
+      {
+        "id": "coup_ascendant",
+        "niveau": 50
+      },
+      {
+        "id": "seisme",
+        "niveau": 50
+      }
+    ],
+    "description": "Chaque coup sonne l'ennemi : au bout de quelques coups, il est assommé (même les boss, en 7 coups). Arbre « Marteau » — branche 👑 Royale."
+  },
+  "arc_r1": {
+    "nom": "Arc en os",
+    "emoji": "🏹",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 2,
+    "vente": 18,
+    "niveau": 10,
+    "classes": [
+      "archer"
+    ],
+    "arme_type": "arc",
+    "branche": "R",
+    "atk": 5,
+    "type_degats": "percant",
+    "competences": [
+      {
+        "id": "tir_precis",
+        "niveau": 10
+      }
+    ],
+    "description": "Rapide et précis (+5 % critique). Utilise les flèches. Arbre « Arc » — branche Base."
+  },
+  "arc_r2": {
+    "nom": "Arc de chasseur",
+    "emoji": "🏹",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 2,
+    "vente": 25,
+    "niveau": 14,
+    "classes": [
+      "archer"
+    ],
+    "arme_type": "arc",
+    "branche": "R",
+    "atk": 6,
+    "type_degats": "percant",
+    "competences": [
+      {
+        "id": "tir_precis",
+        "niveau": 14
+      }
+    ],
+    "description": "Rapide et précis (+5 % critique). Utilise les flèches. Arbre « Arc » — branche Base."
+  },
+  "arc_a1": {
+    "nom": "Arc d'écailles",
+    "emoji": "🏹",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 3,
+    "vente": 29,
+    "niveau": 16,
+    "classes": [
+      "archer"
+    ],
+    "arme_type": "arc",
+    "branche": "A",
+    "atk": 6,
+    "type_degats": "percant",
+    "bonus": {
+      "AGI": 1
+    },
+    "effets": {
+      "poison_chance": 10,
+      "poison": 3,
+      "duree": 3
+    },
+    "competences": [
+      {
+        "id": "tir_precis",
+        "niveau": 16
+      },
+      {
+        "id": "tir_venin",
+        "niveau": 18
+      }
+    ],
+    "description": "Rapide et précis (+5 % critique). Utilise les flèches. Arbre « Arc » — branche ☠️ Venin."
+  },
+  "arc_a2": {
+    "nom": "Arc du Serpent",
+    "emoji": "🏹",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 3,
+    "vente": 45,
+    "niveau": 25,
+    "classes": [
+      "archer"
+    ],
+    "arme_type": "arc",
+    "branche": "A",
+    "atk": 9,
+    "type_degats": "percant",
+    "bonus": {
+      "AGI": 1
+    },
+    "effets": {
+      "poison_chance": 15,
+      "poison": 4,
+      "duree": 3
+    },
+    "competences": [
+      {
+        "id": "tir_precis",
+        "niveau": 25
+      },
+      {
+        "id": "tir_venin",
+        "niveau": 27
+      },
+      {
+        "id": "pluie_fleches",
+        "niveau": 29
+      }
+    ],
+    "description": "Rapide et précis (+5 % critique). Utilise les flèches. Arbre « Arc » — branche ☠️ Venin."
+  },
+  "arc_a3": {
+    "nom": "Arc dard de guêpe",
+    "emoji": "🏹",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 4,
+    "vente": 72,
+    "niveau": 40,
+    "classes": [
+      "archer"
+    ],
+    "arme_type": "arc",
+    "branche": "A",
+    "atk": 13,
+    "type_degats": "percant",
+    "bonus": {
+      "AGI": 2
+    },
+    "effets": {
+      "poison_chance": 20,
+      "poison": 5,
+      "duree": 3
+    },
+    "competences": [
+      {
+        "id": "tir_precis",
+        "niveau": 40
+      },
+      {
+        "id": "tir_venin",
+        "niveau": 42
+      },
+      {
+        "id": "pluie_fleches",
+        "niveau": 44
+      }
+    ],
+    "description": "Rapide et précis (+5 % critique). Utilise les flèches. Arbre « Arc » — branche ☠️ Venin."
+  },
+  "arc_b1": {
+    "nom": "Arc du Gobelin",
+    "emoji": "🏹",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 3,
+    "vente": 36,
+    "niveau": 20,
+    "classes": [
+      "archer"
+    ],
+    "arme_type": "arc",
+    "branche": "B",
+    "atk": 8,
+    "type_degats": "percant",
+    "bonus": {
+      "AGI": 1
+    },
+    "effets": {
+      "saignement_chance": 10,
+      "saignement": 3,
+      "duree": 3
+    },
+    "competences": [
+      {
+        "id": "tir_precis",
+        "niveau": 20
+      },
+      {
+        "id": "tir_dechirant",
+        "niveau": 22
+      }
+    ],
+    "description": "Rapide et précis (+5 % critique). Utilise les flèches. Arbre « Arc » — branche 🩸 Croc."
+  },
+  "arc_b2": {
+    "nom": "Arc en crocs de loup",
+    "emoji": "🏹",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 3,
+    "vente": 50,
+    "niveau": 28,
+    "classes": [
+      "archer"
+    ],
+    "arme_type": "arc",
+    "branche": "B",
+    "atk": 10,
+    "type_degats": "percant",
+    "bonus": {
+      "AGI": 1
+    },
+    "effets": {
+      "saignement_chance": 15,
+      "saignement": 4,
+      "duree": 3
+    },
+    "competences": [
+      {
+        "id": "tir_precis",
+        "niveau": 28
+      },
+      {
+        "id": "tir_dechirant",
+        "niveau": 30
+      },
+      {
+        "id": "pluie_fleches",
+        "niveau": 32
+      }
+    ],
+    "description": "Rapide et précis (+5 % critique). Utilise les flèches. Arbre « Arc » — branche 🩸 Croc."
+  },
+  "arc_b3": {
+    "nom": "Arc de l'Alpha",
+    "emoji": "🏹",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 4,
+    "vente": 65,
+    "niveau": 36,
+    "classes": [
+      "archer"
+    ],
+    "arme_type": "arc",
+    "branche": "B",
+    "atk": 13,
+    "type_degats": "percant",
+    "bonus": {
+      "AGI": 2
+    },
+    "effets": {
+      "saignement_chance": 20,
+      "saignement": 5,
+      "duree": 3
+    },
+    "competences": [
+      {
+        "id": "tir_precis",
+        "niveau": 36
+      },
+      {
+        "id": "tir_dechirant",
+        "niveau": 38
+      },
+      {
+        "id": "pluie_fleches",
+        "niveau": 40
+      }
+    ],
+    "description": "Rapide et précis (+5 % critique). Utilise les flèches. Arbre « Arc » — branche 🩸 Croc."
+  },
+  "arc_c1": {
+    "nom": "Arc de bois vivant",
+    "emoji": "🏹",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 3,
+    "vente": 59,
+    "niveau": 33,
+    "classes": [
+      "archer"
+    ],
+    "arme_type": "arc",
+    "branche": "C",
+    "atk": 11,
+    "type_degats": "percant",
+    "bonus": {
+      "AGI": 1
+    },
+    "effets": {
+      "regen": 1
+    },
+    "competences": [
+      {
+        "id": "tir_precis",
+        "niveau": 33
+      },
+      {
+        "id": "tir_seve",
+        "niveau": 35
+      },
+      {
+        "id": "pluie_fleches",
+        "niveau": 37
+      }
+    ],
+    "description": "Rapide et précis (+5 % critique). Utilise les flèches. Arbre « Arc » — branche 🌿 Sylve."
+  },
+  "arc_c2": {
+    "nom": "Arc de l'Ancien Sylvain",
+    "emoji": "🏹",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 4,
+    "vente": 76,
+    "niveau": 42,
+    "classes": [
+      "archer"
+    ],
+    "arme_type": "arc",
+    "branche": "C",
+    "atk": 13,
+    "type_degats": "percant",
+    "bonus": {
+      "AGI": 2
+    },
+    "effets": {
+      "regen": 2
+    },
+    "competences": [
+      {
+        "id": "tir_precis",
+        "niveau": 42
+      },
+      {
+        "id": "tir_seve",
+        "niveau": 44
+      },
+      {
+        "id": "pluie_fleches",
+        "niveau": 46
+      }
+    ],
+    "description": "Rapide et précis (+5 % critique). Utilise les flèches. Arbre « Arc » — branche 🌿 Sylve."
+  },
+  "arc_royal": {
+    "nom": "Arc du Roi Slime",
+    "emoji": "🏹",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 5,
+    "vente": 150,
+    "niveau": 50,
+    "classes": [
+      "archer"
+    ],
+    "arme_type": "arc",
+    "branche": "Royal",
+    "atk": 18,
+    "type_degats": "percant",
+    "bonus": {
+      "AGI": 3
+    },
+    "effets": {
+      "crit_bonus": 5,
+      "regen": 1,
+      "saignement_chance": 15,
+      "saignement": 5,
+      "duree": 3
+    },
+    "competences": [
+      {
+        "id": "tir_precis",
+        "niveau": 50
+      },
+      {
+        "id": "pluie_fleches",
+        "niveau": 50
+      }
+    ],
+    "description": "Rapide et précis (+5 % critique). Utilise les flèches. Arbre « Arc » — branche 👑 Royale."
+  },
+  "arbalete_r1": {
+    "nom": "Arbalète en os",
+    "emoji": "🎯",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 2,
+    "vente": 18,
+    "niveau": 10,
+    "classes": [
+      "archer"
+    ],
+    "arme_type": "arbalete",
+    "branche": "R",
+    "atk": 6,
+    "type_degats": "percant",
+    "deux_mains": true,
+    "competences": [
+      {
+        "id": "tir_perforant",
+        "niveau": 10
+      }
+    ],
+    "description": "Lourde : ses carreaux ignorent 20 % de la défense. Utilise les flèches. Arbre « Arbalète » — branche Base."
+  },
+  "arbalete_r2": {
+    "nom": "Arbalète de chasseur",
+    "emoji": "🎯",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 2,
+    "vente": 25,
+    "niveau": 14,
+    "classes": [
+      "archer"
+    ],
+    "arme_type": "arbalete",
+    "branche": "R",
+    "atk": 7,
+    "type_degats": "percant",
+    "deux_mains": true,
+    "competences": [
+      {
+        "id": "tir_perforant",
+        "niveau": 14
+      }
+    ],
+    "description": "Lourde : ses carreaux ignorent 20 % de la défense. Utilise les flèches. Arbre « Arbalète » — branche Base."
+  },
+  "arbalete_a1": {
+    "nom": "Arbalète d'écailles",
+    "emoji": "🎯",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 3,
+    "vente": 29,
+    "niveau": 16,
+    "classes": [
+      "archer"
+    ],
+    "arme_type": "arbalete",
+    "branche": "A",
+    "atk": 8,
+    "type_degats": "percant",
+    "effets": {
+      "poison_chance": 10,
+      "poison": 3,
+      "duree": 3
+    },
+    "deux_mains": true,
+    "competences": [
+      {
+        "id": "tir_perforant",
+        "niveau": 16
+      },
+      {
+        "id": "tir_venin",
+        "niveau": 18
+      }
+    ],
+    "description": "Lourde : ses carreaux ignorent 20 % de la défense. Utilise les flèches. Arbre « Arbalète » — branche ☠️ Venin."
+  },
+  "arbalete_a2": {
+    "nom": "Arbalète du Serpent",
+    "emoji": "🎯",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 3,
+    "vente": 45,
+    "niveau": 25,
+    "classes": [
+      "archer"
+    ],
+    "arme_type": "arbalete",
+    "branche": "A",
+    "atk": 11,
+    "type_degats": "percant",
+    "effets": {
+      "poison_chance": 15,
+      "poison": 4,
+      "duree": 3
+    },
+    "deux_mains": true,
+    "competences": [
+      {
+        "id": "tir_perforant",
+        "niveau": 25
+      },
+      {
+        "id": "tir_venin",
+        "niveau": 27
+      },
+      {
+        "id": "rafale",
+        "niveau": 29
+      }
+    ],
+    "description": "Lourde : ses carreaux ignorent 20 % de la défense. Utilise les flèches. Arbre « Arbalète » — branche ☠️ Venin."
+  },
+  "arbalete_a3": {
+    "nom": "Arbalète dard de guêpe",
+    "emoji": "🎯",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 4,
+    "vente": 72,
+    "niveau": 40,
+    "classes": [
+      "archer"
+    ],
+    "arme_type": "arbalete",
+    "branche": "A",
+    "atk": 16,
+    "type_degats": "percant",
+    "bonus": {
+      "AGI": 1
+    },
+    "effets": {
+      "poison_chance": 20,
+      "poison": 5,
+      "duree": 3
+    },
+    "deux_mains": true,
+    "competences": [
+      {
+        "id": "tir_perforant",
+        "niveau": 40
+      },
+      {
+        "id": "tir_venin",
+        "niveau": 42
+      },
+      {
+        "id": "rafale",
+        "niveau": 44
+      }
+    ],
+    "description": "Lourde : ses carreaux ignorent 20 % de la défense. Utilise les flèches. Arbre « Arbalète » — branche ☠️ Venin."
+  },
+  "arbalete_b1": {
+    "nom": "Arbalète du Gobelin",
+    "emoji": "🎯",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 3,
+    "vente": 36,
+    "niveau": 20,
+    "classes": [
+      "archer"
+    ],
+    "arme_type": "arbalete",
+    "branche": "B",
+    "atk": 10,
+    "type_degats": "percant",
+    "effets": {
+      "saignement_chance": 10,
+      "saignement": 3,
+      "duree": 3
+    },
+    "deux_mains": true,
+    "competences": [
+      {
+        "id": "tir_perforant",
+        "niveau": 20
+      },
+      {
+        "id": "tir_dechirant",
+        "niveau": 22
+      }
+    ],
+    "description": "Lourde : ses carreaux ignorent 20 % de la défense. Utilise les flèches. Arbre « Arbalète » — branche 🩸 Croc."
+  },
+  "arbalete_b2": {
+    "nom": "Arbalète en crocs de loup",
+    "emoji": "🎯",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 3,
+    "vente": 50,
+    "niveau": 28,
+    "classes": [
+      "archer"
+    ],
+    "arme_type": "arbalete",
+    "branche": "B",
+    "atk": 12,
+    "type_degats": "percant",
+    "effets": {
+      "saignement_chance": 15,
+      "saignement": 4,
+      "duree": 3
+    },
+    "deux_mains": true,
+    "competences": [
+      {
+        "id": "tir_perforant",
+        "niveau": 28
+      },
+      {
+        "id": "tir_dechirant",
+        "niveau": 30
+      },
+      {
+        "id": "rafale",
+        "niveau": 32
+      }
+    ],
+    "description": "Lourde : ses carreaux ignorent 20 % de la défense. Utilise les flèches. Arbre « Arbalète » — branche 🩸 Croc."
+  },
+  "arbalete_b3": {
+    "nom": "Arbalète de l'Alpha",
+    "emoji": "🎯",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 4,
+    "vente": 65,
+    "niveau": 36,
+    "classes": [
+      "archer"
+    ],
+    "arme_type": "arbalete",
+    "branche": "B",
+    "atk": 15,
+    "type_degats": "percant",
+    "bonus": {
+      "AGI": 1
+    },
+    "effets": {
+      "saignement_chance": 20,
+      "saignement": 5,
+      "duree": 3
+    },
+    "deux_mains": true,
+    "competences": [
+      {
+        "id": "tir_perforant",
+        "niveau": 36
+      },
+      {
+        "id": "tir_dechirant",
+        "niveau": 38
+      },
+      {
+        "id": "rafale",
+        "niveau": 40
+      }
+    ],
+    "description": "Lourde : ses carreaux ignorent 20 % de la défense. Utilise les flèches. Arbre « Arbalète » — branche 🩸 Croc."
+  },
+  "arbalete_c1": {
+    "nom": "Arbalète de bois vivant",
+    "emoji": "🎯",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 3,
+    "vente": 59,
+    "niveau": 33,
+    "classes": [
+      "archer"
+    ],
+    "arme_type": "arbalete",
+    "branche": "C",
+    "atk": 13,
+    "type_degats": "percant",
+    "effets": {
+      "regen": 1
+    },
+    "deux_mains": true,
+    "competences": [
+      {
+        "id": "tir_perforant",
+        "niveau": 33
+      },
+      {
+        "id": "tir_seve",
+        "niveau": 35
+      },
+      {
+        "id": "rafale",
+        "niveau": 37
+      }
+    ],
+    "description": "Lourde : ses carreaux ignorent 20 % de la défense. Utilise les flèches. Arbre « Arbalète » — branche 🌿 Sylve."
+  },
+  "arbalete_c2": {
+    "nom": "Arbalète de l'Ancien Sylvain",
+    "emoji": "🎯",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 4,
+    "vente": 76,
+    "niveau": 42,
+    "classes": [
+      "archer"
+    ],
+    "arme_type": "arbalete",
+    "branche": "C",
+    "atk": 16,
+    "type_degats": "percant",
+    "bonus": {
+      "AGI": 1
+    },
+    "effets": {
+      "regen": 2
+    },
+    "deux_mains": true,
+    "competences": [
+      {
+        "id": "tir_perforant",
+        "niveau": 42
+      },
+      {
+        "id": "tir_seve",
+        "niveau": 44
+      },
+      {
+        "id": "rafale",
+        "niveau": 46
+      }
+    ],
+    "description": "Lourde : ses carreaux ignorent 20 % de la défense. Utilise les flèches. Arbre « Arbalète » — branche 🌿 Sylve."
+  },
+  "arbalete_royal": {
+    "nom": "Arbalète du Roi Slime",
+    "emoji": "🎯",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 5,
+    "vente": 150,
+    "niveau": 50,
+    "classes": [
+      "archer"
+    ],
+    "arme_type": "arbalete",
+    "branche": "Royal",
+    "atk": 21,
+    "type_degats": "percant",
+    "bonus": {
+      "AGI": 2
+    },
+    "effets": {
+      "crit_bonus": 5,
+      "regen": 1,
+      "saignement_chance": 15,
+      "saignement": 5,
+      "duree": 3
+    },
+    "deux_mains": true,
+    "competences": [
+      {
+        "id": "tir_perforant",
+        "niveau": 50
+      },
+      {
+        "id": "rafale",
+        "niveau": 50
+      }
+    ],
+    "description": "Lourde : ses carreaux ignorent 20 % de la défense. Utilise les flèches. Arbre « Arbalète » — branche 👑 Royale."
+  },
+  "doubles_lames_r1": {
+    "nom": "Doubles lames en os",
+    "emoji": "⚔️",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 2,
+    "vente": 18,
+    "niveau": 10,
+    "classes": [
+      "voleur"
+    ],
+    "arme_type": "doubles_lames",
+    "branche": "R",
+    "atk": 3,
+    "type_degats": "tranchant",
+    "tranchant": [
+      8,
+      12,
+      15,
+      8,
+      0,
+      0
+    ],
+    "competences": [
+      {
+        "id": "mode_demon",
+        "niveau": 10
+      }
+    ],
+    "description": "Frappe 2 fois par attaque (chaque coup peut empoisonner / faire saigner). S'émousse vite. Arbre « Doubles lames » — branche Base."
+  },
+  "doubles_lames_r2": {
+    "nom": "Doubles lames de chasseur",
+    "emoji": "⚔️",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 2,
+    "vente": 25,
+    "niveau": 14,
+    "classes": [
+      "voleur"
+    ],
+    "arme_type": "doubles_lames",
+    "branche": "R",
+    "atk": 4,
+    "type_degats": "tranchant",
+    "tranchant": [
+      8,
+      9,
+      15,
+      15,
+      0,
+      0
+    ],
+    "competences": [
+      {
+        "id": "mode_demon",
+        "niveau": 14
+      }
+    ],
+    "description": "Frappe 2 fois par attaque (chaque coup peut empoisonner / faire saigner). S'émousse vite. Arbre « Doubles lames » — branche Base."
+  },
+  "doubles_lames_a1": {
+    "nom": "Doubles lames d'écailles",
+    "emoji": "⚔️",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 3,
+    "vente": 29,
+    "niveau": 16,
+    "classes": [
+      "voleur"
+    ],
+    "arme_type": "doubles_lames",
+    "branche": "A",
+    "atk": 5,
+    "type_degats": "tranchant",
+    "bonus": {
+      "AGI": 1
+    },
+    "effets": {
+      "poison_chance": 10,
+      "poison": 3,
+      "duree": 3
+    },
+    "tranchant": [
+      6,
+      9,
+      12,
+      21,
+      0,
+      0
+    ],
+    "competences": [
+      {
+        "id": "mode_demon",
+        "niveau": 16
+      },
+      {
+        "id": "lame_empoisonnee",
+        "niveau": 18
+      }
+    ],
+    "description": "Frappe 2 fois par attaque (chaque coup peut empoisonner / faire saigner). S'émousse vite. Arbre « Doubles lames » — branche ☠️ Venin."
+  },
+  "doubles_lames_a2": {
+    "nom": "Doubles lames du Serpent",
+    "emoji": "⚔️",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 3,
+    "vente": 45,
+    "niveau": 25,
+    "classes": [
+      "voleur"
+    ],
+    "arme_type": "doubles_lames",
+    "branche": "A",
+    "atk": 6,
+    "type_degats": "tranchant",
+    "bonus": {
+      "AGI": 1
+    },
+    "effets": {
+      "poison_chance": 15,
+      "poison": 4,
+      "duree": 3
+    },
+    "tranchant": [
+      6,
+      8,
+      12,
+      18,
+      8,
+      0
+    ],
+    "competences": [
+      {
+        "id": "mode_demon",
+        "niveau": 25
+      },
+      {
+        "id": "lame_empoisonnee",
+        "niveau": 27
+      },
+      {
+        "id": "danse_lames",
+        "niveau": 29
+      }
+    ],
+    "description": "Frappe 2 fois par attaque (chaque coup peut empoisonner / faire saigner). S'émousse vite. Arbre « Doubles lames » — branche ☠️ Venin."
+  },
+  "doubles_lames_a3": {
+    "nom": "Doubles lames dard de guêpe",
+    "emoji": "⚔️",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 4,
+    "vente": 72,
+    "niveau": 40,
+    "classes": [
+      "voleur"
+    ],
+    "arme_type": "doubles_lames",
+    "branche": "A",
+    "atk": 9,
+    "type_degats": "tranchant",
+    "bonus": {
+      "AGI": 2
+    },
+    "effets": {
+      "poison_chance": 20,
+      "poison": 5,
+      "duree": 3
+    },
+    "tranchant": [
+      4,
+      8,
+      9,
+      18,
+      15,
+      0
+    ],
+    "competences": [
+      {
+        "id": "mode_demon",
+        "niveau": 40
+      },
+      {
+        "id": "lame_empoisonnee",
+        "niveau": 42
+      },
+      {
+        "id": "danse_lames",
+        "niveau": 44
+      }
+    ],
+    "description": "Frappe 2 fois par attaque (chaque coup peut empoisonner / faire saigner). S'émousse vite. Arbre « Doubles lames » — branche ☠️ Venin."
+  },
+  "doubles_lames_b1": {
+    "nom": "Doubles lames du Gobelin",
+    "emoji": "⚔️",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 3,
+    "vente": 36,
+    "niveau": 20,
+    "classes": [
+      "voleur"
+    ],
+    "arme_type": "doubles_lames",
+    "branche": "B",
+    "atk": 6,
+    "type_degats": "tranchant",
+    "bonus": {
+      "AGI": 1
+    },
+    "effets": {
+      "saignement_chance": 10,
+      "saignement": 3,
+      "duree": 3
+    },
+    "tranchant": [
+      6,
+      9,
+      12,
+      21,
+      0,
+      0
+    ],
+    "competences": [
+      {
+        "id": "mode_demon",
+        "niveau": 20
+      },
+      {
+        "id": "entaille",
+        "niveau": 22
+      }
+    ],
+    "description": "Frappe 2 fois par attaque (chaque coup peut empoisonner / faire saigner). S'émousse vite. Arbre « Doubles lames » — branche 🩸 Croc."
+  },
+  "doubles_lames_b2": {
+    "nom": "Doubles lames en crocs de loup",
+    "emoji": "⚔️",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 3,
+    "vente": 50,
+    "niveau": 28,
+    "classes": [
+      "voleur"
+    ],
+    "arme_type": "doubles_lames",
+    "branche": "B",
+    "atk": 7,
+    "type_degats": "tranchant",
+    "bonus": {
+      "AGI": 1
+    },
+    "effets": {
+      "saignement_chance": 15,
+      "saignement": 4,
+      "duree": 3
+    },
+    "tranchant": [
+      6,
+      8,
+      12,
+      18,
+      8,
+      0
+    ],
+    "competences": [
+      {
+        "id": "mode_demon",
+        "niveau": 28
+      },
+      {
+        "id": "entaille",
+        "niveau": 30
+      },
+      {
+        "id": "danse_lames",
+        "niveau": 32
+      }
+    ],
+    "description": "Frappe 2 fois par attaque (chaque coup peut empoisonner / faire saigner). S'émousse vite. Arbre « Doubles lames » — branche 🩸 Croc."
+  },
+  "doubles_lames_b3": {
+    "nom": "Doubles lames de l'Alpha",
+    "emoji": "⚔️",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 4,
+    "vente": 65,
+    "niveau": 36,
+    "classes": [
+      "voleur"
+    ],
+    "arme_type": "doubles_lames",
+    "branche": "B",
+    "atk": 9,
+    "type_degats": "tranchant",
+    "bonus": {
+      "AGI": 2
+    },
+    "effets": {
+      "saignement_chance": 20,
+      "saignement": 5,
+      "duree": 3
+    },
+    "tranchant": [
+      4,
+      8,
+      9,
+      18,
+      15,
+      0
+    ],
+    "competences": [
+      {
+        "id": "mode_demon",
+        "niveau": 36
+      },
+      {
+        "id": "entaille",
+        "niveau": 38
+      },
+      {
+        "id": "danse_lames",
+        "niveau": 40
+      }
+    ],
+    "description": "Frappe 2 fois par attaque (chaque coup peut empoisonner / faire saigner). S'émousse vite. Arbre « Doubles lames » — branche 🩸 Croc."
+  },
+  "doubles_lames_c1": {
+    "nom": "Doubles lames de bois vivant",
+    "emoji": "⚔️",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 3,
+    "vente": 59,
+    "niveau": 33,
+    "classes": [
+      "voleur"
+    ],
+    "arme_type": "doubles_lames",
+    "branche": "C",
+    "atk": 7,
+    "type_degats": "tranchant",
+    "bonus": {
+      "AGI": 1
+    },
+    "effets": {
+      "regen": 1
+    },
+    "tranchant": [
+      6,
+      8,
+      12,
+      15,
+      12,
+      0
+    ],
+    "competences": [
+      {
+        "id": "mode_demon",
+        "niveau": 33
+      },
+      {
+        "id": "seve_guerisseuse",
+        "niveau": 35
+      },
+      {
+        "id": "danse_lames",
+        "niveau": 37
+      }
+    ],
+    "description": "Frappe 2 fois par attaque (chaque coup peut empoisonner / faire saigner). S'émousse vite. Arbre « Doubles lames » — branche 🌿 Sylve."
+  },
+  "doubles_lames_c2": {
+    "nom": "Doubles lames de l'Ancien Sylvain",
+    "emoji": "⚔️",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 4,
+    "vente": 76,
+    "niveau": 42,
+    "classes": [
+      "voleur"
+    ],
+    "arme_type": "doubles_lames",
+    "branche": "C",
+    "atk": 9,
+    "type_degats": "tranchant",
+    "bonus": {
+      "AGI": 2
+    },
+    "effets": {
+      "regen": 2
+    },
+    "tranchant": [
+      4,
+      6,
+      9,
+      15,
+      21,
+      0
+    ],
+    "competences": [
+      {
+        "id": "mode_demon",
+        "niveau": 42
+      },
+      {
+        "id": "seve_guerisseuse",
+        "niveau": 44
+      },
+      {
+        "id": "danse_lames",
+        "niveau": 46
+      }
+    ],
+    "description": "Frappe 2 fois par attaque (chaque coup peut empoisonner / faire saigner). S'émousse vite. Arbre « Doubles lames » — branche 🌿 Sylve."
+  },
+  "doubles_lames_royal": {
+    "nom": "Doubles lames du Roi Slime",
+    "emoji": "⚔️",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 5,
+    "vente": 150,
+    "niveau": 50,
+    "classes": [
+      "voleur"
+    ],
+    "arme_type": "doubles_lames",
+    "branche": "Royal",
+    "atk": 12,
+    "type_degats": "tranchant",
+    "bonus": {
+      "AGI": 3
+    },
+    "effets": {
+      "crit_bonus": 5,
+      "regen": 1,
+      "saignement_chance": 15,
+      "saignement": 5,
+      "duree": 3
+    },
+    "tranchant": [
+      4,
+      6,
+      8,
+      15,
+      18,
+      12
+    ],
+    "competences": [
+      {
+        "id": "mode_demon",
+        "niveau": 50
+      },
+      {
+        "id": "danse_lames",
+        "niveau": 50
+      }
+    ],
+    "description": "Frappe 2 fois par attaque (chaque coup peut empoisonner / faire saigner). S'émousse vite. Arbre « Doubles lames » — branche 👑 Royale."
+  },
+  "dague_r1": {
+    "nom": "Dague en os",
+    "emoji": "🔪",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 2,
+    "vente": 18,
+    "niveau": 10,
+    "classes": [
+      "voleur"
+    ],
+    "arme_type": "dague",
+    "branche": "R",
+    "atk": 5,
+    "type_degats": "percant",
+    "tranchant": [
+      5,
+      8,
+      10,
+      5,
+      0,
+      0
+    ],
+    "competences": [
+      {
+        "id": "coup_sournois",
+        "niveau": 10
+      }
+    ],
+    "description": "Discrète et mortelle : +8 % de critique. Arbre « Dague » — branche Base."
+  },
+  "dague_r2": {
+    "nom": "Dague de chasseur",
+    "emoji": "🔪",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 2,
+    "vente": 25,
+    "niveau": 14,
+    "classes": [
+      "voleur"
+    ],
+    "arme_type": "dague",
+    "branche": "R",
+    "atk": 6,
+    "type_degats": "percant",
+    "tranchant": [
+      5,
+      6,
+      10,
+      10,
+      0,
+      0
+    ],
+    "competences": [
+      {
+        "id": "coup_sournois",
+        "niveau": 14
+      }
+    ],
+    "description": "Discrète et mortelle : +8 % de critique. Arbre « Dague » — branche Base."
+  },
+  "dague_a1": {
+    "nom": "Dague d'écailles",
+    "emoji": "🔪",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 3,
+    "vente": 29,
+    "niveau": 16,
+    "classes": [
+      "voleur"
+    ],
+    "arme_type": "dague",
+    "branche": "A",
+    "atk": 6,
+    "type_degats": "percant",
+    "bonus": {
+      "AGI": 1
+    },
+    "effets": {
+      "poison_chance": 10,
+      "poison": 3,
+      "duree": 3
+    },
+    "tranchant": [
+      4,
+      6,
+      8,
+      14,
+      0,
+      0
+    ],
+    "competences": [
+      {
+        "id": "coup_sournois",
+        "niveau": 16
+      },
+      {
+        "id": "lame_empoisonnee",
+        "niveau": 18
+      }
+    ],
+    "description": "Discrète et mortelle : +8 % de critique. Arbre « Dague » — branche ☠️ Venin."
+  },
+  "dague_a2": {
+    "nom": "Dague du Serpent",
+    "emoji": "🔪",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 3,
+    "vente": 45,
+    "niveau": 25,
+    "classes": [
+      "voleur"
+    ],
+    "arme_type": "dague",
+    "branche": "A",
+    "atk": 9,
+    "type_degats": "percant",
+    "bonus": {
+      "AGI": 1
+    },
+    "effets": {
+      "poison_chance": 15,
+      "poison": 4,
+      "duree": 3
+    },
+    "tranchant": [
+      4,
+      5,
+      8,
+      12,
+      5,
+      0
+    ],
+    "competences": [
+      {
+        "id": "coup_sournois",
+        "niveau": 25
+      },
+      {
+        "id": "lame_empoisonnee",
+        "niveau": 27
+      },
+      {
+        "id": "assassinat",
+        "niveau": 29
+      }
+    ],
+    "description": "Discrète et mortelle : +8 % de critique. Arbre « Dague » — branche ☠️ Venin."
+  },
+  "dague_a3": {
+    "nom": "Dague dard de guêpe",
+    "emoji": "🔪",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 4,
+    "vente": 72,
+    "niveau": 40,
+    "classes": [
+      "voleur"
+    ],
+    "arme_type": "dague",
+    "branche": "A",
+    "atk": 13,
+    "type_degats": "percant",
+    "bonus": {
+      "AGI": 2
+    },
+    "effets": {
+      "poison_chance": 20,
+      "poison": 5,
+      "duree": 3
+    },
+    "tranchant": [
+      3,
+      5,
+      6,
+      12,
+      10,
+      0
+    ],
+    "competences": [
+      {
+        "id": "coup_sournois",
+        "niveau": 40
+      },
+      {
+        "id": "lame_empoisonnee",
+        "niveau": 42
+      },
+      {
+        "id": "assassinat",
+        "niveau": 44
+      }
+    ],
+    "description": "Discrète et mortelle : +8 % de critique. Arbre « Dague » — branche ☠️ Venin."
+  },
+  "dague_b1": {
+    "nom": "Dague du Gobelin",
+    "emoji": "🔪",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 3,
+    "vente": 36,
+    "niveau": 20,
+    "classes": [
+      "voleur"
+    ],
+    "arme_type": "dague",
+    "branche": "B",
+    "atk": 8,
+    "type_degats": "percant",
+    "bonus": {
+      "AGI": 1
+    },
+    "effets": {
+      "saignement_chance": 10,
+      "saignement": 3,
+      "duree": 3
+    },
+    "tranchant": [
+      4,
+      6,
+      8,
+      14,
+      0,
+      0
+    ],
+    "competences": [
+      {
+        "id": "coup_sournois",
+        "niveau": 20
+      },
+      {
+        "id": "entaille",
+        "niveau": 22
+      }
+    ],
+    "description": "Discrète et mortelle : +8 % de critique. Arbre « Dague » — branche 🩸 Croc."
+  },
+  "dague_b2": {
+    "nom": "Dague en crocs de loup",
+    "emoji": "🔪",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 3,
+    "vente": 50,
+    "niveau": 28,
+    "classes": [
+      "voleur"
+    ],
+    "arme_type": "dague",
+    "branche": "B",
+    "atk": 10,
+    "type_degats": "percant",
+    "bonus": {
+      "AGI": 1
+    },
+    "effets": {
+      "saignement_chance": 15,
+      "saignement": 4,
+      "duree": 3
+    },
+    "tranchant": [
+      4,
+      5,
+      8,
+      12,
+      5,
+      0
+    ],
+    "competences": [
+      {
+        "id": "coup_sournois",
+        "niveau": 28
+      },
+      {
+        "id": "entaille",
+        "niveau": 30
+      },
+      {
+        "id": "assassinat",
+        "niveau": 32
+      }
+    ],
+    "description": "Discrète et mortelle : +8 % de critique. Arbre « Dague » — branche 🩸 Croc."
+  },
+  "dague_b3": {
+    "nom": "Dague de l'Alpha",
+    "emoji": "🔪",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 4,
+    "vente": 65,
+    "niveau": 36,
+    "classes": [
+      "voleur"
+    ],
+    "arme_type": "dague",
+    "branche": "B",
+    "atk": 12,
+    "type_degats": "percant",
+    "bonus": {
+      "AGI": 2
+    },
+    "effets": {
+      "saignement_chance": 20,
+      "saignement": 5,
+      "duree": 3
+    },
+    "tranchant": [
+      3,
+      5,
+      6,
+      12,
+      10,
+      0
+    ],
+    "competences": [
+      {
+        "id": "coup_sournois",
+        "niveau": 36
+      },
+      {
+        "id": "entaille",
+        "niveau": 38
+      },
+      {
+        "id": "assassinat",
+        "niveau": 40
+      }
+    ],
+    "description": "Discrète et mortelle : +8 % de critique. Arbre « Dague » — branche 🩸 Croc."
+  },
+  "dague_c1": {
+    "nom": "Dague de bois vivant",
+    "emoji": "🔪",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 3,
+    "vente": 59,
+    "niveau": 33,
+    "classes": [
+      "voleur"
+    ],
+    "arme_type": "dague",
+    "branche": "C",
+    "atk": 10,
+    "type_degats": "percant",
+    "bonus": {
+      "AGI": 1
+    },
+    "effets": {
+      "regen": 1
+    },
+    "tranchant": [
+      4,
+      5,
+      8,
+      10,
+      8,
+      0
+    ],
+    "competences": [
+      {
+        "id": "coup_sournois",
+        "niveau": 33
+      },
+      {
+        "id": "seve_guerisseuse",
+        "niveau": 35
+      },
+      {
+        "id": "assassinat",
+        "niveau": 37
+      }
+    ],
+    "description": "Discrète et mortelle : +8 % de critique. Arbre « Dague » — branche 🌿 Sylve."
+  },
+  "dague_c2": {
+    "nom": "Dague de l'Ancien Sylvain",
+    "emoji": "🔪",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 4,
+    "vente": 76,
+    "niveau": 42,
+    "classes": [
+      "voleur"
+    ],
+    "arme_type": "dague",
+    "branche": "C",
+    "atk": 12,
+    "type_degats": "percant",
+    "bonus": {
+      "AGI": 2
+    },
+    "effets": {
+      "regen": 2
+    },
+    "tranchant": [
+      3,
+      4,
+      6,
+      10,
+      14,
+      0
+    ],
+    "competences": [
+      {
+        "id": "coup_sournois",
+        "niveau": 42
+      },
+      {
+        "id": "seve_guerisseuse",
+        "niveau": 44
+      },
+      {
+        "id": "assassinat",
+        "niveau": 46
+      }
+    ],
+    "description": "Discrète et mortelle : +8 % de critique. Arbre « Dague » — branche 🌿 Sylve."
+  },
+  "dague_royal": {
+    "nom": "Dague du Roi Slime",
+    "emoji": "🔪",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 5,
+    "vente": 150,
+    "niveau": 50,
+    "classes": [
+      "voleur"
+    ],
+    "arme_type": "dague",
+    "branche": "Royal",
+    "atk": 17,
+    "type_degats": "percant",
+    "bonus": {
+      "AGI": 3
+    },
+    "effets": {
+      "crit_bonus": 5,
+      "regen": 1,
+      "saignement_chance": 15,
+      "saignement": 5,
+      "duree": 3
+    },
+    "tranchant": [
+      3,
+      4,
+      5,
+      10,
+      12,
+      8
+    ],
+    "competences": [
+      {
+        "id": "coup_sournois",
+        "niveau": 50
+      },
+      {
+        "id": "assassinat",
+        "niveau": 50
+      }
+    ],
+    "description": "Discrète et mortelle : +8 % de critique. Arbre « Dague » — branche 👑 Royale."
+  },
+  "masse_r1": {
+    "nom": "Masse en os",
+    "emoji": "⚒️",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 2,
+    "vente": 18,
+    "niveau": 10,
+    "classes": [
+      "pretre"
+    ],
+    "arme_type": "masse",
+    "branche": "R",
+    "atk": 5,
+    "type_degats": "contondant",
+    "tranchant": [
+      5,
+      8,
+      10,
+      5,
+      0,
+      0
+    ],
+    "competences": [
+      {
+        "id": "frappe_benie",
+        "niveau": 10
+      }
+    ],
+    "description": "Arme bénie du prêtre : ton INT renforce tes coups et chaque coup rend 10 % des dégâts en HP. Arbre « Masse » — branche Base."
+  },
+  "masse_r2": {
+    "nom": "Masse de chasseur",
+    "emoji": "⚒️",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 2,
+    "vente": 25,
+    "niveau": 14,
+    "classes": [
+      "pretre"
+    ],
+    "arme_type": "masse",
+    "branche": "R",
+    "atk": 6,
+    "type_degats": "contondant",
+    "tranchant": [
+      5,
+      6,
+      10,
+      10,
+      0,
+      0
+    ],
+    "competences": [
+      {
+        "id": "frappe_benie",
+        "niveau": 14
+      }
+    ],
+    "description": "Arme bénie du prêtre : ton INT renforce tes coups et chaque coup rend 10 % des dégâts en HP. Arbre « Masse » — branche Base."
+  },
+  "masse_a1": {
+    "nom": "Masse d'écailles",
+    "emoji": "⚒️",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 3,
+    "vente": 29,
+    "niveau": 16,
+    "classes": [
+      "pretre"
+    ],
+    "arme_type": "masse",
+    "branche": "A",
+    "atk": 6,
+    "type_degats": "contondant",
+    "bonus": {
+      "VIT": 1
+    },
+    "effets": {
+      "poison_chance": 10,
+      "poison": 3,
+      "duree": 3
+    },
+    "tranchant": [
+      4,
+      6,
+      8,
+      14,
+      0,
+      0
+    ],
+    "competences": [
+      {
+        "id": "frappe_benie",
+        "niveau": 16
+      },
+      {
+        "id": "lame_empoisonnee",
+        "niveau": 18
+      }
+    ],
+    "description": "Arme bénie du prêtre : ton INT renforce tes coups et chaque coup rend 10 % des dégâts en HP. Arbre « Masse » — branche ☠️ Venin."
+  },
+  "masse_a2": {
+    "nom": "Masse du Serpent",
+    "emoji": "⚒️",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 3,
+    "vente": 45,
+    "niveau": 25,
+    "classes": [
+      "pretre"
+    ],
+    "arme_type": "masse",
+    "branche": "A",
+    "atk": 9,
+    "type_degats": "contondant",
+    "bonus": {
+      "VIT": 1
+    },
+    "effets": {
+      "poison_chance": 15,
+      "poison": 4,
+      "duree": 3
+    },
+    "tranchant": [
+      4,
+      5,
+      8,
+      12,
+      5,
+      0
+    ],
+    "competences": [
+      {
+        "id": "frappe_benie",
+        "niveau": 25
+      },
+      {
+        "id": "lame_empoisonnee",
+        "niveau": 27
+      },
+      {
+        "id": "pluie_apaisante",
+        "niveau": 29
+      }
+    ],
+    "description": "Arme bénie du prêtre : ton INT renforce tes coups et chaque coup rend 10 % des dégâts en HP. Arbre « Masse » — branche ☠️ Venin."
+  },
+  "masse_a3": {
+    "nom": "Masse dard de guêpe",
+    "emoji": "⚒️",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 4,
+    "vente": 72,
+    "niveau": 40,
+    "classes": [
+      "pretre"
+    ],
+    "arme_type": "masse",
+    "branche": "A",
+    "atk": 13,
+    "type_degats": "contondant",
+    "bonus": {
+      "VIT": 2
+    },
+    "effets": {
+      "poison_chance": 20,
+      "poison": 5,
+      "duree": 3
+    },
+    "tranchant": [
+      3,
+      5,
+      6,
+      12,
+      10,
+      0
+    ],
+    "competences": [
+      {
+        "id": "frappe_benie",
+        "niveau": 40
+      },
+      {
+        "id": "lame_empoisonnee",
+        "niveau": 42
+      },
+      {
+        "id": "pluie_apaisante",
+        "niveau": 44
+      }
+    ],
+    "description": "Arme bénie du prêtre : ton INT renforce tes coups et chaque coup rend 10 % des dégâts en HP. Arbre « Masse » — branche ☠️ Venin."
+  },
+  "masse_b1": {
+    "nom": "Masse du Gobelin",
+    "emoji": "⚒️",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 3,
+    "vente": 36,
+    "niveau": 20,
+    "classes": [
+      "pretre"
+    ],
+    "arme_type": "masse",
+    "branche": "B",
+    "atk": 8,
+    "type_degats": "contondant",
+    "bonus": {
+      "VIT": 1
+    },
+    "effets": {
+      "saignement_chance": 10,
+      "saignement": 3,
+      "duree": 3
+    },
+    "tranchant": [
+      4,
+      6,
+      8,
+      14,
+      0,
+      0
+    ],
+    "competences": [
+      {
+        "id": "frappe_benie",
+        "niveau": 20
+      },
+      {
+        "id": "fendoir",
+        "niveau": 22
+      }
+    ],
+    "description": "Arme bénie du prêtre : ton INT renforce tes coups et chaque coup rend 10 % des dégâts en HP. Arbre « Masse » — branche 🩸 Croc."
+  },
+  "masse_b2": {
+    "nom": "Masse en crocs de loup",
+    "emoji": "⚒️",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 3,
+    "vente": 50,
+    "niveau": 28,
+    "classes": [
+      "pretre"
+    ],
+    "arme_type": "masse",
+    "branche": "B",
+    "atk": 10,
+    "type_degats": "contondant",
+    "bonus": {
+      "VIT": 1
+    },
+    "effets": {
+      "saignement_chance": 15,
+      "saignement": 4,
+      "duree": 3
+    },
+    "tranchant": [
+      4,
+      5,
+      8,
+      12,
+      5,
+      0
+    ],
+    "competences": [
+      {
+        "id": "frappe_benie",
+        "niveau": 28
+      },
+      {
+        "id": "fendoir",
+        "niveau": 30
+      },
+      {
+        "id": "pluie_apaisante",
+        "niveau": 32
+      }
+    ],
+    "description": "Arme bénie du prêtre : ton INT renforce tes coups et chaque coup rend 10 % des dégâts en HP. Arbre « Masse » — branche 🩸 Croc."
+  },
+  "masse_b3": {
+    "nom": "Masse de l'Alpha",
+    "emoji": "⚒️",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 4,
+    "vente": 65,
+    "niveau": 36,
+    "classes": [
+      "pretre"
+    ],
+    "arme_type": "masse",
+    "branche": "B",
+    "atk": 13,
+    "type_degats": "contondant",
+    "bonus": {
+      "VIT": 2
+    },
+    "effets": {
+      "saignement_chance": 20,
+      "saignement": 5,
+      "duree": 3
+    },
+    "tranchant": [
+      3,
+      5,
+      6,
+      12,
+      10,
+      0
+    ],
+    "competences": [
+      {
+        "id": "frappe_benie",
+        "niveau": 36
+      },
+      {
+        "id": "fendoir",
+        "niveau": 38
+      },
+      {
+        "id": "pluie_apaisante",
+        "niveau": 40
+      }
+    ],
+    "description": "Arme bénie du prêtre : ton INT renforce tes coups et chaque coup rend 10 % des dégâts en HP. Arbre « Masse » — branche 🩸 Croc."
+  },
+  "masse_c1": {
+    "nom": "Masse de bois vivant",
+    "emoji": "⚒️",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 3,
+    "vente": 59,
+    "niveau": 33,
+    "classes": [
+      "pretre"
+    ],
+    "arme_type": "masse",
+    "branche": "C",
+    "atk": 11,
+    "type_degats": "contondant",
+    "bonus": {
+      "VIT": 1
+    },
+    "effets": {
+      "regen": 1
+    },
+    "tranchant": [
+      4,
+      5,
+      8,
+      10,
+      8,
+      0
+    ],
+    "competences": [
+      {
+        "id": "frappe_benie",
+        "niveau": 33
+      },
+      {
+        "id": "seve_guerisseuse",
+        "niveau": 35
+      },
+      {
+        "id": "pluie_apaisante",
+        "niveau": 37
+      }
+    ],
+    "description": "Arme bénie du prêtre : ton INT renforce tes coups et chaque coup rend 10 % des dégâts en HP. Arbre « Masse » — branche 🌿 Sylve."
+  },
+  "masse_c2": {
+    "nom": "Masse de l'Ancien Sylvain",
+    "emoji": "⚒️",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 4,
+    "vente": 76,
+    "niveau": 42,
+    "classes": [
+      "pretre"
+    ],
+    "arme_type": "masse",
+    "branche": "C",
+    "atk": 13,
+    "type_degats": "contondant",
+    "bonus": {
+      "VIT": 2
+    },
+    "effets": {
+      "regen": 2
+    },
+    "tranchant": [
+      3,
+      4,
+      6,
+      10,
+      14,
+      0
+    ],
+    "competences": [
+      {
+        "id": "frappe_benie",
+        "niveau": 42
+      },
+      {
+        "id": "seve_guerisseuse",
+        "niveau": 44
+      },
+      {
+        "id": "pluie_apaisante",
+        "niveau": 46
+      }
+    ],
+    "description": "Arme bénie du prêtre : ton INT renforce tes coups et chaque coup rend 10 % des dégâts en HP. Arbre « Masse » — branche 🌿 Sylve."
+  },
+  "masse_royal": {
+    "nom": "Masse du Roi Slime",
+    "emoji": "⚒️",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 5,
+    "vente": 150,
+    "niveau": 50,
+    "classes": [
+      "pretre"
+    ],
+    "arme_type": "masse",
+    "branche": "Royal",
+    "atk": 18,
+    "type_degats": "contondant",
+    "bonus": {
+      "VIT": 3
+    },
+    "effets": {
+      "crit_bonus": 5,
+      "regen": 1,
+      "saignement_chance": 15,
+      "saignement": 5,
+      "duree": 3
+    },
+    "tranchant": [
+      3,
+      4,
+      5,
+      10,
+      12,
+      8
+    ],
+    "competences": [
+      {
+        "id": "frappe_benie",
+        "niveau": 50
+      },
+      {
+        "id": "pluie_apaisante",
+        "niveau": 50
+      }
+    ],
+    "description": "Arme bénie du prêtre : ton INT renforce tes coups et chaque coup rend 10 % des dégâts en HP. Arbre « Masse » — branche 👑 Royale."
+  },
+  "baton_r1": {
+    "nom": "Bâton en os",
+    "emoji": "🪄",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 2,
+    "vente": 18,
+    "niveau": 10,
+    "classes": [
+      "mage",
+      "pretre"
+    ],
+    "arme_type": "baton",
+    "branche": "R",
+    "atk": 1,
+    "matk": 6,
+    "type_degats": "magie",
+    "competences": [
+      {
+        "id": "boule_mana",
+        "niveau": 10
+      }
+    ],
+    "description": "Canalise la magie (attaque magique). Les bâtons de prêtre soignent mieux. Arbre « Bâton » — branche Base."
+  },
+  "baton_r2": {
+    "nom": "Bâton de chasseur",
+    "emoji": "🪄",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 2,
+    "vente": 25,
+    "niveau": 14,
+    "classes": [
+      "mage",
+      "pretre"
+    ],
+    "arme_type": "baton",
+    "branche": "R",
+    "atk": 1,
+    "matk": 7,
+    "type_degats": "magie",
+    "competences": [
+      {
+        "id": "boule_mana",
+        "niveau": 14
+      }
+    ],
+    "description": "Canalise la magie (attaque magique). Les bâtons de prêtre soignent mieux. Arbre « Bâton » — branche Base."
+  },
+  "baton_a1": {
+    "nom": "Bâton de la source",
+    "emoji": "🪄",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 3,
+    "vente": 29,
+    "niveau": 16,
+    "classes": [
+      "mage",
+      "pretre"
+    ],
+    "arme_type": "baton",
+    "branche": "A",
+    "atk": 1,
+    "matk": 8,
+    "type_degats": "eau",
+    "mp": 8,
+    "bonus": {
+      "INT": 1
+    },
+    "competences": [
+      {
+        "id": "boule_mana",
+        "niveau": 16
+      },
+      {
+        "id": "jet_eau",
+        "niveau": 18
+      }
+    ],
+    "description": "Canalise la magie (attaque magique). Les bâtons de prêtre soignent mieux. Arbre « Bâton » — branche 💧 Eau."
+  },
+  "baton_a2": {
+    "nom": "Bâton des marées",
+    "emoji": "🪄",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 3,
+    "vente": 45,
+    "niveau": 25,
+    "classes": [
+      "mage",
+      "pretre"
+    ],
+    "arme_type": "baton",
+    "branche": "A",
+    "atk": 1,
+    "matk": 11,
+    "type_degats": "eau",
+    "mp": 16,
+    "bonus": {
+      "INT": 1
+    },
+    "competences": [
+      {
+        "id": "boule_mana",
+        "niveau": 25
+      },
+      {
+        "id": "jet_eau",
+        "niveau": 27
+      },
+      {
+        "id": "seve_guerisseuse",
+        "niveau": 29
+      }
+    ],
+    "description": "Canalise la magie (attaque magique). Les bâtons de prêtre soignent mieux. Arbre « Bâton » — branche 💧 Eau."
+  },
+  "baton_a3": {
+    "nom": "Bâton du Grand Lac",
+    "emoji": "🪄",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 4,
+    "vente": 72,
+    "niveau": 40,
+    "classes": [
+      "mage",
+      "pretre"
+    ],
+    "arme_type": "baton",
+    "branche": "A",
+    "atk": 1,
+    "matk": 16,
+    "type_degats": "eau",
+    "mp": 24,
+    "bonus": {
+      "INT": 2
+    },
+    "competences": [
+      {
+        "id": "boule_mana",
+        "niveau": 40
+      },
+      {
+        "id": "jet_eau",
+        "niveau": 42
+      },
+      {
+        "id": "seve_guerisseuse",
+        "niveau": 44
+      }
+    ],
+    "description": "Canalise la magie (attaque magique). Les bâtons de prêtre soignent mieux. Arbre « Bâton » — branche 💧 Eau."
+  },
+  "baton_b1": {
+    "nom": "Bâton de brise",
+    "emoji": "🪄",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 3,
+    "vente": 36,
+    "niveau": 20,
+    "classes": [
+      "mage",
+      "pretre"
+    ],
+    "arme_type": "baton",
+    "branche": "B",
+    "atk": 1,
+    "matk": 10,
+    "type_degats": "air",
+    "mp": 3,
+    "bonus": {
+      "INT": 1
+    },
+    "effets": {
+      "crit_bonus": 3
+    },
+    "competences": [
+      {
+        "id": "boule_mana",
+        "niveau": 20
+      },
+      {
+        "id": "lame_vent",
+        "niveau": 22
+      }
+    ],
+    "description": "Canalise la magie (attaque magique). Les bâtons de prêtre soignent mieux. Arbre « Bâton » — branche 🌪️ Air."
+  },
+  "baton_b2": {
+    "nom": "Bâton du vent",
+    "emoji": "🪄",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 3,
+    "vente": 50,
+    "niveau": 28,
+    "classes": [
+      "mage",
+      "pretre"
+    ],
+    "arme_type": "baton",
+    "branche": "B",
+    "atk": 1,
+    "matk": 13,
+    "type_degats": "air",
+    "mp": 6,
+    "bonus": {
+      "INT": 1
+    },
+    "effets": {
+      "crit_bonus": 5
+    },
+    "competences": [
+      {
+        "id": "boule_mana",
+        "niveau": 28
+      },
+      {
+        "id": "lame_vent",
+        "niveau": 30
+      },
+      {
+        "id": "seve_guerisseuse",
+        "niveau": 32
+      }
+    ],
+    "description": "Canalise la magie (attaque magique). Les bâtons de prêtre soignent mieux. Arbre « Bâton » — branche 🌪️ Air."
+  },
+  "baton_b3": {
+    "nom": "Bâton des tempêtes",
+    "emoji": "🪄",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 4,
+    "vente": 65,
+    "niveau": 36,
+    "classes": [
+      "mage",
+      "pretre"
+    ],
+    "arme_type": "baton",
+    "branche": "B",
+    "atk": 1,
+    "matk": 16,
+    "type_degats": "air",
+    "mp": 9,
+    "bonus": {
+      "INT": 2
+    },
+    "effets": {
+      "crit_bonus": 8
+    },
+    "competences": [
+      {
+        "id": "boule_mana",
+        "niveau": 36
+      },
+      {
+        "id": "lame_vent",
+        "niveau": 38
+      },
+      {
+        "id": "seve_guerisseuse",
+        "niveau": 40
+      }
+    ],
+    "description": "Canalise la magie (attaque magique). Les bâtons de prêtre soignent mieux. Arbre « Bâton » — branche 🌪️ Air."
+  },
+  "baton_c1": {
+    "nom": "Bâton de bois vivant",
+    "emoji": "🪄",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 3,
+    "vente": 59,
+    "niveau": 33,
+    "classes": [
+      "mage",
+      "pretre"
+    ],
+    "arme_type": "baton",
+    "branche": "C",
+    "atk": 1,
+    "matk": 13,
+    "type_degats": "foret",
+    "mp": 6,
+    "bonus": {
+      "INT": 1
+    },
+    "effets": {
+      "soins_bonus": 15
+    },
+    "competences": [
+      {
+        "id": "boule_mana",
+        "niveau": 33
+      },
+      {
+        "id": "lianes",
+        "niveau": 35
+      },
+      {
+        "id": "seve_guerisseuse",
+        "niveau": 37
+      }
+    ],
+    "description": "Canalise la magie (attaque magique). Les bâtons de prêtre soignent mieux. Arbre « Bâton » — branche 🌿 Forêt."
+  },
+  "baton_c2": {
+    "nom": "Bâton de l'Ancien Sylvain",
+    "emoji": "🪄",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 4,
+    "vente": 76,
+    "niveau": 42,
+    "classes": [
+      "mage",
+      "pretre"
+    ],
+    "arme_type": "baton",
+    "branche": "C",
+    "atk": 1,
+    "matk": 16,
+    "type_degats": "foret",
+    "mp": 9,
+    "bonus": {
+      "INT": 2
+    },
+    "effets": {
+      "soins_bonus": 15
+    },
+    "competences": [
+      {
+        "id": "boule_mana",
+        "niveau": 42
+      },
+      {
+        "id": "lianes",
+        "niveau": 44
+      },
+      {
+        "id": "seve_guerisseuse",
+        "niveau": 46
+      }
+    ],
+    "description": "Canalise la magie (attaque magique). Les bâtons de prêtre soignent mieux. Arbre « Bâton » — branche 🌿 Forêt."
+  },
+  "baton_royal": {
+    "nom": "Bâton du Roi Slime",
+    "emoji": "🪄",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 5,
+    "vente": 150,
+    "niveau": 50,
+    "classes": [
+      "mage",
+      "pretre"
+    ],
+    "arme_type": "baton",
+    "branche": "Royal",
+    "atk": 1,
+    "matk": 22,
+    "type_degats": "eau",
+    "mp": 12,
+    "bonus": {
+      "INT": 3
+    },
+    "effets": {
+      "soins_bonus": 15,
+      "crit_bonus": 5
+    },
+    "competences": [
+      {
+        "id": "boule_mana",
+        "niveau": 50
+      },
+      {
+        "id": "seve_guerisseuse",
+        "niveau": 50
+      },
+      {
+        "id": "pluie_apaisante",
+        "niveau": 50
+      }
+    ],
+    "description": "Canalise la magie (attaque magique). Les bâtons de prêtre soignent mieux. Arbre « Bâton » — branche 👑 Royale."
+  },
+  "orbe_r1": {
+    "nom": "Orbe en os",
+    "emoji": "🔮",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 2,
+    "vente": 18,
+    "niveau": 10,
+    "classes": [
+      "mage"
+    ],
+    "arme_type": "orbe",
+    "branche": "R",
+    "atk": 1,
+    "matk": 7,
+    "type_degats": "magie",
+    "competences": [
+      {
+        "id": "surcharge",
+        "niveau": 10
+      }
+    ],
+    "description": "Puissance magique brute (+5 % critique), mais pas de soins. Arbre « Orbe » — branche Base."
+  },
+  "orbe_r2": {
+    "nom": "Orbe de chasseur",
+    "emoji": "🔮",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 2,
+    "vente": 25,
+    "niveau": 14,
+    "classes": [
+      "mage"
+    ],
+    "arme_type": "orbe",
+    "branche": "R",
+    "atk": 1,
+    "matk": 8,
+    "type_degats": "magie",
+    "competences": [
+      {
+        "id": "surcharge",
+        "niveau": 14
+      }
+    ],
+    "description": "Puissance magique brute (+5 % critique), mais pas de soins. Arbre « Orbe » — branche Base."
+  },
+  "orbe_a1": {
+    "nom": "Orbe de la source",
+    "emoji": "🔮",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 3,
+    "vente": 29,
+    "niveau": 16,
+    "classes": [
+      "mage"
+    ],
+    "arme_type": "orbe",
+    "branche": "A",
+    "atk": 1,
+    "matk": 9,
+    "type_degats": "eau",
+    "mp": 8,
+    "bonus": {
+      "INT": 1
+    },
+    "competences": [
+      {
+        "id": "surcharge",
+        "niveau": 16
+      },
+      {
+        "id": "jet_eau",
+        "niveau": 18
+      }
+    ],
+    "description": "Puissance magique brute (+5 % critique), mais pas de soins. Arbre « Orbe » — branche 💧 Eau."
+  },
+  "orbe_a2": {
+    "nom": "Orbe des marées",
+    "emoji": "🔮",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 3,
+    "vente": 45,
+    "niveau": 25,
+    "classes": [
+      "mage"
+    ],
+    "arme_type": "orbe",
+    "branche": "A",
+    "atk": 1,
+    "matk": 13,
+    "type_degats": "eau",
+    "mp": 16,
+    "bonus": {
+      "INT": 1
+    },
+    "competences": [
+      {
+        "id": "surcharge",
+        "niveau": 25
+      },
+      {
+        "id": "jet_eau",
+        "niveau": 27
+      },
+      {
+        "id": "bourrasque",
+        "niveau": 29
+      }
+    ],
+    "description": "Puissance magique brute (+5 % critique), mais pas de soins. Arbre « Orbe » — branche 💧 Eau."
+  },
+  "orbe_a3": {
+    "nom": "Orbe du Grand Lac",
+    "emoji": "🔮",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 4,
+    "vente": 72,
+    "niveau": 40,
+    "classes": [
+      "mage"
+    ],
+    "arme_type": "orbe",
+    "branche": "A",
+    "atk": 1,
+    "matk": 18,
+    "type_degats": "eau",
+    "mp": 24,
+    "bonus": {
+      "INT": 2
+    },
+    "competences": [
+      {
+        "id": "surcharge",
+        "niveau": 40
+      },
+      {
+        "id": "jet_eau",
+        "niveau": 42
+      },
+      {
+        "id": "bourrasque",
+        "niveau": 44
+      }
+    ],
+    "description": "Puissance magique brute (+5 % critique), mais pas de soins. Arbre « Orbe » — branche 💧 Eau."
+  },
+  "orbe_b1": {
+    "nom": "Orbe de brise",
+    "emoji": "🔮",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 3,
+    "vente": 36,
+    "niveau": 20,
+    "classes": [
+      "mage"
+    ],
+    "arme_type": "orbe",
+    "branche": "B",
+    "atk": 1,
+    "matk": 11,
+    "type_degats": "air",
+    "mp": 3,
+    "bonus": {
+      "INT": 1
+    },
+    "effets": {
+      "crit_bonus": 3
+    },
+    "competences": [
+      {
+        "id": "surcharge",
+        "niveau": 20
+      },
+      {
+        "id": "lame_vent",
+        "niveau": 22
+      }
+    ],
+    "description": "Puissance magique brute (+5 % critique), mais pas de soins. Arbre « Orbe » — branche 🌪️ Air."
+  },
+  "orbe_b2": {
+    "nom": "Orbe du vent",
+    "emoji": "🔮",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 3,
+    "vente": 50,
+    "niveau": 28,
+    "classes": [
+      "mage"
+    ],
+    "arme_type": "orbe",
+    "branche": "B",
+    "atk": 1,
+    "matk": 14,
+    "type_degats": "air",
+    "mp": 6,
+    "bonus": {
+      "INT": 1
+    },
+    "effets": {
+      "crit_bonus": 5
+    },
+    "competences": [
+      {
+        "id": "surcharge",
+        "niveau": 28
+      },
+      {
+        "id": "lame_vent",
+        "niveau": 30
+      },
+      {
+        "id": "bourrasque",
+        "niveau": 32
+      }
+    ],
+    "description": "Puissance magique brute (+5 % critique), mais pas de soins. Arbre « Orbe » — branche 🌪️ Air."
+  },
+  "orbe_b3": {
+    "nom": "Orbe des tempêtes",
+    "emoji": "🔮",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 4,
+    "vente": 65,
+    "niveau": 36,
+    "classes": [
+      "mage"
+    ],
+    "arme_type": "orbe",
+    "branche": "B",
+    "atk": 1,
+    "matk": 18,
+    "type_degats": "air",
+    "mp": 9,
+    "bonus": {
+      "INT": 2
+    },
+    "effets": {
+      "crit_bonus": 8
+    },
+    "competences": [
+      {
+        "id": "surcharge",
+        "niveau": 36
+      },
+      {
+        "id": "lame_vent",
+        "niveau": 38
+      },
+      {
+        "id": "bourrasque",
+        "niveau": 40
+      }
+    ],
+    "description": "Puissance magique brute (+5 % critique), mais pas de soins. Arbre « Orbe » — branche 🌪️ Air."
+  },
+  "orbe_c1": {
+    "nom": "Orbe de bois vivant",
+    "emoji": "🔮",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 3,
+    "vente": 59,
+    "niveau": 33,
+    "classes": [
+      "mage"
+    ],
+    "arme_type": "orbe",
+    "branche": "C",
+    "atk": 1,
+    "matk": 15,
+    "type_degats": "foret",
+    "mp": 6,
+    "bonus": {
+      "INT": 1
+    },
+    "effets": {
+      "soins_bonus": 15
+    },
+    "competences": [
+      {
+        "id": "surcharge",
+        "niveau": 33
+      },
+      {
+        "id": "lianes",
+        "niveau": 35
+      },
+      {
+        "id": "bourrasque",
+        "niveau": 37
+      }
+    ],
+    "description": "Puissance magique brute (+5 % critique), mais pas de soins. Arbre « Orbe » — branche 🌿 Forêt."
+  },
+  "orbe_c2": {
+    "nom": "Orbe de l'Ancien Sylvain",
+    "emoji": "🔮",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 4,
+    "vente": 76,
+    "niveau": 42,
+    "classes": [
+      "mage"
+    ],
+    "arme_type": "orbe",
+    "branche": "C",
+    "atk": 1,
+    "matk": 18,
+    "type_degats": "foret",
+    "mp": 9,
+    "bonus": {
+      "INT": 2
+    },
+    "effets": {
+      "soins_bonus": 15
+    },
+    "competences": [
+      {
+        "id": "surcharge",
+        "niveau": 42
+      },
+      {
+        "id": "lianes",
+        "niveau": 44
+      },
+      {
+        "id": "bourrasque",
+        "niveau": 46
+      }
+    ],
+    "description": "Puissance magique brute (+5 % critique), mais pas de soins. Arbre « Orbe » — branche 🌿 Forêt."
+  },
+  "orbe_royal": {
+    "nom": "Orbe du Roi Slime",
+    "emoji": "🔮",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 5,
+    "vente": 150,
+    "niveau": 50,
+    "classes": [
+      "mage"
+    ],
+    "arme_type": "orbe",
+    "branche": "Royal",
+    "atk": 1,
+    "matk": 25,
+    "type_degats": "eau",
+    "mp": 12,
+    "bonus": {
+      "INT": 3
+    },
+    "effets": {
+      "soins_bonus": 15,
+      "crit_bonus": 5
+    },
+    "competences": [
+      {
+        "id": "surcharge",
+        "niveau": 50
+      },
+      {
+        "id": "bourrasque",
+        "niveau": 50
+      }
+    ],
+    "description": "Puissance magique brute (+5 % critique), mais pas de soins. Arbre « Orbe » — branche 👑 Royale."
+  },
+  "couteau_vorpalin": {
+    "nom": "Couteau Vorpalin",
+    "emoji": "🔱",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 7,
+    "vente": 0,
+    "niveau": 30,
+    "classes": [
+      "toutes"
+    ],
+    "atk": 15,
+    "type_degats": "tranchant",
+    "secret": true,
+    "unique": true,
+    "effets": {
+      "crit_bonus": 10,
+      "tranche_destin": 1,
+      "atk_par_5_niveaux": 1
+    },
+    "description": "Arme mythique. Évolue avec des quêtes secrètes (Éveils)."
+  },
+  "capuche_lapin": {
+    "nom": "Capuche en lapin",
+    "emoji": "🪖",
+    "type": "equipement",
+    "slot": "casque",
+    "rarete": 1,
+    "vente": 4,
+    "niveau": 5,
+    "classes": [
+      "toutes"
+    ],
+    "def": 1
+  },
+  "casque_guepe": {
+    "nom": "Casque tête de guêpe",
+    "emoji": "🪖",
+    "type": "equipement",
+    "slot": "casque",
+    "rarete": 3,
+    "vente": 30,
+    "niveau": 38,
+    "classes": [
+      "toutes"
+    ],
+    "def": 2,
+    "res": 1,
+    "effets": {
+      "resist_poison": 30
+    }
+  },
+  "couronne_or": {
+    "nom": "Couronne d'or",
+    "emoji": "👑",
+    "type": "equipement",
+    "slot": "casque",
+    "rarete": 5,
+    "vente": 250,
+    "niveau": 50,
+    "classes": [
+      "toutes"
+    ],
+    "def": 5,
+    "res": 3,
+    "hp": 30,
+    "effets": {
+      "regen": 2
+    }
+  },
+  "armure_cuir_usee": {
+    "nom": "Armure en cuir usée",
+    "emoji": "🦺",
+    "type": "equipement",
+    "slot": "plastron",
+    "rarete": 2,
+    "vente": 8,
+    "niveau": 1,
+    "classes": [
+      "toutes"
+    ],
+    "def": 2
+  },
+  "plastron_loup": {
+    "nom": "Plastron de loup",
+    "emoji": "🦺",
+    "type": "equipement",
+    "slot": "plastron",
+    "rarete": 3,
+    "vente": 40,
+    "niveau": 27,
+    "classes": [
+      "toutes"
+    ],
+    "def": 4,
+    "res": 1,
+    "hp": 15
+  },
+  "cape_brume": {
+    "nom": "Cape de brume",
+    "emoji": "🌫️",
+    "type": "equipement",
+    "slot": "plastron",
+    "rarete": 4,
+    "vente": 100,
+    "niveau": 30,
+    "classes": [
+      "toutes"
+    ],
+    "def": 5,
+    "res": 4,
+    "effets": {
+      "esquive_bonus": 5
+    }
+  },
+  "jambieres_renforcees": {
+    "nom": "Jambières renforcées",
+    "emoji": "👖",
+    "type": "equipement",
+    "slot": "jambieres",
+    "rarete": 2,
+    "vente": 15,
+    "niveau": 18,
+    "classes": [
+      "toutes"
+    ],
+    "def": 2
+  },
+  "bottes_lapin": {
+    "nom": "Bottes en lapin",
+    "emoji": "👢",
+    "type": "equipement",
+    "slot": "bottes",
+    "rarete": 1,
+    "vente": 7,
+    "niveau": 5,
+    "classes": [
+      "toutes"
+    ],
+    "def": 1,
+    "bonus": {
+      "AGI": 1
+    }
+  },
+  "bottes_loup": {
+    "nom": "Bottes de loup",
+    "emoji": "👢",
+    "type": "equipement",
+    "slot": "bottes",
+    "rarete": 3,
+    "vente": 25,
+    "niveau": 27,
+    "classes": [
+      "toutes"
+    ],
+    "def": 1,
+    "bonus": {
+      "AGI": 2
+    }
+  },
+  "bouclier_bois": {
+    "nom": "Bouclier en bois",
+    "emoji": "🛡️",
+    "type": "materiau",
+    "rarete": 2,
+    "vente": 18,
+    "description": "Sert au forgeron pour fabriquer les armes du Guerrier (arme + bouclier)."
+  },
+  "amulette_royale": {
+    "nom": "Amulette royale",
+    "emoji": "💍",
+    "type": "equipement",
+    "slot": "accessoire",
+    "rarete": 4,
+    "vente": 120,
+    "niveau": 50,
+    "classes": [
+      "toutes"
+    ],
+    "hp": 40,
+    "mp": 15,
+    "effets": {
+      "regen": 3
+    }
+  },
+  "talisman_voyageur": {
+    "nom": "Talisman du voyageur",
+    "emoji": "🧿",
+    "type": "equipement",
+    "slot": "accessoire",
+    "rarete": 4,
+    "vente": 80,
+    "niveau": 20,
+    "classes": [
+      "toutes"
+    ],
+    "bonus": {
+      "AGI": 2
+    },
+    "effets": {
+      "chance_village": 1
+    }
+  },
+  "sac_mystere": {
+    "nom": "Sac mystère",
+    "emoji": "🎲",
+    "type": "sac_mystere",
+    "rarete": 3,
+    "vente": 0,
+    "contenu": [
+      "pelage_loup",
+      "tete_guepe",
+      "grand_noyau_royal",
+      "potion_royale",
+      "plastron_loup",
+      "bottes_loup",
+      "casque_guepe",
+      "amulette_royale",
+      "gelee_imperiale"
+    ],
+    "description": "S'ouvre avec /utiliser : 1 objet ⭐⭐ à ⭐⭐⭐⭐ au hasard."
+  },
+  "pierre_eau": {
+    "nom": "Pierre d'eau",
+    "emoji": "💧",
+    "type": "materiau",
+    "rarete": 3,
+    "vente": 25,
+    "description": "Pierre précieuse trouvée dans les rivières. Le forgeron s'en sert pour les bâtons magiques."
+  },
+  "pierre_foret": {
+    "nom": "Pierre de forêt",
+    "emoji": "🌳",
+    "type": "materiau",
+    "rarete": 3,
+    "vente": 25,
+    "description": "Pierre précieuse trouvée dans les rivières. Le forgeron s'en sert pour les bâtons magiques."
+  },
+  "pierre_air": {
+    "nom": "Pierre d'air",
+    "emoji": "🌪️",
+    "type": "materiau",
+    "rarete": 3,
+    "vente": 25,
+    "description": "Pierre précieuse trouvée dans les rivières. Le forgeron s'en sert pour les bâtons magiques."
+  },
+  "fleches_normales": {
+    "nom": "Flèches",
+    "emoji": "🏹",
+    "type": "consommable",
+    "rarete": 1,
+    "vente": 1,
+    "niveau": 1,
+    "classes": [
+      "archer"
+    ],
+    "effet": {
+      "fleches": {
+        "type": "normale",
+        "nombre": 15,
+        "bonus": 15
+      }
+    },
+    "description": "Archer : tes 15 prochains tirs font +15 % de dégâts. Se fabrique seulement avec /craft (introuvable chez les marchands)."
+  },
+  "fleches_poison": {
+    "nom": "Flèches empoisonnées",
+    "emoji": "🏹",
+    "type": "consommable",
+    "rarete": 2,
+    "vente": 6,
+    "niveau": 10,
+    "classes": [
+      "archer"
+    ],
+    "effet": {
+      "fleches": {
+        "type": "poison",
+        "nombre": 10,
+        "poison": 4,
+        "duree": 3
+      }
+    },
+    "description": "Archer : tes 10 prochains tirs empoisonnent (4 dégâts/tour pendant 3 tours)."
+  },
+  "fleches_feu": {
+    "nom": "Flèches de feu",
+    "emoji": "🔥",
+    "type": "consommable",
+    "rarete": 3,
+    "vente": 10,
+    "niveau": 20,
+    "classes": [
+      "archer"
+    ],
+    "effet": {
+      "fleches": {
+        "type": "feu",
+        "nombre": 10,
+        "brulure": 5,
+        "duree": 2
+      }
+    },
+    "description": "Archer : tes 10 prochains tirs font des dégâts de feu et brûlent (5 dégâts/tour pendant 2 tours)."
+  },
+  "ecaille_serpent": {
+    "nom": "Écaille de serpent",
+    "emoji": "🐍",
+    "type": "materiau",
+    "rarete": 2,
+    "vente": 5
+  },
+  "bois_vivant": {
+    "nom": "Bois vivant",
+    "emoji": "🪵",
+    "type": "materiau",
+    "rarete": 2,
+    "vente": 6,
+    "description": "Une branche qui bouge encore un peu..."
+  },
+  "seve_ancienne": {
+    "nom": "Sève ancienne",
+    "emoji": "🍯",
+    "type": "materiau",
+    "rarete": 3,
+    "vente": 12
+  },
+  "potion_seve": {
+    "nom": "Potion de sève",
+    "emoji": "🌿",
+    "type": "consommable",
+    "rarete": 3,
+    "vente": 15,
+    "niveau": 32,
+    "effet": {
+      "soin_pct": 30,
+      "mana_pct": 15
+    }
+  },
+  "plastron_ecailles": {
+    "nom": "Plastron d'écailles",
+    "emoji": "🦺",
+    "type": "equipement",
+    "slot": "plastron",
+    "rarete": 3,
+    "vente": 35,
+    "niveau": 18,
+    "classes": [
+      "toutes"
+    ],
+    "def": 3,
+    "effets": {
+      "resist_poison": 20
+    },
+    "description": "Des écailles de serpent cousues sur du cuir."
+  },
+  "grimoire_t1": {
+    "nom": "Grimoire de l'apprenti",
+    "emoji": "📘",
+    "type": "equipement",
+    "slot": "grimoire",
+    "rarete": 4,
+    "vente": 500,
+    "niveau": 15,
+    "classes": [
+      "mage"
+    ],
+    "tier": 1,
+    "emplacements": 1,
+    "matk": 1,
+    "mp": 10,
+    "description": "Grimoire Tier 1 : 1 emplacement de sort. Très rare et très cher."
+  },
+  "grimoire_t2": {
+    "nom": "Grimoire de l'adepte",
+    "emoji": "📗",
+    "type": "equipement",
+    "slot": "grimoire",
+    "rarete": 5,
+    "vente": 2000,
+    "niveau": 40,
+    "classes": [
+      "mage"
+    ],
+    "tier": 2,
+    "emplacements": 2,
+    "matk": 3,
+    "mp": 20,
+    "indisponible": true,
+    "description": "Grimoire Tier 2 : 2 emplacements de sort. (Pas encore disponible.)"
+  },
+  "grimoire_t3": {
+    "nom": "Grimoire de l'archimage",
+    "emoji": "📕",
+    "type": "equipement",
+    "slot": "grimoire",
+    "rarete": 6,
+    "vente": 6000,
+    "niveau": 60,
+    "classes": [
+      "mage"
+    ],
+    "tier": 3,
+    "emplacements": 3,
+    "matk": 5,
+    "mp": 35,
+    "indisponible": true,
+    "description": "Grimoire Tier 3 : 3 emplacements de sort. (Pas encore disponible.)"
+  },
+  "parchemin_boule_feu": {
+    "nom": "Parchemin : Boule de feu",
+    "emoji": "📜",
+    "type": "parchemin",
+    "sort": "boule_feu",
+    "rarete": 4,
+    "vente": 150,
+    "classes": [
+      "mage"
+    ],
+    "description": "/utiliser pour apprendre le sort Boule de feu (Mage)."
+  },
+  "parchemin_crochets_venin": {
+    "nom": "Parchemin : Crochets de venin",
+    "emoji": "📜",
+    "type": "parchemin",
+    "sort": "crochets_venin",
+    "rarete": 3,
+    "vente": 60,
+    "classes": [
+      "mage"
+    ],
+    "description": "/utiliser pour apprendre le sort Crochets de venin (Mage)."
+  },
+  "parchemin_etreinte_racines": {
+    "nom": "Parchemin : Étreinte des racines",
+    "emoji": "📜",
+    "type": "parchemin",
+    "sort": "etreinte_racines",
+    "rarete": 4,
+    "vente": 120,
+    "classes": [
+      "mage"
+    ],
+    "description": "/utiliser pour apprendre le sort Étreinte des racines (Mage)."
+  },
+  "parchemin_eclat_gelee": {
+    "nom": "Parchemin : Éclat de gelée",
+    "emoji": "📜",
+    "type": "parchemin",
+    "sort": "eclat_gelee",
+    "rarete": 5,
+    "vente": 250,
+    "classes": [
+      "mage"
+    ],
+    "description": "/utiliser pour apprendre le sort Éclat de gelée (Mage)."
+  },
+  "parchemin_absorption": {
+    "nom": "Parchemin : Absorption",
+    "emoji": "📜",
+    "type": "parchemin",
+    "sort": "absorption",
+    "rarete": 5,
+    "vente": 400,
+    "classes": [
+      "mage"
+    ],
+    "description": "/utiliser pour apprendre le sort Absorption (Mage)."
+  },
+  "parchemin_teleportation": {
+    "nom": "Parchemin : Téléportation",
+    "emoji": "📜",
+    "type": "parchemin",
+    "sort": "teleportation",
+    "rarete": 6,
+    "vente": 0,
+    "unique": true,
+    "classes": [
+      "mage"
+    ],
+    "description": "/utiliser pour apprendre le sort Téléportation (Mage)."
+  },
+  "carte_monde_1": {
+    "nom": "Carte du Monde 1",
+    "emoji": "🗺️",
+    "type": "outil",
+    "rarete": 5,
+    "vente": 0,
+    "unique": true,
+    "description": "Permet de voyager librement vers les villages déjà découverts du Monde 1 (/voyager). Elle n'est jamais consommée.",
+    "zones": [
+      "zone1"
+    ]
+  },
+  "boule_neige_eternelle": {
+    "nom": "Boule de neige éternelle",
+    "emoji": "❄️",
+    "type": "materiau",
+    "rarete": 1,
+    "vente": 2,
+    "event": "noel",
+    "description": "Une boule de neige qui ne fond jamais. Lâchée par les Bonshommes de neige."
+  },
+  "clochette_lutin": {
+    "nom": "Clochette de lutin",
+    "emoji": "🔔",
+    "type": "materiau",
+    "rarete": 2,
+    "vente": 4,
+    "event": "noel",
+    "description": "Une petite clochette dorée. Lâchée par les Lutins voleurs."
+  },
+  "sucre_orge": {
+    "nom": "Sucre d'orge",
+    "emoji": "🍭",
+    "type": "materiau",
+    "rarete": 2,
+    "vente": 3,
+    "event": "noel",
+    "description": "Un sucre d'orge rayé rouge et blanc. Lâché par les Lutins voleurs."
+  },
+  "bois_de_renne": {
+    "nom": "Bois de renne givré",
+    "emoji": "🦌",
+    "type": "materiau",
+    "rarete": 3,
+    "vente": 10,
+    "event": "noel",
+    "description": "Un bois de renne couvert de givre. Lâché par les Rennes enragés."
+  },
+  "coeur_de_glace": {
+    "nom": "Cœur de glace",
+    "emoji": "💠",
+    "type": "materiau",
+    "rarete": 3,
+    "vente": 14,
+    "event": "noel",
+    "description": "Un cristal de glace qui bat comme un cœur. Lâché par les Golems de glace."
+  },
+  "corne_krampus": {
+    "nom": "Corne de Krampus",
+    "emoji": "🦴",
+    "type": "materiau",
+    "rarete": 4,
+    "vente": 40,
+    "event": "noel",
+    "description": "Une corne noire couverte de givre, arrachée au Krampus des Glaces."
+  },
+  "plan_forge_noel": {
+    "nom": "Plan de forge de Noël",
+    "emoji": "📜",
+    "type": "materiau",
+    "rarete": 4,
+    "vente": 0,
+    "event": "noel",
+    "description": "Un plan secret du Père Hiver. Le forgeron de Firstia s'en sert pour fabriquer les objets de Noël (/forgeron)."
+  },
+  "chocolat_chaud": {
+    "nom": "Chocolat chaud",
+    "emoji": "☕",
+    "type": "consommable",
+    "rarete": 2,
+    "vente": 5,
+    "niveau": 1,
+    "event": "noel",
+    "effet": {
+      "soin_pct": 30,
+      "soin_min": 40,
+      "mana_pct": 15,
+      "mana_min": 10
+    },
+    "description": "Réchauffe le cœur et le corps : +30 % de vie et +15 % de mana."
+  },
+  "pain_epices": {
+    "nom": "Pain d'épices",
+    "emoji": "🍪",
+    "type": "consommable",
+    "rarete": 2,
+    "vente": 5,
+    "niveau": 1,
+    "event": "noel",
+    "effet": {
+      "buff_atk": 25,
+      "duree": 4
+    },
+    "description": "À manger en combat : +25 % d'ATK pendant 4 tours."
+  },
+  "fleches_glace": {
+    "nom": "Flèches de glace",
+    "emoji": "🧊",
+    "type": "consommable",
+    "rarete": 3,
+    "vente": 8,
+    "niveau": 10,
+    "classes": [
+      "archer"
+    ],
+    "event": "noel",
+    "effet": {
+      "fleches": {
+        "type": "glace",
+        "nombre": 10,
+        "gel": 20
+      }
+    },
+    "description": "Archer : tes 10 prochains tirs ont 20 % de chance de geler l'ennemi (il perd son tour)."
+  },
+  "cadeau_perdu": {
+    "nom": "Cadeau perdu",
+    "emoji": "🎁",
+    "type": "cadeau",
+    "rarete": 2,
+    "vente": 0,
+    "event": "noel",
+    "description": "Un des cadeaux volés par le Krampus ! Il s'ouvre tout seul quand tu rentres d'expédition (ou avec /utiliser)."
+  },
+  "sac_mystere_noel": {
+    "nom": "Sac mystère de Noël",
+    "emoji": "🎅",
+    "type": "sac_mystere",
+    "rarete": 4,
+    "vente": 0,
+    "event": "noel",
+    "contenu": [
+      "bonnet_hiver",
+      "echarpe_douillette",
+      "plan_forge_noel",
+      "chocolat_chaud",
+      "pain_epices",
+      "fleches_glace",
+      "coeur_de_glace",
+      "bois_de_renne",
+      "corne_krampus",
+      "potion_royale",
+      "elixir_lunaire",
+      "gelee_royale"
+    ],
+    "description": "S'ouvre avec /utiliser : un objet de Noël au hasard."
+  },
+  "hotte_pere_hiver": {
+    "nom": "Hotte du Père Hiver",
+    "emoji": "🎒",
+    "type": "consommable",
+    "rarete": 5,
+    "vente": 0,
+    "niveau": 1,
+    "unique": true,
+    "event": "noel",
+    "effet": {
+      "sac_bonus": 10
+    },
+    "description": "Une hotte magique sans fond. À utiliser une fois : ton sac à dos gagne +10 places pour toujours (en plus de ses améliorations)."
+  },
+  "bonnet_hiver": {
+    "nom": "Bonnet de l'Hiver",
+    "emoji": "🎅",
+    "type": "equipement",
+    "slot": "casque",
+    "rarete": 3,
+    "vente": 20,
+    "niveau": 15,
+    "classes": [
+      "toutes"
+    ],
+    "event": "noel",
+    "def": 3,
+    "hp": 20,
+    "description": "Un bonnet rouge bien chaud, avec un pompon qui ne fond jamais."
+  },
+  "echarpe_douillette": {
+    "nom": "Écharpe douillette",
+    "emoji": "🧣",
+    "type": "equipement",
+    "slot": "accessoire",
+    "rarete": 3,
+    "vente": 20,
+    "niveau": 15,
+    "classes": [
+      "toutes"
+    ],
+    "event": "noel",
+    "hp": 25,
+    "bonus": {
+      "END": 2
+    },
+    "effets": {
+      "regen": 1
+    },
+    "description": "Tricotée par les lutins : +25 HP, +2 END et +1 HP par tour en combat."
+  },
+  "hache_glace": {
+    "nom": "Hache de Glace",
+    "emoji": "🪓",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 4,
+    "vente": 60,
+    "niveau": 35,
+    "classes": [
+      "guerrier"
+    ],
+    "arme_type": "grande_epee",
+    "branche": "Noel",
+    "atk": 19,
+    "type_degats": "tranchant",
+    "bonus": {
+      "FOR": 2
+    },
+    "effets": {
+      "crit_bonus": 5,
+      "regen": 1
+    },
+    "deux_mains": true,
+    "tranchant": [
+      3,
+      4,
+      6,
+      10,
+      14,
+      0
+    ],
+    "competences": [
+      {
+        "id": "frappe_chargee",
+        "niveau": 35
+      },
+      {
+        "id": "lame_empoisonnee",
+        "niveau": 37
+      },
+      {
+        "id": "tourbillon",
+        "niveau": 39
+      }
+    ],
+    "description": "Une hache taillée dans la glace éternelle. Grande épée : critiques ×2. Arme de Noël : +5 % critique et +1 HP par tour.",
+    "event": "noel"
+  },
+  "dagues_givre": {
+    "nom": "Dagues de Givre",
+    "emoji": "🗡️",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 4,
+    "vente": 60,
+    "niveau": 35,
+    "classes": [
+      "voleur"
+    ],
+    "arme_type": "doubles_lames",
+    "branche": "Noel",
+    "atk": 10,
+    "type_degats": "tranchant",
+    "bonus": {
+      "AGI": 2
+    },
+    "effets": {
+      "crit_bonus": 5,
+      "regen": 1
+    },
+    "tranchant": [
+      4,
+      6,
+      9,
+      15,
+      21,
+      0
+    ],
+    "competences": [
+      {
+        "id": "mode_demon",
+        "niveau": 35
+      },
+      {
+        "id": "lame_empoisonnee",
+        "niveau": 37
+      },
+      {
+        "id": "danse_lames",
+        "niveau": 39
+      }
+    ],
+    "description": "Deux lames de givre qui ne fondent jamais. Doubles lames : 2 coups par attaque. Arme de Noël : +5 % critique et +1 HP par tour.",
+    "event": "noel"
+  },
+  "arc_houx": {
+    "nom": "Arc de Houx",
+    "emoji": "🏹",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 4,
+    "vente": 60,
+    "niveau": 35,
+    "classes": [
+      "archer"
+    ],
+    "arme_type": "arc",
+    "branche": "Noel",
+    "atk": 14,
+    "type_degats": "percant",
+    "bonus": {
+      "AGI": 2
+    },
+    "effets": {
+      "crit_bonus": 5,
+      "regen": 1
+    },
+    "competences": [
+      {
+        "id": "tir_precis",
+        "niveau": 35
+      },
+      {
+        "id": "tir_venin",
+        "niveau": 37
+      },
+      {
+        "id": "pluie_fleches",
+        "niveau": 39
+      }
+    ],
+    "description": "Un arc en bois de houx, aux baies rouges. Arc : +5 % critique, utilise les flèches. Arme de Noël : +5 % critique et +1 HP par tour.",
+    "event": "noel"
+  },
+  "baton_sucre_orge": {
+    "nom": "Bâton Sucre d'Orge",
+    "emoji": "🍭",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 4,
+    "vente": 60,
+    "niveau": 35,
+    "classes": [
+      "mage",
+      "pretre"
+    ],
+    "arme_type": "baton",
+    "branche": "Noel",
+    "atk": 1,
+    "matk": 17,
+    "type_degats": "eau",
+    "mp": 24,
+    "bonus": {
+      "INT": 2
+    },
+    "competences": [
+      {
+        "id": "boule_mana",
+        "niveau": 35
+      },
+      {
+        "id": "jet_eau",
+        "niveau": 37
+      },
+      {
+        "id": "seve_guerisseuse",
+        "niveau": 39
+      }
+    ],
+    "description": "Un bâton magique en sucre d'orge géant. Bâton : attaque magique. Arme de Noël : +5 % critique et +1 HP par tour.",
+    "event": "noel",
+    "effets": {
+      "crit_bonus": 5,
+      "regen": 1
+    }
+  },
+  "masse_casse_noisette": {
+    "nom": "Masse Casse-Noisette",
+    "emoji": "🌰",
+    "type": "equipement",
+    "slot": "arme",
+    "rarete": 4,
+    "vente": 60,
+    "niveau": 35,
+    "classes": [
+      "pretre"
+    ],
+    "arme_type": "masse",
+    "branche": "Noel",
+    "atk": 14,
+    "type_degats": "contondant",
+    "bonus": {
+      "VIT": 2
+    },
+    "effets": {
+      "crit_bonus": 5,
+      "regen": 1
+    },
+    "tranchant": [
+      3,
+      4,
+      6,
+      10,
+      14,
+      0
+    ],
+    "competences": [
+      {
+        "id": "frappe_benie",
+        "niveau": 35
+      },
+      {
+        "id": "lame_empoisonnee",
+        "niveau": 37
+      },
+      {
+        "id": "pluie_apaisante",
+        "niveau": 39
+      }
+    ],
+    "description": "La masse du Casse-Noisette royal. Masse : l'INT renforce les coups, vol de vie. Arme de Noël : +5 % critique et +1 HP par tour.",
+    "event": "noel"
+  }
+}
