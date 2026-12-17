@@ -42,7 +42,7 @@ footer{text-align:center;color:var(--doux);font-size:13px;margin-top:30px}
     <div class="logo">🌲</div>
     <h1>Forêt de l'Éveil</h1>
     <p class="sous">Un RPG gratuit pour Android : explore, combats, forge tes armes et affronte le Roi Slime.</p>
-    <a class="telecharger" href="https://github.com/jouandonlilian-beep/foret-de-l-eveil/releases/latest/download/Foret-de-l-Eveil.apk">📥 <span>Télécharger pour Android<small>Fichier APK · environ 7 Mo</small></span></a>
+    <a class="telecharger" href="Foret-de-l-Eveil.apk" download>📥 <span>Télécharger pour Android<small>Fichier APK · environ 7 Mo</small></span></a>
     <p class="info" id="version">Toujours la dernière version</p>
     <a class="jouer" href="jouer/">🎮 Pas d'Android ? Joue dans le navigateur ▸</a>
   </header>
@@ -85,11 +85,8 @@ footer{text-align:center;color:var(--doux);font-size:13px;margin-top:30px}
   <footer>Créé par Lilian · Jeu gratuit, sans publicité</footer>
 </main>
 <script>
-fetch("https://api.github.com/repos/jouandonlilian-beep/foret-de-l-eveil/releases/latest")
-  .then(r => r.ok ? r.json() : null)
-  .then(r => { if (!r) return; const a = (r.assets || []).find(x => x.name.endsWith(".apk")), d = new Date(r.published_at);
-    document.getElementById("version").textContent = `Version ${r.tag_name.replace(/^v/, "")} · ${d.toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" })}${a ? " · " + (a.size / 1048576).toFixed(1).replace(".", ",") + " Mo" : ""}`; })
-  .catch(() => {});
+fetch("version.json", { cache: "no-store" }).then(r => r.ok ? r.json() : null).then(v => { if (!v) return; const d = new Date(v.date);
+  document.getElementById("version").textContent = `Version ${v.version} · ${d.toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" })} · ${(v.taille / 1048576).toFixed(1).replace(".", ",")} Mo`; }).catch(() => {});
 </script>
 </body>
 </html>
