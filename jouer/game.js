@@ -189,10 +189,13 @@ function tranchantInfo() {
 let AC = null;
 const PREFS = (() => { try { return { musique: true, sons: true, volMus: .8, ...JSON.parse(localStorage.getItem("foret_eveil_prefs") || "{}") }; } catch (e) { return { musique: true, sons: true, volMus: .8 }; } })();
 function sauverPrefs() { try { localStorage.setItem("foret_eveil_prefs", JSON.stringify(PREFS)); } catch (e) { } }
+const BRUITS = { swing: { d: .14, dec: 1.5, type: "bandpass", f0: 900, f1: 2600, q: 1.2, vol: .22 }, roulade: { d: .22, dec: 1, type: "lowpass", f0: 1400, f1: 300, vol: .2 }, boum: { d: .45, dec: 2, type: "lowpass", f0: 600, f1: 60, vol: .5, ton: 110 }, tir: { d: .12, dec: 2.5, type: "highpass", f0: 1800, f1: 4000, vol: .14, ton: 420 } };
 function son(t) {
   if (!PREFS.sons) return;
   try {
     if (!AC) AC = new (window.AudioContext || window.webkitAudioContext)();
+    if (BRUITS[t]) { const B = BRUITS[t], n = Math.floor(AC.sampleRate * B.d), buf = AC.createBuffer(1, n, AC.sampleRate), dt = buf.getChannelData(0); for (let i = 0; i < n; i++) dt[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, B.dec);
+      const src = AC.createBufferSource(), f = AC.createBiquadFilter(), g = AC.createGain(), t0 = AC.currentTime; src.buffer = buf; f.type = B.type; f.frequency.setValueAtTime(B.f0, t0); f.frequency.exponentialRampToValueAtTime(B.f1, t0 + B.d); f.Q.value = B.q || 1; g.gain.value = B.vol; src.connect(f).connect(g).connect(AC.destination); src.start(); if (B.ton) { const o = AC.createOscillator(), g2 = AC.createGain(); o.frequency.setValueAtTime(B.ton, t0); o.frequency.exponentialRampToValueAtTime(B.ton / 3, t0 + B.d); g2.gain.setValueAtTime(B.vol * .8, t0); g2.gain.exponentialRampToValueAtTime(.001, t0 + B.d); o.connect(g2).connect(AC.destination); o.start(); o.stop(t0 + B.d); } return; }
     const seq = { hit: [[220, .05], [140, .07]], crit: [[440, .05], [660, .08]], hurt: [[120, .1]], lvl: [[523, .1], [659, .1], [784, .18]], win: [[392, .1], [523, .1], [659, .2]], step: [[0, 0]], pick: [[660, .06], [880, .08]], ko: [[200, .2], [120, .35]], coin: [[988, .05], [1319, .1]], porte: [[150, .06], [110, .08]], coffre: [[523, .08], [659, .08], [784, .08], [1047, .2]], alerte: [[880, .05], [1175, .07]], cot: [[1400, .03], [1100, .03]], magie: [[660, .06], [990, .06], [1320, .08]], soin: [[523, .08], [784, .12]], nuit: [[392, .2], [330, .3]] }[t];
     if (!seq) return; let tt = AC.currentTime;
     for (const [f, d] of seq) { if (!f) continue; const o = AC.createOscillator(), g = AC.createGain(); o.type = t === "magie" || t === "soin" || t === "coffre" ? "triangle" : "square"; o.frequency.value = f; g.gain.setValueAtTime(.05, tt); g.gain.exponentialRampToValueAtTime(.001, tt + d); o.connect(g).connect(AC.destination); o.start(tt); o.stop(tt + d); tt += d; }
@@ -317,7 +320,7 @@ function fanfare(type) {
 let musiqueT = 0;
 function pisteVoulue() {
   if (!S || !map) return null;
-  if (enCombat) return C && C.fini ? null : (C && C.mob && C.mob.boss ? "boss" : "combat");
+  if (P.etat === "ko") return null; if (enCombatAction()) return mobs.some(m => m.s?.boss && m.aggro && m.hp > 0) ? "boss" : "combat";
   if (map.interieur) return /taverne|auberge/.test(map.id) ? "taverne" : map.id.startsWith("sanctuaire") ? "sanctuaire" : "maison";
   if (map.id === "bois") return villageIci() ? (nuit() > .6 ? "nuit" : "foret") : "foret"; if (map.id === "coeur" || map.id === "oublie") return "coeur";
   if (nuit() > .6) return "nuit";
@@ -895,9 +898,12 @@ function majPnj(dt) {
 
 // ---------------------------------------------------------------- BOUCLE
 let last = 0, horlogeT = 0;
+let boutonsT = 0;
 function boucle(t) {
-  const dt = Math.min(.05, (t - last) / 1000 || 0); last = t;
-  if (S && map && !enCombat && !uiOuverte && !transit) maj(dt);
+  let dt = Math.min(.05, (t - last) / 1000 || 0); last = t;
+  if (ralenti > 0) { ralenti -= dt; dt *= .35; }
+  if (S && map && !enCombat && !uiOuverte && !transit) { if (hitStop > 0) hitStop -= dt; else maj(dt); majTextes(dt); }
+  boutonsT -= dt; if (S && map && boutonsT <= 0) { boutonsT = .1; majBoutons(); }
   if (S && map && !enCombat) { majParticules(dt, t / 1000); if (fete && !uiOuverte) celebrer(); }
   if (S && map) dessiner(t / 1000);
   musiqueT -= dt; if (S && musiqueT <= 0 && M.out) { musiqueT = .5; musique(PREFS.musique ? pisteVoulue() : null); }
@@ -905,19 +911,11 @@ function boucle(t) {
   requestAnimationFrame(boucle);
 }
 function maj(dt) {
-  // déplacement joueur
+  // déplacement joueur (et combat)
   let ix = input.x, iy = input.y;
   if (keys.ArrowLeft || keys.KeyA || keys.KeyQ) ix = -1; if (keys.ArrowRight || keys.KeyD) ix = 1;
   if (keys.ArrowUp || keys.KeyW || keys.KeyZ) iy = -1; if (keys.ArrowDown || keys.KeyS) iy = 1;
-  const l = Math.hypot(ix, iy); P.moving = l > .15;
-  if (P.moving) {
-    if (l > 1) { ix /= l; iy /= l; }
-    const sp = 4.2; bouge(P, ix * sp * dt, iy * sp * dt);
-    P.dir = Math.abs(ix) > Math.abs(iy) ? (ix < 0 ? 1 : 2) : (iy < 0 ? 3 : 0); P.anim += dt * 10;
-    P.pas -= dt; if (P.pas <= 0) { P.pas = .22; const tt = map.g[Math.floor(P.y)]?.[Math.floor(P.x)];
-      if (tt === T.HAUTE) for (let i = 0; i < 3; i++) emettre("herbe", P.x + rnd(-.3, .3), P.y + .2, { vx: rnd(-.8, .8), vy: -rnd(.8, 1.6), vie: .5, rot: rnd(0, 6) });
-      else if (!map.interieur) emettre("poussiere", P.x + rnd(-.15, .15), P.y + .3, { vie: .45 }); }
-  }
+  majJoueurAction(dt, ix, iy); if (P.etat === "ko") { majMobs(dt); return; }
   if (P.invuln > 0) P.invuln -= dt;
   // portes des bâtiments (on entre en marchant dedans) + aide pour s'aligner
   for (const b of map.portes) {
@@ -942,32 +940,15 @@ function maj(dt) {
     transition(() => entrerCarte(ex.to, ex.sx, ex.sy)); return;
   }
   majPnj(dt); majBestioles(dt);
-  // monstres
-  for (const m of mobs) {
-    m.anim += dt * 4; if (m.alerte > 0) m.alerte -= dt; if (m.apparition > 0) { m.apparition -= dt; continue; }
-    if (m.stun > 0) { m.stun -= dt; continue; }
-    const d = Math.hypot(P.x - m.x, P.y - m.y);
-    if (m.boss) { if (d < 1.4 && P.invuln <= 0) { lancerCombat(m); return; } continue; }
-    const chasse = AGRESSIFS.has(m.type) && d < (m.rare ? 5.5 : 4.5) && P.invuln <= 0 && !dansVillage(map, Math.floor(P.x), Math.floor(P.y));
-    if (chasse && !m.chasse) { m.alerte = .9; son("alerte"); }
-    m.chasse = chasse; m.t -= dt;
-    if (chasse) { const sp = (D.mobs[m.type].vitesse >= 3 ? 3.1 : 2.5) * dt; m.vx = (P.x - m.x) / d; m.vy = (P.y - m.y) / d; bouge(m, m.vx * sp, m.vy * sp, .28); m.anim += dt * 4; }
-    else {
-      if (m.t <= 0) { m.t = rnd(1, 3); const a = rnd(0, 6.28), go = Math.random() < .6; m.vx = go ? Math.cos(a) : 0; m.vy = go ? Math.sin(a) : 0; if (Math.hypot(m.x - m.ox, m.y - m.oy) > 4) { const k = Math.hypot(m.ox - m.x, m.oy - m.y); m.vx = (m.ox - m.x) / k; m.vy = (m.oy - m.y) / k; } }
-      bouge(m, m.vx * 1.1 * dt, m.vy * 1.1 * dt, .28);
-    }
-    if (m.vx) m.face = m.vx < 0 ? -1 : 1;
-    if (d < .75 && P.invuln <= 0) { lancerCombat(m); return; }
-  }
+  // monstres et projectiles
+  majMobs(dt); majProjectiles(dt);
   // réapparition
-  if (map.region) { respawnT -= dt; if (respawnT <= 0) { respawnT = 14; if (mobs.filter(m => !m.boss).length < map.nbMobs) spawnMob(false);
+  if (map.region) { respawnT -= dt; if (respawnT <= 0) { respawnT = 14; if (mobs.filter(m => !m.boss && !m.garde).length < map.nbMobs) spawnMob(false);
     if (map.boss && bossEveille() && !mobs.some(m => m.boss)) { spawnBoss(); toast("👑 Le sol tremble... Le Roi Slime s'est réveillé au cœur de la forêt !"); son("alerte"); }
     if (map.krampus && krampusPret() && !mobs.some(m => m.boss)) { spawnKrampus(); toast("👹 Le Krampus des Glaces est apparu dans une clairière, à l'est du camp !"); son("alerte"); } } }
   // village : sac rangé, régénération lente (hôpital, auberge et potions pour aller plus vite)
   villageT -= dt; if (villageT <= 0) { villageT = .5; majVillage(false); }
   const vi = villageIci(); if (vi) { const R = D.config.regeneration[vi === "firstia" ? "firstia" : "village"], s = st(); regenT += dt; const pas = R.minutes * 60 / R.pourcent; if (regenT >= pas) { regenT -= pas; if (S.hp < s.hpMax || S.mp < s.mpMax) { S.hp = Math.min(s.hpMax, S.hp + Math.max(1, Math.round(s.hpMax / 100))); S.mp = Math.min(s.mpMax, S.mp + Math.max(1, Math.round(s.mpMax / 100))); majHUD(); } } } else regenT = 0;
-  // bouton A
-  $("abtn").classList.toggle("glow", !!cible());
 }
 
 let villageT = 0, regenT = 0;
@@ -1035,8 +1016,9 @@ let lumCv = null, lumCtx = null;
 function dessiner(time) {
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   ctx.fillStyle = map.interieur ? "#120c08" : "#0f1a12"; ctx.fillRect(0, 0, W, H);
-  const camX = clamp(P.x * TS - W / 2, 0, Math.max(0, map.w * TS - W)) - (map.w * TS < W ? (W - map.w * TS) / 2 : 0);
-  const camY = clamp(P.y * TS - H / 2, 0, Math.max(0, map.h * TS - H)) - (map.h * TS < H ? (H - map.h * TS) / 2 : 0);
+  let camX = clamp(P.x * TS - W / 2, 0, Math.max(0, map.w * TS - W)) - (map.w * TS < W ? (W - map.w * TS) / 2 : 0);
+  let camY = clamp(P.y * TS - H / 2, 0, Math.max(0, map.h * TS - H)) - (map.h * TS < H ? (H - map.h * TS) / 2 : 0);
+  if (secousse > 0) { camX += (Math.random() - .5) * secousse * TS * .5; camY += (Math.random() - .5) * secousse * TS * .5; }
   const x0 = Math.max(0, Math.floor(camX / TS)), y0 = Math.max(0, Math.floor(camY / TS)), x1 = Math.min(map.w - 1, Math.ceil((camX + W) / TS)), y1 = Math.min(map.h - 1, Math.ceil((camY + H) / TS));
   vue = { x0: camX / TS, y0: camY / TS, x1: (camX + W) / TS, y1: (camY + H) / TS };
   const n = map.interieur ? 0 : nuit();
@@ -1044,6 +1026,7 @@ function dessiner(time) {
   for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) { const t = map.g[y][x]; ctx.drawImage(tuile(t, varTuile(x, y, time) + (desert && (t === T.ROCHER || t === T.TABLEAU || t === T.FEU) ? 1000 : 0)), x * TS - camX, y * TS - camY, TS, TS); }
   // décors posés au sol (tapis, nénuphars)
   for (const d of map.deco) if (DECO[d.k].sol) dessinerDeco(d, d.x * TS - camX, d.y * TS - camY, time, n);
+  dessinerAlertes(camX, camY, time);
   // entités triées par profondeur
   const ents = [];
   for (const s of spots) ents.push({ y: s.y, f: () => dessinerSpot(s, s.x * TS - camX, s.y * TS - camY, time) });
@@ -1057,9 +1040,11 @@ function dessiner(time) {
   // herbes hautes devant les pieds
   const herbeDevant = (ex, ey) => { const tx = Math.floor(ex), ty = Math.floor(ey); if (map.g[ty]?.[tx] !== T.HAUTE) return; const sy = ey * TS - camY + 2 * TS / 32, by = (ty + 1) * TS - camY; if (by <= sy) return; ctx.save(); ctx.beginPath(); ctx.rect(tx * TS - camX, sy, TS, by - sy); ctx.clip(); ctx.drawImage(tuile(T.HAUTE, varTuile(tx, ty, time)), tx * TS - camX, ty * TS - camY, TS, TS); ctx.restore(); };
   herbeDevant(P.x, P.y); for (const m of mobs) if (!m.boss) herbeDevant(m.x, m.y);
+  dessinerProjectiles(camX, camY, time);
   dessinerParticules(camX, camY, time, false);
   eclairage(camX, camY, time, n);
   dessinerParticules(camX, camY, time, true);
+  dessinerTextes(camX, camY);
   // indications : sorties, portes
   ctx.font = `bold ${TS * .45}px system-ui`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
   for (const ex of map.exits) {
@@ -1330,7 +1315,15 @@ const LOOK_CLASSE = {
   pretre: { corps: "#e8dcb8", chapeau: "capuche", chapeauC: "#d8b54a", cheveux: "#d8a040" },
 };
 function dessinerJoueur(x, y, time) {
-  if (P.invuln > 0 && Math.floor(P.invuln * 10) % 2) return;
+  const u0 = TS / 32;
+  if (P.etat === "roulade") { const k = P.et / P.ed; ctx.save(); ctx.globalAlpha = .25; ctx.translate(x - P.rx * 10 * u0, y - P.ry * 6 * u0); ctx.scale(1, .9); dessinerJoueur2(0, 0, time); ctx.restore(); ctx.save(); ctx.translate(x, y - 7 * u0); ctx.rotate(k * Math.PI * 2 * (P.rx < 0 ? -1 : 1)); ctx.scale(1, .85); dessinerJoueur2(0, 7 * u0, time); ctx.restore(); return; }
+  if (P.etat === "ko") { ctx.save(); ctx.translate(x, y); ctx.rotate(Math.PI / 2 * Math.min(1, (P.et += .016) * 3)); dessinerJoueur2(0, 0, time); ctx.restore(); return; }
+  if (P.invuln > 0 && P.etat !== "touche" && Math.floor(P.invuln * 10) % 2) return;
+  if (P.etat === "touche") ctx.filter = "brightness(1.6) sepia(1) hue-rotate(-50deg) saturate(4)";
+  dessinerJoueur2(x, y, time); ctx.filter = "none";
+  dessinerEffetsJoueur(x, y, time);
+}
+function dessinerJoueur2(x, y, time) {
   const u = TS / 32, mv = P.moving ? Math.sin(P.anim) : 0, side = P.dir === 1 || P.dir === 2;
   const arme = () => { ctx.save(); ctx.translate(x + (P.dir === 1 ? -8.5 : 8.5) * u, y - 1 * u - Math.abs(mv) * u); ctx.rotate(side ? mv * .3 : 0);
     if (S.classe === "mage") { ctx.fillStyle = "#8b5e34"; ctx.fillRect(-1 * u, -13 * u, 2 * u, 18 * u); ctx.fillStyle = `rgba(123,224,255,${.35 + Math.sin(time * 4) * .15})`; ctx.beginPath(); ctx.arc(0, -15 * u, 5 * u, 0, 7); ctx.fill(); ctx.fillStyle = "#7be0ff"; ctx.beginPath(); ctx.arc(0, -15 * u, 2.8 * u, 0, 7); ctx.fill(); }
@@ -1432,7 +1425,12 @@ function dessinerBestiole(b, x, y, time) {
   ctx.restore();
 }
 function dessinerMob(m, x, y, time) {
-  const u = TS / 32, MD = D.mobs[m.type], b = Math.sin(m.anim * 2) * 2 * u; let sc = m.boss ? 2.2 : (m.type === "meute_loups" || m.type === "golem_glace" ? 1.25 : 1);
+  const u = TS / 32, MD = D.mobs[m.type], b = Math.sin(m.anim * 2) * 2 * u; let sc = m.boss ? 2.2 : (m.type === "meute_loups" || m.type === "golem_glace" ? 1.25 : 1) * (m.garde ? .8 : 1);
+  if (m.haut) { ctx.fillStyle = "#0004"; ctx.beginPath(); ctx.ellipse(x, y + 8 * u * sc, 10 * u * sc, 4 * u * sc, 0, 0, 7); ctx.fill(); y -= m.haut * TS; }
+  if (m.etat === "prep" && !m.atq?.nul) { x += Math.sin(time * 70) * 1.5 * u; sc *= 1 + Math.sin(time * 20) * .04; }
+  if (m.rage) { ctx.fillStyle = `rgba(255,60,30,${.18 + Math.sin(time * 8) * .08})`; ctx.beginPath(); ctx.arc(x, y - 4 * u * sc, 16 * u * sc, 0, 7); ctx.fill(); }
+  if (m.flash > 0) ctx.filter = "brightness(2.6)";
+  if (m.mort !== undefined) { ctx.globalAlpha = Math.max(0, m.mort / .5); sc *= 1 + (.5 - m.mort); }
   if (m.apparition > 0) { sc *= 1 - m.apparition / .6; ctx.globalAlpha = 1 - m.apparition / .6; }
   const oriente = ["vorpalin", "serpent", "loup", "meute_loups", "renne_enrage"].includes(m.type) ? (m.face || 1) : 1;
   ctx.save(); ctx.translate(x, y); ctx.scale(sc * oriente, sc);
@@ -1459,10 +1457,13 @@ function dessinerMob(m, x, y, time) {
     default: dessinerMobNoel(m, u, time, b); break;
     case "guepe": { const fl = Math.sin(time * 40) * 3 * u; ctx.fillStyle = "#ffffff99"; ctx.beginPath(); ctx.ellipse(-3 * u, -8 * u - b, 4 * u, 7 * u + fl, -.5, 0, 7); ctx.ellipse(3 * u, -8 * u - b, 4 * u, 7 * u - fl, .5, 0, 7); ctx.fill(); ctx.fillStyle = m.rare ? "#ff9a2a" : "#f5c518"; ctx.beginPath(); ctx.ellipse(0, -2 * u - b, 7 * u, 9 * u, 0, 0, 7); ctx.fill(); ctx.fillStyle = "#222"; ctx.fillRect(-7 * u, -3 * u - b, 14 * u, 2 * u); ctx.fillRect(-6 * u, 2 * u - b, 12 * u, 2 * u); ctx.beginPath(); ctx.moveTo(-2 * u, 7 * u - b); ctx.lineTo(0, 11 * u - b); ctx.lineTo(2 * u, 7 * u - b); ctx.fill(); yeux(3 * u, -7 * u - b, "#c00"); break; }
   }
-  ctx.restore(); ctx.globalAlpha = 1;
-  const col = MD.niveau > S.niv + 3 ? "#ff7b6b" : MD.niveau > S.niv ? "#ffd76a" : "#cfe8c8";
+  ctx.restore(); ctx.globalAlpha = 1; ctx.filter = "none";
+  if (m.mort !== undefined) return;
+  const niv = m.s ? m.s.niveau : MD.niveau, col = niv > S.niv + 3 ? "#ff7b6b" : niv > S.niv ? "#ffd76a" : "#cfe8c8";
   if (m.alerte > 0) bulle(x, y - (m.boss ? 56 : 30) * u - (.9 - m.alerte) * 8 * u, "❗", "#ff6b5b");
-  else if (Math.hypot(m.x - P.x, m.y - P.y) < 6) bulle(x, y - (m.boss ? 56 : 26) * u, (m.boss ? "👑 " : m.rare ? "✨" : "") + "Nv " + MD.niveau, col);
+  else if (m.etat === "prep" && !m.atq?.nul) bulle(x, y - (m.boss ? 56 : 30) * u, "⚠️", "#ff6b5b");
+  else if (!m.garde && !m.aggro && Math.hypot(m.x - P.x, m.y - P.y) < 6) bulle(x, y - (m.boss ? 56 : 26) * u, (m.boss ? "👑 " : m.rare ? "✨" : "") + "Nv " + niv, col);
+  if (m.s) dessinerBarreMob(m, x, y);
 }
 function dessinerParticules(camX, camY, time, lumineux) {
   const u = TS / 32;
@@ -1650,7 +1651,7 @@ function cueillir(s) {
   spots.splice(spots.indexOf(s), 1); const R = D.regions[map.region];
   if (s.kind === "riviere") {
     const RV = R.riviere || {};
-    if (chance(RV.embuscade_serpent || 0)) { toast("🐍 Un serpent jaillit de l'eau !"); const m = { type: RV.embuscade_mob || "serpent", rare: false, x: P.x, y: P.y }; setTimeout(() => lancerCombat(m), 300); }
+    if (chance(RV.embuscade_serpent || 0)) { toast("🐍 Un serpent jaillit de l'eau !"); const sm = { type: RV.embuscade_mob || "serpent", rare: false, x: P.x + .9, y: P.y + .2, ox: P.x, oy: P.y, vx: 0, vy: 0, t: 0, anim: 0, face: 1, alerte: 0, apparition: .3 }; mobs.push(sm); initMob(sm); provoquer(sm); }
     else { const k = pickW(RV.pierres || { rien: 1 }); if (k === "rien") toast("💧 Rien que des cailloux..."); else { const n = chance(RV.chance_double || 0) ? 2 : 1; const g = ramasser(k, n); son("pick"); if (g) toast(`${O(k).emoji} Tu trouves : ${O(k).nom}${g > 1 ? " ×" + g : ""} !`); } }
     setTimeout(() => map && map.riviere && spawnSpot("riviere"), 40000);
   } else {
@@ -1869,6 +1870,7 @@ function ouvrirVoyage() {
 // ----- Utiliser un objet hors combat
 function utiliserObjet(cle) {
   const { id } = decoder(cle), o = O(id); if (!qte(cle)) return;
+  if (o.type === "consommable" && enCombatAction()) return toast("⚔️ En plein combat ! Utilise le bouton 🧪 (et ⇄ pour changer d'objet).");
   if (o.type === "equipement") return equiper(cle);
   if (o.type === "outil") return ouvrirVoyage();
   if (o.type === "bourse") { const n = rint(o.or[0], o.or[1]); takeItems({ [cle]: 1 }); S.or += n; son("coin"); toast(`👛 +${n} or`); }
@@ -1945,7 +1947,7 @@ function ouvrirMenu(onglet = "profil") {
       + ligne("🔉 Volume de la musique", Math.round(PREFS.volMus * 100) + " %", `<button class="btn" data-o="vm-">−</button><button class="btn" data-o="vm+">+</button>`)
       + ligne("🔊 Bruitages", "", `<button class="btn ${PREFS.sons ? "g" : ""}" data-o="sfx">${PREFS.sons ? "Activés" : "Coupés"}</button>`)
       + `<br><button class="btn g" data-o="save" style="width:100%">💾 Sauvegarder</button><br><br><button class="btn r" data-o="reset" style="width:100%">🗑️ Effacer la partie</button>
-      <p class="muted">Joystick (glisser à gauche) ou flèches/ZQSD, bouton A ou Espace pour parler / cueillir, ☰ ou Échap pour ce menu.<br><br>Version 2.0 : toutes les données (monstres, objets, quêtes, habitants, recettes) viennent du bot givbot. Ce qui n'existe qu'à plusieurs (classement, dons entre joueurs, groupes) n'est pas dans le jeu solo.</p>`;
+      <p class="muted">Joystick (glisser à gauche) ou flèches/ZQSD pour bouger. ⚔️ (Espace ou J) : frapper, et parler près d'un habitant. Garde appuyé avec une arme lourde ou un arc pour charger. 🌀 (Maj ou K) : roulade. Compétences : boutons ronds (1 à 4). 🧪 (R) : utiliser l'objet, ⇄ (F) : changer d'objet. ☰ ou Échap : ce menu.<br><br>Version 2.0 : toutes les données (monstres, objets, quêtes, habitants, recettes) viennent du bot givbot. Ce qui n'existe qu'à plusieurs (classement, dons entre joueurs, groupes) n'est pas dans le jeu solo.</p>`;
   }
   ouvrirPanel("☰ Menu", h, tabs);
   bind("button[data-st]", d => { if (!S.pts) return; S.base[d.st]++; S.pts--; limiterVie(); sauver(true); ouvrirMenu("profil"); });
@@ -1963,196 +1965,503 @@ function ouvrirMenu(onglet = "profil") {
     if (d.o === "save") sauver(); else dire("⚠️ Effacer", "Effacer définitivement ta partie ?", [["Oui, effacer", () => { try { localStorage.removeItem(SAVE_KEY); } catch (e) { } location.reload(); }], ["Annuler", null]]);
   });
 }
-// ---------------------------------------------------------------- COMBAT (même moteur que le bot : rpg/combat.js)
-let C = null;
+// ---------------------------------------------------------------- COMBAT EN TEMPS RÉEL (calculs du bot, action à la Monster Hunter)
 const IMGS_MOBS = new Set(["slime", "vorpalin", "champignon", "serpent", "gobelin", "loup", "meute_loups", "arbre_vivant", "guepe", "roi_slime", "empereur_slime"]);
 const reductionDef = v => Math.min(D.config.reduction_max, v * D.config.reduction_par_def) / 100;
+const TOUR = 3; // 1 tour du bot = 3 secondes ici
+const BOSS_HP = 3; // les boss ont 3 fois plus de HP qu'au tour par tour (combats plus longs, comme dans Monster Hunter)
 function creerMob(id, rare) {
   const b = D.mobs[id], r = rare && b.rare ? b.rare : {};
   const m = { id, nom: r.nom || b.nom, emoji: r.emoji || b.emoji || "👾", rare: !!(rare && b.rare) || !!b.est_rare, boss: !!b.boss, noel: !!b.noel, niveau: b.niveau,
     hpMax: r.hp || b.hp, atk: r.atk || b.atk, def: b.def || 0, res: b.res || 0, vitesse: b.vitesse || 2, modificateurs: b.modificateurs || {}, immunites: b.immunites || [],
     attaque: b.attaque || { nom: "Attaque" }, competences: JSON.parse(JSON.stringify(r.competences || b.competences || [])), xp: r.xp || b.xp, or: r.or || b.or, loot: r.loot || b.loot || [],
     groupe: r.groupe || b.groupe || null, chef: b.chef || null, description: r.description || b.description };
-  m.hp = m.hpMax; for (const c of m.competences) { c.recharge_restante = 0; c.utilise = false; c.seuils_faits = []; }
+  if (m.boss) m.hpMax *= BOSS_HP;
+  for (const c of m.competences) { c.cdT = 0; c.utilise = false; c.seuils_faits = []; c.tT = (c.tous_les || 0) * TOUR; }
   return m;
 }
-// File des messages : affichés un par un avec leurs effets
-let fileLog = [];
-const L = (t, cls = "", fx = null) => fileLog.push({ t, cls, fx });
-function viderLog(fin) {
-  const e = fileLog.shift(); if (!e) { majCombat(); if (fin) fin(); return; }
-  log(e.t, e.cls); if (e.fx) jouerFx(e.fx); majCombat();
-  setTimeout(() => viderLog(fin), e.fx ? 330 : 160);
-}
-function jouerFx(f) {
-  if (f.k === "mob") { fxCoup(f.fx || "slash", f.crit); const bg = $("cbg"); bg.classList.remove("flash", "punch"); void bg.offsetWidth; bg.classList.add("flash", "punch"); popDmg((f.crit ? "💥" : "") + f.d, f.crit ? "#ffd76a" : f.col || "#fff"); son(f.crit ? "crit" : "hit"); }
-  else if (f.k === "joueur") { son("hurt"); fxEl("hurtfx", "", $("combat")); fxEl("dmgp", "-" + f.d, $("cplayer"), { "--dx": rnd(-60, 60).toFixed(0) + "px" }); $("combat").classList.add("shake"); setTimeout(() => $("combat").classList.remove("shake"), 300); }
-  else if (f.k === "soin") { son("soin"); fxSoin(f.sym || "✚", f.col || "#8fe39a"); }
-  else if (f.k === "magie") son("magie");
-  else if (f.k === "burst") fxCoup(f.sym, false);
-}
-function lancerCombat(ent) {
-  if (enCombat) return;
-  const mob = creerMob(ent.type, ent.rare), s = st();
-  C = { ent, mob, gardes: [], tour: 1, poisonJoueur: null, poisonMob: null, saignementMob: null, brulureMob: null, antidote: false, etourdi: false, malusAtkMob: null, regenJoueur: null,
-    buffJoueur: null, buffMob: null, malusDefMob: null, defend: false, recharges: {}, charge: 0, choc: 0, lock: true, fini: false };
-  enCombat = true; son("hurt"); fileLog = [];
-  $("combat").classList.remove("hidden", "cin"); void $("combat").offsetWidth; $("combat").classList.add("cin"); $("abtn").classList.add("hidden"); $("hud").classList.add("hidden");
-  const bg = $("cbg"); bg.className = ""; bg.textContent = "";
-  if (IMGS_MOBS.has(mob.id)) bg.style.backgroundImage = `url(img/mob_${mob.id}${mob.rare && mob.id !== "empereur_slime" && mob.id !== "roi_slime" ? "_rare" : ""}.jpg)`;
-  else { bg.style.backgroundImage = mob.noel ? "radial-gradient(circle at 50% 45%,#bfe0ff 0,#4a7ab0 45%,#13233a 100%)" : "radial-gradient(circle at 50% 45%,#5a7a4a 0,#203018 70%)"; bg.innerHTML = `<div class="cemoji">${mob.emoji}</div>`; }
-  $("joy").style.display = "none"; input.x = input.y = 0;
-  $("cmn").textContent = `${mob.boss ? "👑 " : mob.rare ? "✨ " : ""}${mob.emoji} ${mob.nom}`; $("cml").textContent = "Nv " + mob.niveau;
-  $("clog").innerHTML = "";
-  L(`${mob.emoji} ${mob.nom}${mob.rare ? " ✨ (version rare !)" : ""} apparaît ! (Niv. ${mob.niveau})`, "sys");
-  if (mob.boss) L(mob.description || "Le sol tremble...", "bad");
-  if (mob.groupe) { const g = mob.groupe, n = rint(g.min || 1, g.max || g.min || 1); for (let i = 0; i < n; i++) C.gardes.push({ nom: g.nom, hp: g.hp, hpMax: g.hp, atk: g.atk }); L(`⚠️ Ils sont ${n + 1} : ${mob.chef || mob.nom} et ${n} × ${g.nom}. Il faut tous les vaincre !`, "bad"); }
-  const dm = mob.niveau - S.niv; if (dm >= 5 && !mob.boss) L(`⚠️ Ce monstre a ${dm} niveaux de plus que toi. Sois prudent !`, "bad");
-  majCombat(); $("cact").innerHTML = ""; $("csub").innerHTML = "";
-  if (mob.vitesse > s.initiative) { L(`💨 ${mob.nom} est plus rapide et attaque en premier !`, "bad"); tourMob(); finDeTourJoueur(); }
-  viderLog(() => { if (S.hp <= 0) return finCombat("ko"); C.lock = false; menuCombat(); });
-}
-function log(t, cls = "") { const p = document.createElement("p"); p.textContent = t; if (cls) p.className = cls; const l = $("clog"); l.appendChild(p); while (l.children.length > 60) l.firstChild.remove(); l.scrollTop = l.scrollHeight; }
-function popDmg(t, col = "#fff") { const d = document.createElement("div"); d.className = "dmg"; d.textContent = t; d.style.color = col; d.style.setProperty("--dx", rnd(-50, 50).toFixed(0) + "px"); $("cimg").appendChild(d); setTimeout(() => d.remove(), 900); }
-function majCombat() {
-  if (!C) return; const s = st(), m = C.mob;
-  $("cmhp").style.width = $("cmhpu").style.width = (100 * Math.max(0, m.hp) / m.hpMax) + "%"; $("cmhpt").textContent = `${Math.max(0, m.hp)}/${m.hpMax}`;
-  $("cphp").style.width = $("cphpu").style.width = (100 * Math.max(0, S.hp) / s.hpMax) + "%"; $("cphpt").textContent = `${S.nom} · ${Math.max(0, S.hp)}/${s.hpMax} HP`;
-  $("cpmp").style.width = (100 * S.mp / s.mpMax) + "%"; $("cpmpt").textContent = `${S.mp}/${s.mpMax} MP`;
-  const fm = []; if (C.gardes.length) fm.push(`👥 ${C.gardes.map(g => `${g.nom} ${Math.max(0, g.hp)}/${g.hpMax}`).join(" · ")}`);
-  if (C.poisonMob) fm.push("☠️" + C.poisonMob.tours); if (C.saignementMob) fm.push("🩸" + C.saignementMob.tours); if (C.brulureMob) fm.push("🔥" + C.brulureMob.tours);
-  if (C.etourdi) fm.push("💫"); if (C.buffMob) fm.push("😡" + C.buffMob.tours); if (C.malusAtkMob) fm.push("⬇️ATK" + C.malusAtkMob.tours);
-  const chocS = s.passif.choc; if (chocS && C.choc) fm.push(`🔨 ${C.choc}/${m.boss ? chocS.seuil_boss : chocS.seuil}`);
-  $("cfx").textContent = fm.join("  ");
-  const fp = [], tr = tranchantInfo(); if (tr) fp.push(`${tr.couleur.emoji} ${tr.reste}/${tr.total}`);
-  if (C.poisonJoueur) fp.push("☠️" + C.poisonJoueur.tours); if (C.regenJoueur) fp.push("💚" + C.regenJoueur.tours); if (C.buffJoueur) fp.push("⚔️↑" + C.buffJoueur.tours);
-  if (C.defend) fp.push("🛡️"); if (C.charge) fp.push("⚡×" + C.charge); if (C.antidote) fp.push("💚antidote"); if (S.fleches && st().passif.fleches) fp.push(`🏹${S.fleches.nombre}`); if (S.huile) fp.push(`☠️huile ${S.huile.combats}`);
-  $("cpfx").textContent = fp.join("  ");
-}
-function menuCombat() {
-  const a = $("cact"); a.innerHTML = ""; $("csub").innerHTML = "";
-  const B = (lab, cls, fn, dis) => { const b = document.createElement("button"); b.className = "btn " + cls; b.textContent = lab; b.disabled = !!dis; b.onclick = fn; a.appendChild(b); };
-  B("⚔️ Attaque", "r", () => action("attaque"));
-  B("✨ Spéciales", "b", sousMenuSpeciales);
-  B("🎒 Objets", "g", sousMenuObjets);
-  B("🛡️ Défendre", "", () => action("defendre"));
-  B("🏃 Fuir", "", () => action("fuir"), C.mob.boss);
-  if (C.gardes.length && C.mob.hp > 0) B("🎯 Viser " + C.gardes[0].nom.split(" ")[0], "r", () => action("gardes"));
-  if (tranchantInfo()) B("🪨 Aiguiser", "", () => action("aiguiser"), (S.tranchantUse || 0) === 0);
-}
-function sousMenuSpeciales() {
-  const sub = $("csub"); sub.innerHTML = "";
-  for (const c of actionsSpeciales()) { const r = C.recharges[c.id] || 0, b = document.createElement("button"); b.className = "btn b";
-    b.innerHTML = `<span>${c.nom}${c.sort ? " 📖" : ""}<small style="display:block;opacity:.7;font-size:11px">${c.description || ""}</small></span><span>${r ? "⏳" + r : c.mp + " MP"}</span>`; b.disabled = r > 0 || S.mp < c.mp; b.onclick = () => action("competence", c.id); sub.appendChild(b); }
-  if (!sub.children.length) sub.innerHTML = `<p class="muted">Aucune compétence. Les compétences viennent de ton arme (et de ton grimoire pour le Mage). Choisis ta classe au niveau 10 et fabrique une arme à la forge.</p>`;
-}
-function sousMenuObjets() {
-  const sub = $("csub"); sub.innerHTML = ""; const ids = Object.keys(S.inv).filter(k => O(k).type === "consommable" && S.inv[k] > 0);
-  for (const id of ids) { const o = O(id), b = document.createElement("button"); b.className = "btn g"; b.innerHTML = `<span>${o.emoji} ${o.nom}</span><span>×${S.inv[id]}</span>`; b.onclick = () => action("objet", id); sub.appendChild(b); }
-  if (!ids.length) sub.innerHTML = `<p class="muted">Aucun objet utilisable.</p>`;
-}
-function fxCoup(k, crit) {
-  const c = $("cimg");
-  if (k === "slash") fxEl("slash" + (crit ? " big" : ""), "", c, { "--r": rnd(-40, 40).toFixed(0) + "deg" });
-  else if (k === "fleche") fxEl("fleche", "", c, { "--y": rnd(-30, 30).toFixed(0) + "px" });
-  else for (let i = 0; i < 9; i++) fxEl("burst", k, c, { "--dx": rnd(-130, 130).toFixed(0) + "px", "--dy": rnd(-100, 70).toFixed(0) + "px", "--d": i * 30 + "ms" });
-  if (crit) fxEl("critfx", "CRITIQUE !", c);
-}
-function fxEl(cls, txt, parent, vars) { const d = document.createElement("div"); d.className = cls; if (txt) d.textContent = txt; if (vars) for (const k in vars) d.style.setProperty(k, vars[k]); parent.appendChild(d); setTimeout(() => d.remove(), 1200); return d; }
-function fxSoin(sym = "✚", col = "#8fe39a") { for (let i = 0; i < 8; i++) fxEl("healfx", sym, $("cplayer"), { "--dx": rnd(-150, 150).toFixed(0) + "px", "--d": i * 60 + "ms", "--c": col }); }
-const FX_ELEM = { eau: "💧", feu: "🔥", foret: "🍃", air: "🌪️", glace: "❄️" };
+// Styles d'armes : portée (cases), angle du coup (radians), combo (multiplicateurs), durée d'un coup, temps de récupération
+const STYLES = {
+  aucun: { portee: 1.2, angle: 1.9, combo: [1, 1.2], duree: .36, recup: .12 },
+  epee_bouclier: { portee: 1.3, angle: 2, combo: [.9, .9, 1.3], duree: .28, recup: .08, bouclier: true },
+  grande_epee: { portee: 1.8, angle: 2.6, combo: [1.3, 1.6], duree: .52, recup: .2, charge: true, lourd: true },
+  marteau: { portee: 1.45, angle: 2.3, combo: [1.2, 1.5], duree: .46, recup: .18, charge: true, lourd: true },
+  doubles_lames: { portee: 1.1, angle: 1.8, combo: [.5, .5, .55, .8], duree: .17, recup: .05 },
+  dague: { portee: 1.05, angle: 1.6, combo: [.7, .75, 1.15], duree: .2, recup: .06, dos: true },
+  masse: { portee: 1.3, angle: 2, combo: [1, 1.1, 1.35], duree: .34, recup: .1 },
+  arc: { tir: "fleche", vitesse: 15, portee: 8, combo: [1], duree: .36, recup: .1, charge: true },
+  arbalete: { tir: "carreau", vitesse: 19, portee: 9, combo: [1.35], duree: .6, recup: .12 },
+  baton: { tir: "orbe", vitesse: 9, portee: 7, combo: [1, 1, 1.3], duree: .4, recup: .1, magique: true },
+  orbe: { tir: "orbe", vitesse: 11, portee: 7, combo: [.8, .8], duree: .3, recup: .08, magique: true },
+};
+// Façon d'attaquer de chaque monstre
+const PAT = {
+  slime: { k: "saut", portee: 2.4, rayon: .9, prep: .6, act: .45, recup: .8, cd: [1.4, 2.2], vit: 1.3 },
+  vorpalin: { k: "ruee", portee: 2.8, prep: .42, act: .28, recup: .6, cd: [1, 1.8], vit: 2.6 },
+  champignon: { k: "zone", rayon: 1.5, prep: .8, recup: .9, cd: [1.8, 2.6], vit: 1 },
+  serpent: { k: "ruee", portee: 2.2, prep: .45, act: .22, recup: .7, cd: [1.2, 2], vit: 2 },
+  gobelin: { k: "coup", portee: 1.4, angle: 1.9, prep: .45, recup: .6, cd: [1, 1.7], vit: 2.2 },
+  loup: { k: "ruee", portee: 3.4, prep: .42, act: .3, recup: .65, cd: [1, 1.8], vit: 3 },
+  meute_loups: { k: "ruee", portee: 3.4, prep: .42, act: .3, recup: .65, cd: [1, 1.8], vit: 3 },
+  arbre_vivant: { k: "zone", rayon: 2.1, prep: 1, recup: 1.1, cd: [2, 3], vit: 1.1 },
+  guepe: { k: "ruee", portee: 3, prep: .36, act: .25, recup: .55, cd: [.9, 1.5], vit: 3.2, vole: true },
+  roi_slime: { k: "saut", portee: 6, rayon: 2.4, prep: 1, act: .7, recup: 1.1, cd: [1.6, 2.6], vit: 1.4 },
+  empereur_slime: { k: "saut", portee: 7, rayon: 2.6, prep: .85, act: .6, recup: 1, cd: [1.4, 2.2], vit: 1.6 },
+  bonhomme_neige: { k: "tir", portee: 6, prep: .7, recup: .7, cd: [1.6, 2.4], vit: 1.2, distance: 3.5 },
+  lutin_voleur: { k: "ruee", portee: 2.4, prep: .36, act: .22, recup: .5, cd: [.9, 1.4], vit: 3.2 },
+  renne_enrage: { k: "ruee", portee: 5, prep: .6, act: .45, recup: .9, cd: [1.6, 2.4], vit: 2.6 },
+  golem_glace: { k: "zone", rayon: 2.3, prep: 1, recup: 1.2, cd: [2, 3], vit: 1 },
+  krampus: { k: "mix", portee: 2.4, angle: 2.6, rayon: 2.6, prep: .75, act: .4, recup: .9, cd: [1.3, 2], vit: 2.2 },
+  krampus_dore: { k: "mix", portee: 2.6, angle: 2.8, rayon: 2.8, prep: .65, act: .35, recup: .8, cd: [1.1, 1.8], vit: 2.5 },
+};
+const LOOK_GARDE = t => t === "meute_loups" ? "loup" : /slime/.test(t) ? "slime" : /krampus/.test(t) ? "lutin_voleur" : t;
+let projs = [], textes = [], hitStop = 0, secousse = 0, ralenti = 0, SCc = null, SCt = 0;
+function sc() { if (!SCc || SCt <= 0) { SCc = st(); SCt = .25; } return SCc; }
+const styleArme = () => STYLES[sc().armeType] || STYLES.aucun;
+Object.assign(P, { ang: Math.PI / 2, etat: "libre", et: 0, ed: 0, combo: 0, comboT: 0, buf: 0, endu: 100, enduT: 0, charge: 0, btn: false, btnT: 0, kx: 0, ky: 0, frappe: false, recharges: {}, poison: null, regen: null, buff: null, antidote: 0, mpPart: 0, chargeBonus: 0, objSel: 0, rx: 0, ry: 0, effet: null });
+const radMob = m => (m.boss ? .9 : m.type === "arbre_vivant" || m.type === "golem_glace" || m.type === "meute_loups" ? .5 : .38) * (m.garde ? .85 : 1);
+const angDiff = (a, b) => { let d = a - b; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; return Math.abs(d); };
+const dirDeAng = a => { const c = Math.cos(a), s = Math.sin(a); return Math.abs(c) > Math.abs(s) ? (c < 0 ? 1 : 2) : (s < 0 ? 3 : 0); };
+function texte(x, y, t, col = "#fff", gros = false) { textes.push({ x: x + rnd(-.2, .2), y, t, col, gros, vie: gros ? 1.1 : .8, a: 0 }); }
+function secouer(f) { secousse = Math.max(secousse, f); }
+function enCombatAction() { return mobs.some(m => m.aggro && m.hp > 0 && Math.hypot(m.x - P.x, m.y - P.y) < 11); }
 
-// ----- Calculs
-function degatsSurMob(base, type, o = {}) {
-  const m = C.mob, mag = type === "magie" || o.magique;
-  let def = mag ? m.res : Math.max(0, m.def - (C.malusDefMob?.valeur || 0));
-  if (o.ignoreDef) def = Math.floor(def * (1 - Math.min(100, o.ignoreDef) / 100));
-  let d = base * (1 - reductionDef(def));
-  const mod = (m.modificateurs[type] || 0) + (mag && type !== "magie" ? (m.modificateurs.magie || 0) : 0) + (o.element ? (m.modificateurs[o.element] || 0) : 0);
-  d *= 1 + mod / 100; return Math.max(1, Math.round(d));
+// ----- Monstres : initialisation (stats du bot)
+function initMob(m) {
+  if (m.garde) { const g = m.garde; m.s = { id: m.type, nom: g.nom, emoji: "👾", hpMax: g.hp, atk: g.atk, def: Math.floor((g.def || 0)), res: 0, vitesse: 2, modificateurs: {}, immunites: [], attaque: { nom: "Attaque" }, competences: [], xp: 0, or: [0, 0], loot: [], niveau: g.niveau || 1 }; }
+  else m.s = creerMob(m.type, m.rare);
+  m.hp = m.s.hpMax; m.etat = "erre"; m.et = 0; m.cd = rnd(.6, 1.4); m.aggro = false; m.stun = 0; m.flash = 0; m.kx = m.ky = 0; m.choc = 0; m.st = {}; m.buff = null; m.malus = null; m.rage = false; m.ang = 0; m.r = radMob(m);
+  m.pat = PAT[m.garde ? LOOK_GARDE(m.chefType) : m.type] || PAT.gobelin;
+  if (m.s.groupe && !m.garde) { const g = m.s.groupe, n = rint(g.min || 1, g.max || g.min || 1); for (let i = 0; i < n; i++) ajouterGarde(m, { nom: g.nom, hp: g.hp, atk: g.atk, def: Math.floor(m.s.def / 2), niveau: m.s.niveau }); }
 }
-function degatsSurJoueur(base, s) { let d = base * (1 - reductionDef(s.def)); if (C.defend) d *= 1 - D.config.defendre.reduction / 100; return Math.max(1, Math.round(d)); }
-function etourdir(pct, force) {
-  if (!chance(pct)) return;
-  if (!force && (C.mob.boss || C.mob.immunites.includes("etourdissement"))) return L(`🛡️ ${C.mob.nom} résiste à l'étourdissement.`, "sys");
-  C.etourdi = true; L(`💫 ${C.mob.nom} est étourdi : il perd son prochain tour !`, "good");
+function ajouterGarde(chef, g, pres) {
+  let x = chef.x + rnd(-1.2, 1.2), y = chef.y + rnd(-1.2, 1.2);
+  if (solide(map, Math.floor(x), Math.floor(y))) { x = chef.x; y = chef.y; }
+  const t = LOOK_GARDE(chef.type), m = { type: t, chefType: chef.type, garde: g, chef, x, y, ox: chef.ox, oy: chef.oy, vx: 0, vy: 0, t: 0, anim: rnd(0, 6), face: 1, alerte: 0, apparition: pres ? .6 : 0 };
+  initMob(m); m.pat = PAT[t] || PAT.gobelin; if (chef.aggro) m.aggro = true; mobs.push(m); return m;
 }
-function poisonMob(deg, duree, src) {
-  if (C.mob.immunites.includes("poison")) return L(`🛡️ ${C.mob.nom} est immunisé contre le poison.`, "sys");
-  C.poisonMob = { degats: deg, tours: duree }; L(`☠️ ${C.mob.nom} est empoisonné${src ? ` (${src})` : ""} : ${deg} dégâts/tour pendant ${duree} tours.`, "good");
+function provoquer(m) {
+  if (!m.aggro) { m.aggro = true; m.alerte = .8; if (m.etat === "erre") { m.etat = "poursuit"; m.cd = Math.min(m.cd, .6); } }
+  for (const o of mobs) if (o !== m && !o.aggro && (o.chef === m || m.chef === o || (m.chef && o.chef === m.chef))) { o.aggro = true; o.etat = "poursuit"; }
 }
-function effetMob(type, deg, duree, src) {
-  if (type === "poison") return poisonMob(deg, duree, src);
-  C[type === "saignement" ? "saignementMob" : "brulureMob"] = { degats: deg, tours: duree };
-  L(`${type === "saignement" ? "🩸" : "🔥"} ${C.mob.nom} ${type === "saignement" ? "saigne" : "brûle"}${src ? ` (${src})` : ""} : ${deg} dégâts/tour pendant ${duree} tours.`, "good");
+
+// ----- Joueur : attaques, roulade, objets
+function attaquePresse() {
+  if (!S || uiOuverte || transit || P.etat === "ko") return; initAudio();
+  const c = cible(); if (c && !enCombatAction()) { interagir(); return; }
+  if (P.btn) return; P.btn = true; P.btnT = 0; P.buf = styleArme().charge && P.etat === "libre" ? 0 : .3;
 }
-// Attaque du joueur (un coup). Retourne les dégâts infligés.
-function attaqueJoueur(s, o = {}) {
-  const m = C.mob; let cibleGarde = o.cibleGarde;
-  if (m.hp <= 0 && C.gardes.length) cibleGarde = true; if (!C.gardes.length) cibleGarde = false;
-  let magique = o.magique; if (!o.nomAttaque && s.attaqueMagique) magique = true;
-  const fxk = o.fx || (magique ? "✨" : /arc|arbalete/.test(s.armeType || "") ? "fleche" : "slash");
-  if (!chance(D.config.toucher_joueur)) { L("💨 Tu rates ton attaque !", "sys"); return 0; }
-  const arme = S.equip.arme && O(S.equip.arme.id), nomArme = o.nomAttaque || (arme ? `${arme.emoji} ${arme.nom}` : "tes poings");
-  let base = (magique ? s.matk : s.atk) * (o.multiplicateur || 1);
-  if (C.buffJoueur) base *= 1 + C.buffJoueur.pct / 100;
-  if (!magique && C.charge) { base *= C.charge; L(`⚡ Coup chargé ×${C.charge} !`, "good"); C.charge = 0; }
-  const tr = !magique ? tranchantInfo() : null; if (tr) { base *= tr.mult; S.tranchantUse = (S.tranchantUse || 0) + 1; const apres = tranchantInfo(); if (apres && apres.couleur.id !== tr.couleur.id) L(`${apres.couleur.emoji} Ton arme s'émousse : tranchant ${apres.couleur.nom} (dégâts ×${apres.mult}). Pense à l'aiguiser !`, "bad"); }
+function attaqueRelache() {
+  if (!P.btn) return; P.btn = false;
+  if (P.etat === "charge") { const niv = P.charge >= 1.1 ? 2 : P.charge >= .55 ? 1 : 0; lancerAttaque(niv); }
+  else if (styleArme().charge && P.btnT <= .22) P.buf = .3;
+}
+function cibleAuto(portee) {
+  let best = null, bs = 1e9;
+  for (const m of mobs) { if (m.hp <= 0 || m.apparition > 0) continue; const d = Math.hypot(m.x - P.x, m.y - P.y) - m.r; if (d > portee) continue; const a = Math.atan2(m.y - P.y, m.x - P.x), sc2 = d + angDiff(a, P.ang) * 1.2 - (m.aggro ? .5 : 0); if (sc2 < bs) { bs = sc2; best = m; } }
+  return best;
+}
+function viser(portee) { const m = cibleAuto(portee); if (m) { P.ang = Math.atan2(m.y - P.y, m.x - P.x); P.dir = dirDeAng(P.ang); } return m; }
+function lancerAttaque(niveauCharge = -1) {
+  const stl = styleArme();
+  if (niveauCharge < 0) P.combo = P.comboT > 0 ? (P.combo + 1) % stl.combo.length : 0; else P.combo = stl.combo.length - 1;
+  P.etat = "attaque"; P.et = 0; P.ed = stl.duree * (niveauCharge >= 0 ? 1.15 : 1); P.frappe = false; P.buf = 0; P.charge = 0;
+  P.mult = stl.combo[P.combo] * (niveauCharge >= 0 ? [1.2, 1.7, 2.4][niveauCharge] : 1); P.niveauCharge = niveauCharge;
+  viser(stl.tir ? stl.portee : stl.portee + 1.6);
+  if (!stl.tir) son("swing");
+}
+function frappeJoueur() {
+  const stl = styleArme(), s = sc();
+  if (stl.tir) {
+    const fl = s.passif.fleches && S.fleches ? S.fleches.type : null, mag = !!stl.magique || s.attaqueMagique;
+    tirer({ de: "p", k: stl.tir, x: P.x + Math.cos(P.ang) * .4, y: P.y - .35 + Math.sin(P.ang) * .4, ang: P.ang, v: stl.vitesse, portee: stl.portee, mult: P.mult, o: { magique: mag, fleche: !!fl, perce: P.niveauCharge >= 2 } });
+    if (P.niveauCharge >= 1 && stl.tir === "fleche") for (const da of [-.14, .14]) tirer({ de: "p", k: "fleche", x: P.x, y: P.y - .35, ang: P.ang + da, v: stl.vitesse, portee: stl.portee, mult: P.mult * .5, o: {} });
+    son(mag ? "magie" : "tir"); return;
+  }
+  let touche = 0;
+  for (const m of [...mobs]) {
+    if (m.hp <= 0 || m.apparition > 0) continue; const dx = m.x - P.x, dy = m.y - (P.y - .1), d = Math.hypot(dx, dy);
+    if (d - m.r > stl.portee || (d > .5 && angDiff(Math.atan2(dy, dx), P.ang) > stl.angle / 2 + .25)) continue;
+    let o = {}; if (stl.dos && m.etat !== "poursuit" && angDiff(Math.atan2(-dy, -dx), m.ang) < 1.2) o.critBonus = 30;
+    frapperMob(m, P.mult, o); touche++;
+  }
+  for (let i = 0; i < 6; i++) { const a = P.ang + rnd(-stl.angle / 2, stl.angle / 2); emettre("poussiere", P.x + Math.cos(a) * stl.portee * .8, P.y + Math.sin(a) * stl.portee * .8, { vie: .3 }); }
+  if (stl.lourd && P.niveauCharge >= 1) { secouer(.25); son("boum"); }
+}
+function roulade() {
+  if (!S || uiOuverte || transit) return; initAudio();
+  if (P.etat === "ko" || P.etat === "roulade" || (P.etat === "touche" && P.et < .15)) return;
+  if (P.endu < 25) { texte(P.x, P.y - 1.2, "Fatigué…", "#ffd76a"); return; }
+  P.endu -= 25; P.enduT = .6; P.etat = "roulade"; P.et = 0; P.ed = .36; P.charge = 0;
+  let ix = input.x, iy = input.y; if (keys.ArrowLeft || keys.KeyA || keys.KeyQ) ix = -1; if (keys.ArrowRight || keys.KeyD) ix = 1; if (keys.ArrowUp || keys.KeyW || keys.KeyZ) iy = -1; if (keys.ArrowDown || keys.KeyS) iy = 1;
+  const a = Math.hypot(ix, iy) > .2 ? Math.atan2(iy, ix) : P.ang; P.rx = Math.cos(a); P.ry = Math.sin(a); P.ang = a; P.dir = dirDeAng(a); son("roulade");
+  for (let i = 0; i < 5; i++) emettre("poussiere", P.x + rnd(-.2, .2), P.y + .3, { vie: .5 });
+}
+// Barre d'objets rapides : consommables + aiguiser
+function objetsRapides() { const l = Object.keys(S.inv).filter(k => S.inv[k] > 0 && O(k).type === "consommable" && O(k).effet && !O(k).effet.sac_bonus).sort((a, b) => (O(a).effet.soin_pct ? 0 : 1) - (O(b).effet.soin_pct ? 0 : 1)); if (tranchantInfo()) l.unshift("_aiguiser"); return l; }
+function objetActuel() { const l = objetsRapides(); if (!l.length) return null; P.objSel = ((P.objSel % l.length) + l.length) % l.length; return l[P.objSel]; }
+function changerObjet() { P.objSel++; majBoutons(true); son("pick"); }
+function utiliserRapide() {
+  if (!S || uiOuverte || transit || P.etat === "ko" || P.etat === "boit" || P.etat === "aiguise") return;
+  const k = objetActuel(); if (!k) return toast("Aucun objet. Achète des potions au marché !");
+  if (k === "_aiguiser") { if ((S.tranchantUse || 0) === 0) return texte(P.x, P.y - 1.3, "Déjà affûtée", "#cfe8ff"); P.etat = "aiguise"; P.et = 0; P.ed = 1.4; P.charge = 0; return; }
+  const o = O(k), r = refusConso(o); if (r) return toast("❌ " + r);
+  P.etat = "boit"; P.et = 0; P.ed = .75; P.objBu = k; P.charge = 0;
+}
+function finObjet() {
+  if (P.etat === "aiguise") { S.tranchantUse = 0; const t = tranchantInfo(); texte(P.x, P.y - 1.4, `${t.couleur.emoji} Affûtée !`, "#cfe8ff"); son("pick"); for (let i = 0; i < 10; i++) emettre("etincelle", P.x + rnd(-.4, .4), P.y - .5, { vy: -rnd(.5, 1.5), vx: rnd(-1, 1), vie: .6 }); return; }
+  const k = P.objBu, o = O(k); if (!qte(k)) return; takeItems({ [k]: 1 });
+  const r = appliquerConso(o, null);
+  if (o.effet?.antidote) { P.poison = null; P.antidote = 30; } if (o.effet?.buff_atk) P.buff = { pct: o.effet.buff_atk, t: (o.effet.duree || 3) * TOUR };
+  texte(P.x, P.y - 1.4, `${o.emoji} ${r}`, "#8fe39a"); son("soin"); for (let i = 0; i < 8; i++) emettre("eclat", P.x + rnd(-.5, .5), P.y - rnd(0, 1.2), { vy: -rnd(.5, 1), vie: .8, c: o.effet?.mana_pct && !o.effet?.soin_pct ? "#8ac8ff" : "#8fe39a" });
+  majHUD(); majBoutons(true);
+}
+// Compétences de l'arme et sorts du grimoire
+const recharge = c => 2 + (c.recharge || 0) * 2.5;
+function competence(i) {
+  if (!S || uiOuverte || transit || P.etat === "ko") return; initAudio();
+  const c = actionsSpeciales()[i]; if (!c) return;
+  if ((P.recharges[c.id] || 0) > 0) return; if (S.mp < c.mp) { texte(P.x, P.y - 1.3, "Pas assez de MP", "#8ac8ff"); return; }
+  if (["attaque", "roulade", "touche", "boit", "aiguise"].includes(P.etat) && !(P.etat === "attaque" && P.et > P.ed * .6)) { P.bufComp = i; return; }
+  S.mp -= c.mp; P.recharges[c.id] = recharge(c); const e = c.effet || {}, s = sc();
+  bannierePerso(c.nom); son("magie");
+  if (e.charge) { P.chargeBonus = e.charge; texte(P.x, P.y - 1.4, `⚡ Prochain coup ×${e.charge}`, "#ffd76a"); }
+  if (e.soin_pct) { const av = S.hp; S.hp = Math.min(s.hpMax, S.hp + Math.round(s.hpMax * e.soin_pct / 100 * (1 + s.soinsBonus / 100))); texte(P.x, P.y - 1.4, `+${S.hp - av} HP`, "#8fe39a", true); for (let k = 0; k < 10; k++) emettre("eclat", P.x + rnd(-.6, .6), P.y - rnd(0, 1.3), { vy: -rnd(.5, 1.2), vie: .9, c: "#8fe39a" }); }
+  if (e.regen) P.regen = { hp: Math.round(e.regen * (1 + s.soinsBonus / 100)), t: (e.duree_regen || 3) * TOUR, tick: 1.5 };
+  if (e.buff_atk) { P.buff = { pct: e.buff_atk, t: (e.duree || 3) * TOUR }; texte(P.x, P.y - 1.4, `⚔️ +${e.buff_atk} % ATK`, "#ffd76a"); }
+  if (e.degats) {
+    const stl = styleArme(), mag = e.type === "magie", col = e.element ? { eau: "#5ab8ff", feu: "#ff7a2a", foret: "#6ad86a", air: "#cfefff", glace: "#a8f0ff" }[e.element] : mag ? "#c8a8ff" : "#fff6c0";
+    const o = { magique: mag, element: e.element, critGaranti: !!e.crit_garanti, critBonus: e.crit_bonus || 0, ignoreDef: e.ignore_def || 0, choc: e.choc || 0, comp: e, col };
+    P.etat = "competence"; P.et = 0; P.ed = .38; P.effet = { col, toutes: !!e.toutes_cibles, t: 0 };
+    if (e.toutes_cibles) { const R = 2.5; setTimeout(() => { for (const m of [...mobs]) if (m.hp > 0 && Math.hypot(m.x - P.x, m.y - P.y) - m.r < R) frapperMob(m, e.degats, o); onde(P.x, P.y, R, col); secouer(.3); son("boum"); }, 120); }
+    else if (stl.tir || mag) { viser(8); for (let k = 0; k < (e.coups || 1); k++) setTimeout(() => tirer({ de: "p", k: mag ? "sort" : stl.tir, col, x: P.x, y: P.y - .35, ang: P.ang + (e.coups > 1 ? (k - (e.coups - 1) / 2) * .12 : 0), v: (stl.vitesse || 11) * 1.1, portee: 8, mult: e.degats, o: { ...o, perce: true } }), k * 110); }
+    else { viser(stl.portee + 1.8); for (let k = 0; k < (e.coups || 1); k++) setTimeout(() => { for (const m of [...mobs]) { if (m.hp <= 0) continue; const dx = m.x - P.x, dy = m.y - P.y, d = Math.hypot(dx, dy); if (d - m.r <= stl.portee + .5 && (d < .5 || angDiff(Math.atan2(dy, dx), P.ang) < (stl.angle + .6) / 2 + .25)) frapperMob(m, e.degats, o); } son("swing"); }, 90 + k * 130); }
+  }
+  majHUD(); majBoutons(true);
+}
+function bannierePerso(t) { const b = $("banniere"); b.textContent = t; b.className = "joueur"; void b.offsetWidth; b.className = "joueur on"; }
+function banniereMob(t) { const b = $("banniere"); b.textContent = t; b.className = "mob"; void b.offsetWidth; b.className = "mob on"; }
+function onde(x, y, r, col) { textes.push({ onde: true, x, y, r, col, vie: .45, a: 0 }); }
+function tirer(p) { projs.push({ ...p, vx: Math.cos(p.ang) * p.v, vy: Math.sin(p.ang) * p.v, dist: 0, deja: new Set(), r: p.k === "neige" ? .25 : p.k === "orbe" || p.k === "sort" ? .28 : .18 }); }
+
+// ----- Dégâts sur un monstre (mêmes formules que le bot)
+function frapperMob(m, mult, o = {}) {
+  if (m.hp <= 0) return 0; const s = sc();
+  const mag = o.magique || (!o.comp && s.attaqueMagique && styleArme().magique);
+  let base = (mag ? s.matk : s.atk) * mult;
+  if (P.buff) base *= 1 + P.buff.pct / 100;
+  if (!mag && P.chargeBonus) { base *= P.chargeBonus; texte(m.x, m.y - 1.6, `⚡×${P.chargeBonus}`, "#ffd76a"); P.chargeBonus = 0; }
+  const tr = !mag && !styleArme().tir ? tranchantInfo() : null;
+  if (tr) { base *= tr.mult; S.tranchantUse = (S.tranchantUse || 0) + 1; const ap = tranchantInfo(); if (ap.couleur.id !== tr.couleur.id) texte(P.x, P.y - 1.5, `${ap.couleur.emoji} Tranchant ${ap.couleur.nom}`, "#ffb36a"); }
   const crit = o.critGaranti || chance(s.crit + (o.critBonus || 0)); if (crit) base *= s.passif.crit_mult || D.config.crit_mult;
-  const fleche = s.passif.fleches && S.fleches && !magique ? S.fleches : null;
-  let element = o.element || null; if (fleche && fleche.type === "feu") element = "feu"; if (fleche && fleche.type === "normale") base *= 1 + (fleche.bonus || 0) / 100;
-  const type = magique ? "magie" : s.typeDegats;
-  if (cibleGarde) {
-    const g = C.gardes[0], d = Math.max(1, Math.round(base * (1 - reductionDef(Math.floor(m.def / 2)))));
-    g.hp -= d; L(`⚔️ ${o.nomAttaque ? `${o.nomAttaque} sur ${g.nom}` : `Tu frappes ${g.nom}`} : ${d} dégâts${crit ? " 💥 CRITIQUE" : ""} !`, crit ? "crit" : "", { k: "mob", d, crit, fx: fxk });
-    if (g.hp <= 0) { C.gardes.shift(); L(`💀 ${g.nom} est vaincu ! (${C.gardes.length} restant${C.gardes.length > 1 ? "s" : ""})`, "good"); }
-    return d;
-  }
-  if (s.trancheDestin && !m.boss && chance(s.trancheDestin)) { const r = m.hp; m.hp = 0; L("🔱 TRANCHE-DESTIN ! La lame tranche le destin : le monstre est vaincu d'un coup !", "crit", { k: "mob", d: r, crit: true }); return r; }
-  const d = degatsSurMob(base, type, { magique, element, ignoreDef: (o.ignoreDef || 0) + (s.passif.ignore_def || 0) });
-  m.hp -= d;
-  L(`${o.nomAttaque || `${magique ? "✨ Boule de mana avec" : "⚔️ Tu frappes avec"} ${nomArme}`} : ${d} dégâts${crit ? " 💥 CRITIQUE" : ""}${fleche ? (fleche.type === "feu" ? " 🔥" : fleche.type === "glace" ? " ❄️" : " 🏹") : ""} !`, crit ? "crit" : "", { k: "mob", d, crit, fx: element && FX_ELEM[element] ? FX_ELEM[element] : fxk });
-  if (fleche && --fleche.nombre <= 0) { S.fleches = null; L("🏹 Tu n'as plus de flèches spéciales.", "sys"); }
-  if (s.passif.vol_vie && d > 0) { const h = Math.max(1, Math.round(d * s.passif.vol_vie / 100)); S.hp = Math.min(s.hpMax, S.hp + h); L(`✨ La masse bénie te rend ${h} HP.`, "good"); }
+  const fl = o.fleche && S.fleches ? S.fleches : null; let element = o.element || null;
+  if (fl) { if (fl.type === "feu") element = "feu"; if (fl.type === "normale") base *= 1 + (fl.bonus || 0) / 100; if (--fl.nombre <= 0) { S.fleches = null; texte(P.x, P.y - 1.5, "Plus de flèches spéciales", "#ccc"); } }
+  const type = mag ? "magie" : s.typeDegats;
+  let def = mag ? m.s.res : Math.max(0, m.s.def - (m.malusDef || 0)); const ig = (o.ignoreDef || 0) + (s.passif.ignore_def || 0); if (ig) def = Math.floor(def * (1 - Math.min(100, ig) / 100));
+  let d = base * (1 - reductionDef(def)); const mod = (m.s.modificateurs[type] || 0) + (mag && type !== "magie" ? (m.s.modificateurs.magie || 0) : 0) + (element ? (m.s.modificateurs[element] || 0) : 0); d = Math.max(1, Math.round(d * (1 + mod / 100)));
+  if (s.trancheDestin && !m.s.boss && chance(s.trancheDestin)) { d = m.hp; texte(m.x, m.y - 1.8, "🔱 TRANCHE-DESTIN !", "#ffd76a", true); }
+  m.hp -= d; m.flash = .12; provoquer(m);
+  const a = Math.atan2(m.y - P.y, m.x - P.x), kb = m.s.boss ? .2 : styleArme().lourd ? 3.2 : 1.6; m.kx += Math.cos(a) * kb; m.ky += Math.sin(a) * kb;
+  hitStop = Math.max(hitStop, crit ? .09 : .045); if (crit) secouer(.18);
+  texte(m.x, m.y - (m.boss ? 2.2 : 1.1), (crit ? "💥" : "") + d, crit ? "#ffd76a" : mod > 0 ? "#ff9a6a" : mod < 0 ? "#aaa" : "#fff", crit);
+  son(crit ? "crit" : "hit");
+  for (let i = 0; i < (crit ? 10 : 5); i++) emettre("eclat", m.x + rnd(-.3, .3), m.y - .4 + rnd(-.3, .3), { vx: Math.cos(a) * rnd(1, 3) + rnd(-1, 1), vy: Math.sin(a) * rnd(1, 3) - rnd(0, 1.5), vie: .35, c: o.col || (crit ? "#ffd76a" : "#fff") });
+  P.mpPart += .35; if (P.mpPart >= 1) { P.mpPart -= 1; S.mp = Math.min(s.mpMax, S.mp + 1); }
+  if (s.passif.vol_vie && !o.comp) { const h = Math.max(1, Math.round(d * s.passif.vol_vie / 100)); S.hp = Math.min(s.hpMax, S.hp + h); }
+  if (o.comp?.vol_vie) { const h = Math.max(1, Math.round(d * o.comp.vol_vie / 100)); S.hp = Math.min(s.hpMax, S.hp + h); texte(P.x, P.y - 1.3, "+" + h, "#8fe39a"); }
   if (m.hp > 0) {
-    if (o.poison) poisonMob(o.poison.degats, o.poison.duree);
-    else if (s.poisonArme && chance(s.poisonArme.chance)) poisonMob(s.poisonArme.degats, s.poisonArme.duree, "arme");
-    else if (S.huile && chance(S.huile.chance)) poisonMob(S.huile.poison, S.huile.duree, "huile");
-    if (o.saignement && chance(o.saignement.chance ?? 100)) effetMob("saignement", o.saignement.degats, o.saignement.duree);
-    else if (s.saignementArme && chance(s.saignementArme.chance)) effetMob("saignement", s.saignementArme.degats, s.saignementArme.duree, "arme");
-    if (fleche?.type === "poison") poisonMob(fleche.poison, fleche.duree, "flèche");
-    if (fleche?.type === "feu") effetMob("brulure", fleche.brulure, fleche.duree, "flèche");
-    if (fleche?.type === "glace" && chance(fleche.gel || 0)) etourdir(100);
-    if (o.brulure) effetMob("brulure", o.brulure.degats, o.brulure.duree);
-    // Marteau : chaque coup sonne l'ennemi, au bout de X coups il est assommé (même les boss)
-    const ch = s.passif.choc; if (ch && !magique) { C.choc += 1 + (o.choc || 0); const seuil = m.boss ? ch.seuil_boss : ch.seuil; if (C.choc >= seuil) { C.choc = 0; L("🔨 BOUM ! L'ennemi est assommé !", "crit"); etourdir(100, true); } }
-  }
+    const e = o.comp || {};
+    if (e.poison) etatMob(m, "poison", e.poison, e.duree); else if (s.poisonArme && chance(s.poisonArme.chance)) etatMob(m, "poison", s.poisonArme.degats, s.poisonArme.duree); else if (S.huile && chance(S.huile.chance)) etatMob(m, "poison", S.huile.poison, S.huile.duree);
+    if (e.saignement && chance(e.saignement_chance ?? 100)) etatMob(m, "saignement", e.saignement, e.duree); else if (s.saignementArme && chance(s.saignementArme.chance)) etatMob(m, "saignement", s.saignementArme.degats, s.saignementArme.duree);
+    if (e.brulure) etatMob(m, "brulure", e.brulure, e.duree);
+    if (fl?.type === "poison") etatMob(m, "poison", fl.poison, fl.duree); if (fl?.type === "feu") etatMob(m, "brulure", fl.brulure, fl.duree); if (fl?.type === "glace" && chance(fl.gel || 0)) etourdirMob(m, 1.6);
+    if (e.etourdir && chance(e.etourdir)) etourdirMob(m, 2);
+    if (e.malus_atk_mob) { m.malus = { pct: e.malus_atk_mob, t: (e.duree_malus || 2) * TOUR }; texte(m.x, m.y - 1.6, `⬇️ ATK -${e.malus_atk_mob} %`, "#9fd"); }
+    const ch = s.passif.choc; if (ch && !mag) { m.choc += 1 + (o.choc || 0); if (m.choc >= (m.s.boss ? ch.seuil_boss : ch.seuil)) { m.choc = 0; texte(m.x, m.y - 2, "🔨 BOUM !", "#ffd76a", true); secouer(.35); etourdirMob(m, m.s.boss ? 2.2 : 2.8, true); } }
+    if (m.etat === "prep" && !m.s.boss && (styleArme().lourd || crit) && chance(35)) { m.etat = "recup"; m.et = .5; texte(m.x, m.y - 1.6, "Interrompu !", "#9fe"); }
+    verifierCompetencesMob(m);
+  } else tuerMob(m);
   return d;
 }
-function utiliserCompetence(id, s) {
-  const comp = actionsSpeciales().find(x => x.id === id);
-  if (!comp) return "Compétence inconnue."; if ((C.recharges[id] || 0) > 0) return `${comp.nom} se recharge encore.`; if (S.mp < comp.mp) return `Pas assez de MP (${comp.mp}).`;
-  S.mp -= comp.mp; C.recharges[id] = (comp.recharge || 0) + 1; const e = comp.effet || {};
-  L(`✨ ${comp.nom} !`, "good", { k: "magie" });
-  if (e.charge) { C.charge = e.charge; L(`⚡ Tu concentres ta force : ta prochaine attaque fera ×${e.charge} dégâts.`, "good"); }
-  if (e.soin_pct) { const soin = Math.round(s.hpMax * e.soin_pct / 100 * (1 + s.soinsBonus / 100)), av = S.hp; S.hp = Math.min(s.hpMax, S.hp + soin); L(`💖 Tu récupères ${S.hp - av} HP.`, "good", { k: "soin" }); }
-  if (e.regen) { C.regenJoueur = { hp: Math.round(e.regen * (1 + s.soinsBonus / 100)), tours: e.duree_regen || 3 }; L(`💚 Tu vas récupérer ${C.regenJoueur.hp} HP par tour pendant ${C.regenJoueur.tours} tours.`, "good"); }
-  if (e.buff_atk) { C.buffJoueur = { pct: e.buff_atk, tours: e.duree }; L(`🔥 +${e.buff_atk} % d'ATK pendant ${e.duree} tours !`, "good", { k: "soin", sym: "⬆", col: "#ffd76a" }); }
-  if (e.degats) {
-    const o = { multiplicateur: e.degats, critGaranti: !!e.crit_garanti, critBonus: e.crit_bonus || 0, magique: e.type === "magie", element: e.element || null, ignoreDef: e.ignore_def || 0, nomAttaque: comp.nom, choc: e.choc || 0,
-      poison: e.poison ? { degats: e.poison, duree: e.duree } : null, saignement: e.saignement ? { degats: e.saignement, duree: e.duree, chance: e.saignement_chance ?? 100 } : null, brulure: e.brulure ? { degats: e.brulure, duree: e.duree } : null,
-      fx: e.element && FX_ELEM[e.element] ? FX_ELEM[e.element] : null };
-    let total = 0; const dispo = () => C.mob.hp > 0 || (!e.toutes_cibles && C.gardes.length > 0);
-    for (let i = 0; i < (e.coups || 1) && dispo(); i++) total += attaqueJoueur(s, o) || 0;
-    if (e.toutes_cibles && C.gardes.length) { for (const g of [...C.gardes]) { const d = Math.max(1, Math.round((e.type === "magie" ? s.matk : s.atk) * e.degats)); g.hp -= d; L(`   ↳ ${g.nom} : ${d} dégâts`, "good"); }
-      const av = C.gardes.length; C.gardes = C.gardes.filter(g => g.hp > 0); if (C.gardes.length < av) L(`💀 ${av - C.gardes.length} ennemi(s) vaincu(s) !`, "good"); }
-    if (e.vol_vie && total > 0) { const av = S.hp; S.hp = Math.min(s.hpMax, S.hp + Math.max(1, Math.round(total * e.vol_vie / 100))); L(`🫧 Tu absorbes l'énergie de l'ennemi : +${S.hp - av} HP.`, "good", { k: "soin", sym: "🫧" }); }
-    if (C.mob.hp > 0 && e.etourdir) etourdir(e.etourdir);
-    if (C.mob.hp > 0 && e.malus_atk_mob) { C.malusAtkMob = { pct: e.malus_atk_mob, tours: e.duree_malus || 2 }; L(`🌿 ${C.mob.nom} est affaibli : -${e.malus_atk_mob} % d'ATK pendant ${C.malusAtkMob.tours} tours.`, "good"); }
-  }
-  return null;
+function etatMob(m, k, deg, duree) {
+  if (k === "poison" && m.s.immunites.includes("poison")) { texte(m.x, m.y - 1.5, "Immunisé", "#aaa"); return; }
+  if (!m.st[k]) texte(m.x, m.y - 1.5, { poison: "☠️ Empoisonné", saignement: "🩸 Saigne", brulure: "🔥 Brûle" }[k], "#bfa");
+  m.st[k] = { deg, t: (duree || 3) * 1.5, tick: 1.5 };
 }
-// Consommables (en combat et hors combat). Retourne le texte du résultat.
+function etourdirMob(m, t, force) {
+  if (!force && (m.s.boss || m.s.immunites.includes("etourdissement"))) { texte(m.x, m.y - 1.5, "Résiste", "#aaa"); return; }
+  m.stun = t; m.etat = "poursuit"; texte(m.x, m.y - 1.7, "💫 Étourdi", "#ffe"); }
+function tuerMob(m) {
+  m.hp = 0; m.mort = .5; m.etat = "mort";
+  for (let i = 0; i < (m.s.boss ? 40 : 14); i++) emettre("eclat", m.x + rnd(-.5, .5), m.y - .4 + rnd(-.5, .3), { vx: rnd(-2, 2), vy: -rnd(.5, 2.5), vie: rnd(.4, .8), c: m.s.boss ? "#ffd76a" : "#fff" });
+  if (m.garde) { son("hit"); return; }
+  hitStop = m.s.boss ? .35 : .08; if (m.s.boss) { secouer(.6); ralenti = 1.2; }
+  recompenses(m);
+}
+// Récompenses d'un monstre vaincu (comme dans le bot)
+function recompenses(mob) {
+  const m = mob.s, txt = [];
+  let xp = m.xp * multEcartXp(S.niv, m.niveau) * bonusEvent("xp"); const premier = m.boss && !S.bossVaincus[m.id]; if (premier) xp *= D.config.premier_kill_boss_mult; xp = Math.floor(xp);
+  let or = rint(m.or[0], m.or[1]); const cl = S.classe && D.classes[S.classe]; if (cl?.or_pct) or *= 1 + cl.or_pct / 100; or = Math.round(or * bonusEvent("or"));
+  const dehors = !villageIci(); if (dehors) S.sacOr = (S.sacOr || 0) + or; else S.or += or;
+  texte(mob.x, mob.y - 1.4, `+${xp} XP`, "#ffe68a"); if (or) texte(mob.x + .4, mob.y - .9, `+${or} 🪙`, "#ffd76a");
+  const loot = tirerLoot(m.loot, bonusEvent("loot")), lt = [];
+  for (const [k, n] of Object.entries(loot)) { let g = n; if (O(k).secret) addItem(k, n); else g = ramasser(k, n); if (g) lt.push(`${O(k).emoji} ${O(k).nom} ×${g}`); }
+  if (lt.length) txt.push("🎒 " + lt.join(", "));
+  S.tues[m.id] = (S.tues[m.id] || 0) + 1; if (map.region) S.killsZone[map.region] = (S.killsZone[map.region] || 0) + 1; if (m.rare) S.killsRares = (S.killsRares || 0) + 1; S.stats.combats++;
+  if (S.huile && --S.huile.combats <= 0) { S.huile = null; txt.push("☠️ Ton huile empoisonnée est épuisée."); }
+  if (m.boss) { S.bossVaincus[m.id] = (S.bossVaincus[m.id] || 0) + 1; if (m.id === "roi_slime" || m.id === "empereur_slime") S.bossDernier = S.killsZone.coeur || 0; txt.unshift(`👑 ${m.nom} est vaincu !${premier ? " (premier : XP ×2)" : ""}`); if (PREFS.musique) fanfare("victoire"); else son("win"); }
+  if (noelActif()) {
+    const F = D.config.noel.flocons; const fl = m.boss ? F.boss : Math.floor(1 + m.niveau / 10) * (m.noel ? F.mult_noel : 1) * (m.rare ? F.mult_rare : 1);
+    S.flocons += fl; texte(mob.x - .4, mob.y - .5, `+${fl} ❄️`, "#cfefff"); if (m.noel) S.noelKills = (S.noelKills || 0) + 1;
+    if (m.id === "krampus" || m.id === "krampus_dore") { S.krampusDernier = S.noelKills; ajouterTitre(D.config.noel.krampus.titre); txt.push(`🏅 Titre : « ${D.config.noel.krampus.titre} »`); }
+    S.bossMondial = (S.bossMondial || 0) + m.hpMax; verifierBossMondial();
+    if (!m.boss && chance(D.config.noel.cadeau.chance) && ramasser("cadeau_perdu", 1)) txt.push("🎁 Un cadeau perdu ! (il s'ouvrira au village)");
+  }
+  txt.push(...progresKill(m.id, m.rare, m.boss)); txt.push(...gainXP(xp));
+  annoncer(txt); majHUD(); sauver(true);
+}
+let fileToasts = [], fileT = 0;
+function annoncer(l) { fileToasts.push(...l.filter(Boolean)); }
+
+// ----- Dégâts sur le joueur
+function blesserJoueur(m, base, o = {}) {
+  if (P.etat === "ko" || P.invuln > 0) return false;
+  if (P.etat === "roulade" && P.et < .3) { if (!P.esqT) { texte(P.x, P.y - 1.4, "Esquivé !", "#cfefff"); P.esqT = .4; } return false; }
+  const s = sc();
+  if (chance(Math.min(20, s.esquive / 2))) { texte(P.x, P.y - 1.3, "💨 Esquive", "#cfefff"); return false; }
+  const a = Math.atan2(m.y - P.y, m.x - P.x);
+  if (s.blocage && P.etat !== "attaque" && angDiff(a, P.ang) < 1.4 && chance(s.blocage)) { texte(P.x, P.y - 1.3, "🛡️ Bloqué", "#ffe6a8"); P.kx -= Math.cos(a) * 2; P.ky -= Math.sin(a) * 2; son("hit"); P.invuln = .25; return false; }
+  let mult = 1; if (m.buff) mult += m.buff.pct / 100; if (m.rage) mult += m.rage / 100; if (m.malus) mult *= 1 - m.malus.pct / 100;
+  const d = Math.max(1, Math.round(base * mult * (1 - reductionDef(s.def))));
+  S.hp -= d; P.invuln = .6; P.etat = "touche"; P.et = 0; P.ed = .28; P.charge = 0; P.kx = -Math.cos(a) * (o.fort ? 7 : 4); P.ky = -Math.sin(a) * (o.fort ? 7 : 4);
+  texte(P.x, P.y - 1.3, "-" + d, "#ff6b5b", o.fort); secouer(o.fort ? .45 : .22); hitStop = Math.max(hitStop, .06); son("hurt");
+  const hf = $("hurtflash"); hf.classList.remove("on"); void hf.offsetWidth; hf.classList.add("on");
+  if (o.poison) { if (P.antidote > 0) texte(P.x, P.y - 1.7, "💚 Antidote", "#8fe39a"); else { let dp = o.poison; if (s.resistPoison) dp = Math.max(1, Math.round(dp * (1 - s.resistPoison / 100))); P.poison = { deg: dp, t: (o.duree || 3) * 1.5, tick: 1.5 }; texte(P.x, P.y - 1.7, "☠️ Empoisonné", "#bfa"); } }
+  if (o.vol) volSac(m, o.vol);
+  if (S.hp <= 0) ko(m); majHUD(); return true;
+}
+function volSac(m, c) {
+  if (!chance(c.chance)) return; const ks = Object.keys(S.sac).filter(k => S.sac[k] > 0); if (!ks.length) return;
+  const k = ks[rint(0, ks.length - 1)], n = Math.min(S.sac[k], c.nombre || 1); S.sac[k] -= n; if (S.sac[k] <= 0) delete S.sac[k];
+  banniereMob(`🧝 ${c.nom} !`); toast(`${m.s.nom} te vole ${O(k).emoji} ${O(k).nom} ×${n} ! Rattrape-le !`); m.vole = { k, n }; m.fuite = 5; majHUD();
+}
+function ko(m) {
+  S.hp = 0; P.etat = "ko"; P.et = 0; son("ko"); fanfare("ko"); secouer(.5);
+  const K2 = D.config.ko, gardeOr = Math.floor((S.sacOr || 0) * (1 - K2.perte_loot / 100)), perdu = {};
+  for (const [k, n] of Object.entries(S.sac)) { let g = 0; for (let i = 0; i < n; i++) if (!chance(K2.perte_loot)) g++; if (n - g) perdu[k] = n - g; if (g) S.sac[k] = g; else delete S.sac[k]; }
+  S.sacOr = gardeOr; const frais = Math.min(S.or, K2.frais_par_niveau * S.niv); S.or -= frais; S.stats.ko++;
+  for (const o of mobs) { o.aggro = false; o.etat = "erre"; }
+  setTimeout(() => transition(() => {
+    const s = st(); S.hp = Math.max(1, Math.round(s.hpMax * K2.hp_retour / 100)); S.mp = Math.ceil(s.mpMax / 2); P.poison = null; P.buff = null; P.etat = "libre"; P.invuln = 2;
+    entrerCarte("hopital_firstia", 4.5, 5.6); majHUD(); sauver(true);
+    dire("💀 K.O.", `${m ? m.s.nom + " t'a mis K.O. !" : "Tu t'effondres..."}\n\n🏥 Tu te réveilles à l'hôpital de Firstia avec ${K2.hp_retour} % de tes HP.\n📉 Tu perds ${K2.perte_loot} % du butin de ton sac${Object.keys(perdu).length ? " (" + Object.entries(perdu).map(([k, n]) => `${O(k).emoji}×${n}`).join(" ") + ")" : ""}.\n💸 Frais d'hôpital : ${frais} or.`);
+  }, 700), 1400);
+}
+
+// ----- Mise à jour du combat (joueur + monstres + projectiles)
+function majJoueurAction(dt, ix, iy) {
+  const s = sc(), stl = styleArme(); SCt -= dt;
+  if (P.esqT > 0) P.esqT -= dt;
+  // endurance
+  if (P.enduT > 0) P.enduT -= dt; else P.endu = Math.min(100, P.endu + 38 * dt);
+  for (const k in P.recharges) if (P.recharges[k] > 0) P.recharges[k] -= dt;
+  if (P.antidote > 0) P.antidote -= dt;
+  if (P.buff && (P.buff.t -= dt) <= 0) P.buff = null;
+  if (P.poison) { P.poison.tick -= dt; if (P.poison.tick <= 0) { P.poison.tick = 1.5; S.hp -= P.poison.deg; texte(P.x, P.y - 1.2, "-" + P.poison.deg, "#a8e070"); if (S.hp <= 0) { ko(null); return; } majHUD(); } if ((P.poison.t -= dt) <= 0) P.poison = null; }
+  if (P.regen) { P.regen.tick -= dt; if (P.regen.tick <= 0) { P.regen.tick = 1.5; S.hp = Math.min(s.hpMax, S.hp + P.regen.hp); majHUD(); } if ((P.regen.t -= dt) <= 0) P.regen = null; }
+  if (s.regen && enCombatAction()) { P.regT = (P.regT || 0) + dt; if (P.regT >= 1.5) { P.regT = 0; S.hp = Math.min(s.hpMax, S.hp + s.regen); } }
+  if (P.comboT > 0) P.comboT -= dt; if (P.buf > 0) P.buf -= dt; if (P.cdT > 0) P.cdT -= dt;
+  if (P.btn) P.btnT += dt;
+  // recul
+  if (P.kx || P.ky) { bouge(P, P.kx * dt, P.ky * dt); P.kx *= Math.pow(.0005, dt); P.ky *= Math.pow(.0005, dt); if (Math.hypot(P.kx, P.ky) < .05) P.kx = P.ky = 0; }
+  const l = Math.hypot(ix, iy), dirIn = l > .15; if (l > 1) { ix /= l; iy /= l; }
+  let vit = 4.2;
+  switch (P.etat) {
+    case "ko": P.moving = false; return;
+    case "roulade": P.et += dt; bouge(P, P.rx * 6.2 * dt * (1 - P.et / P.ed * .5), P.ry * 6.2 * dt * (1 - P.et / P.ed * .5)); P.anim += dt * 16; P.moving = true; if (P.et >= P.ed) { P.etat = "libre"; } return;
+    case "touche": P.et += dt; P.moving = false; if (P.et >= P.ed) P.etat = "libre"; return;
+    case "attaque": P.et += dt; if (!stl.tir && P.et < P.ed * .4) bouge(P, Math.cos(P.ang) * 1.6 * dt, Math.sin(P.ang) * 1.6 * dt);
+      if (!P.frappe && P.et >= P.ed * .45) { P.frappe = true; frappeJoueur(); }
+      if (P.et >= P.ed) { P.etat = "libre"; P.comboT = .5; P.cdT = stl.recup; }
+      P.moving = false; vit = 0; break;
+    case "competence": P.et += dt; P.moving = false; if (P.effet) P.effet.t += dt; if (P.et >= P.ed) { P.etat = "libre"; P.effet = null; } vit = 0; break;
+    case "charge": P.charge = Math.min(1.3, P.charge + dt); vit = 1.2; if (P.charge > .55 && P.charge - dt <= .55 || P.charge >= 1.1 && P.charge - dt < 1.1) { son("pick"); for (let i = 0; i < 6; i++) emettre("etincelle", P.x + rnd(-.4, .4), P.y - .5, { vy: -rnd(.4, 1), vie: .5 }); } if (dirIn) P.ang = Math.atan2(iy, ix); break;
+    case "boit": case "aiguise": P.et += dt; vit = P.etat === "boit" ? 1.6 : 0; if (P.et >= P.ed) { finObjet(); P.etat = "libre"; } if (P.etat === "aiguise" && Math.random() < dt * 14) emettre("etincelle", P.x + .4 * Math.cos(P.ang), P.y - .3, { vy: -rnd(.3, 1), vx: rnd(-1, 1), vie: .4 }); break;
+  }
+  if (P.etat === "libre") {
+    if (P.bufComp !== undefined) { const i = P.bufComp; P.bufComp = undefined; competence(i); }
+    else if (stl.charge && P.btn && P.btnT > .22 && P.buf <= 0) { P.etat = "charge"; P.charge = 0; }
+    else if ((P.buf > 0 || (P.btn && !stl.charge)) && (P.cdT || 0) <= 0) lancerAttaque();
+  }
+  if (P.etat === "attaque" && P.buf > 0 && P.et > P.ed * .55 && P.comboT <= 0) { /* le prochain coup partira à la fin de celui-ci */ }
+  P.moving = dirIn && vit > 0;
+  if (P.moving) {
+    bouge(P, ix * vit * dt, iy * vit * dt);
+    if (P.etat !== "charge") { P.ang = Math.atan2(iy, ix); P.dir = dirDeAng(P.ang); } P.anim += dt * 10 * vit / 4.2;
+    P.pas -= dt; if (P.pas <= 0) { P.pas = .22; const tt = map.g[Math.floor(P.y)]?.[Math.floor(P.x)];
+      if (tt === T.HAUTE) for (let i = 0; i < 3; i++) emettre("herbe", P.x + rnd(-.3, .3), P.y + .2, { vx: rnd(-.8, .8), vy: -rnd(.8, 1.6), vie: .5, rot: rnd(0, 6) });
+      else if (!map.interieur) emettre("poussiere", P.x + rnd(-.15, .15), P.y + .3, { vie: .45 }); }
+  }
+}
+function majMobs(dt) {
+  const pv = dansVillage(map, Math.floor(P.x), Math.floor(P.y)) || map.interieur;
+  for (const m of mobs) {
+    if (!m.s) initMob(m);
+    m.anim += dt * (m.etat === "poursuit" ? 7 : 4); if (m.alerte > 0) m.alerte -= dt; if (m.flash > 0) m.flash -= dt;
+    if (m.mort !== undefined) { m.mort -= dt; continue; }
+    if (m.apparition > 0) { m.apparition -= dt; continue; }
+    // états (poison, saignement, brûlure)
+    for (const k in m.st) { const e = m.st[k]; e.tick -= dt; if (e.tick <= 0) { e.tick = 1.5; m.hp -= e.deg; texte(m.x, m.y - 1, "" + e.deg, k === "poison" ? "#a8e070" : k === "brulure" ? "#ff9a4a" : "#ff6a6a"); if (m.hp <= 0) { tuerMob(m); break; } } if ((e.t -= dt) <= 0) delete m.st[k]; }
+    if (m.hp <= 0) continue;
+    if (m.buff && (m.buff.t -= dt) <= 0) m.buff = null; if (m.malus && (m.malus.t -= dt) <= 0) m.malus = null; if (m.rageT !== undefined && (m.rageT -= dt) <= 0) { m.rage = 0; m.malusDef = 0; m.rageT = undefined; }
+    for (const c of m.s.competences) { if (c.cdT > 0) c.cdT -= dt; if (c.tT > 0) c.tT -= dt; }
+    // recul
+    if (m.kx || m.ky) { bouge(m, m.kx * dt, m.ky * dt, .28); m.kx *= Math.pow(.002, dt); m.ky *= Math.pow(.002, dt); if (Math.hypot(m.kx, m.ky) < .05) m.kx = m.ky = 0; }
+    if (m.stun > 0) { m.stun -= dt; if (Math.random() < dt * 4) emettre("eclat", m.x + rnd(-.3, .3), m.y - 1.1, { vy: -.4, vie: .5, c: "#ffe680" }); continue; }
+    const d = Math.hypot(P.x - m.x, P.y - m.y), pat = m.pat, vue = m.s.boss ? 7.5 : m.rare ? 6 : 5;
+    const agressif = AGRESSIFS.has(m.type) || m.s.boss || m.garde;
+    if (m.fuite > 0) { m.fuite -= dt; const k = 3 * dt / Math.max(.2, d); bouge(m, (m.x - P.x) * k, (m.y - P.y) * k, .28); m.face = m.x > P.x ? 1 : -1; if (m.fuite <= 0 && m.vole) m.aggro = true; continue; }
+    if (!m.aggro && agressif && d < vue && !pv && P.etat !== "ko") { provoquer(m); son("alerte"); }
+    if (m.aggro && (pv || d > 14 || Math.hypot(m.x - m.ox, m.y - m.oy) > 18 || P.etat === "ko")) { m.aggro = false; m.etat = "erre"; }
+    if (!m.aggro) {
+      m.t -= dt; if (m.t <= 0) { m.t = rnd(1, 3); const a = rnd(0, 6.28), go = Math.random() < .6; m.vx = go ? Math.cos(a) : 0; m.vy = go ? Math.sin(a) : 0; if (Math.hypot(m.x - m.ox, m.y - m.oy) > 4) { const k = Math.hypot(m.ox - m.x, m.oy - m.y); m.vx = (m.ox - m.x) / k; m.vy = (m.oy - m.y) / k; } }
+      if (m.chef && m.chef.hp > 0) { const k = Math.hypot(m.chef.x - m.x, m.chef.y - m.y); if (k > 1.8) { m.vx = (m.chef.x - m.x) / k; m.vy = (m.chef.y - m.y) / k; } }
+      bouge(m, m.vx * 1.1 * dt, m.vy * 1.1 * dt, .28); if (m.vx) m.face = m.vx < 0 ? -1 : 1; continue;
+    }
+    if (m.etat === "erre") m.etat = "poursuit";
+    const vitesse = pat.vit * (m.rage ? 1.25 : 1) * (m.s.boss ? .9 : 1);
+    m.ang = Math.atan2(P.y - m.y, P.x - m.x);
+    if (m.etat === "poursuit") {
+      m.cd -= dt;
+      const portee = pat.k === "zone" ? pat.rayon * .8 : pat.k === "saut" ? pat.portee : pat.k === "coup" ? pat.portee : pat.k === "tir" ? pat.portee : pat.k === "mix" ? pat.portee + 1 : pat.portee;
+      const loin = pat.distance && d < pat.distance;
+      if (d > Math.min(portee, 1.1) * .9 || loin) { const sens = loin ? -1 : 1; const k = vitesse * dt / Math.max(.1, d) * sens; if (d > .9 || loin) bouge(m, (P.x - m.x) * k, (P.y - m.y) * k, pat.vole ? .15 : .28); }
+      m.face = P.x < m.x ? -1 : 1;
+      if (m.cd <= 0 && d <= portee + .2) decisionMob(m, d);
+    } else if (m.etat === "prep") {
+      m.et -= dt; if (m.atq.suivre) { m.atq.ang = m.ang; if (m.atq.k === "saut") { const dd = Math.min(m.atq.portee, d); m.atq.tx = m.x + Math.cos(m.ang) * dd; m.atq.ty = m.y + Math.sin(m.ang) * dd; } }
+      if (m.et <= 0) { m.etat = "act"; m.et = m.atq.act || 0; m.atq.touche = false; m.atq.x0 = m.x; m.atq.y0 = m.y; if (m.atq.k === "ruee") son("swing"); if (m.atq.k === "tir") { tirer({ de: "m", m, k: m.type === "bonhomme_neige" ? "neige" : "sort", x: m.x, y: m.y - .4, ang: m.atq.ang, v: 8, portee: 8, base: m.atq.base }); m.et = 0; } }
+    } else if (m.etat === "act") {
+      const A = m.atq; m.et -= dt;
+      if (A.k === "ruee") { const sp = A.portee / Math.max(.1, A.act); bouge(m, Math.cos(A.ang) * sp * dt, Math.sin(A.ang) * sp * dt, A.vole ? .15 : .28); if (!A.touche && Math.hypot(P.x - m.x, P.y - m.y) < m.r + .45) { A.touche = true; blesserJoueur(m, A.base, A.o); } }
+      if (A.k === "saut") { const k = 1 - Math.max(0, m.et) / A.act; m.x = A.x0 + (A.tx - A.x0) * k; m.y = A.y0 + (A.ty - A.y0) * k; m.haut = Math.sin(k * Math.PI) * (m.s.boss ? 2.2 : 1); }
+      if (m.et <= 0) {
+        if (A.k === "saut") { m.haut = 0; if (solide(map, Math.floor(m.x), Math.floor(m.y))) { m.x = A.x0; m.y = A.y0; } if (!A.nul && Math.hypot(P.x - m.x, P.y - m.y) < A.rayon + .3) blesserJoueur(m, A.base, { ...A.o, fort: m.s.boss }); onde(m.x, m.y, A.rayon, "#ffffffaa"); secouer(m.s.boss ? .5 : .12); if (m.s.boss) son("boum"); for (let i = 0; i < 10; i++) emettre("poussiere", m.x + rnd(-A.rayon, A.rayon), m.y + rnd(-.4, .4), { vie: .6 }); }
+        if (A.k === "zone" && !A.nul) { if (Math.hypot(P.x - m.x, P.y - m.y) < A.rayon + .3) blesserJoueur(m, A.base, { ...A.o, fort: A.rayon > 2 }); onde(m.x, m.y, A.rayon, A.o.poison ? "#a8e070" : "#ffffffaa"); secouer(A.rayon > 2 ? .35 : .1); son(A.rayon > 2 ? "boum" : "swing"); if (A.o.poison) for (let i = 0; i < 14; i++) emettre("bulle", m.x + rnd(-A.rayon, A.rayon) * .8, m.y + rnd(-A.rayon, A.rayon) * .5, { vy: -rnd(.2, .6), vie: 1 }); }
+        if (A.k === "coup") { const dx = P.x - m.x, dy = P.y - m.y; if (Math.hypot(dx, dy) < A.portee + .35 && angDiff(Math.atan2(dy, dx), A.ang) < A.angle / 2 + .2) blesserJoueur(m, A.base, A.o); son("swing"); onde(m.x + Math.cos(A.ang) * A.portee * .5, m.y + Math.sin(A.ang) * A.portee * .5, A.portee * .6, "#ffffff66"); }
+        if (A.soin) { m.hp = Math.min(m.s.hpMax, m.hp + A.soin); texte(m.x, m.y - 1.4, "+" + A.soin, "#8fe39a", true); for (let i = 0; i < 12; i++) emettre("eclat", m.x + rnd(-.6, .6), m.y - rnd(0, 1.2), { vy: -rnd(.5, 1), vie: .8, c: "#8fe39a" }); }
+        m.etat = "recup"; m.et = A.recup;
+      }
+    } else if (m.etat === "recup") { m.et -= dt; if (m.et <= 0) { m.etat = "poursuit"; m.cd = rnd(pat.cd[0], pat.cd[1]) * (m.rage ? .75 : 1); } }
+  }
+  // séparation des monstres
+  for (let i = 0; i < mobs.length; i++) for (let j = i + 1; j < mobs.length; j++) { const a = mobs[i], b = mobs[j]; if (a.hp <= 0 || b.hp <= 0) continue; const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy), min = a.r + b.r; if (d < min && d > .001) { const k = (min - d) / d * .25; if (a.etat !== "act") bouge(a, -dx * k, -dy * k, .28); if (b.etat !== "act") bouge(b, dx * k, dy * k, .28); } }
+  mobs = mobs.filter(m => m.mort === undefined || m.mort > 0);
+}
+// Le monstre choisit son attaque (et ses compétences du bot)
+function decisionMob(m, d) {
+  const pat = m.pat, s = m.s, pct = m.hp / s.hpMax * 100;
+  for (const c of s.competences) {
+    if (c.type === "invocation") { const seuil = (c.seuils || []).find(x => pct < x && !c.seuils_faits.includes(x)), per = c.tous_les && c.tT <= 0; if (seuil !== undefined || per) { if (seuil !== undefined) c.seuils_faits.push(seuil); c.tT = (c.tous_les || 4) * TOUR; const n = pct < (c.seuil_bas || 0) ? c.nombre_bas : c.nombre; banniereMob(`📯 ${c.nom} !`); for (let i = 0; i < n; i++) ajouterGarde(m, { nom: c.garde.nom, hp: c.garde.hp, atk: c.garde.atk, def: 0, niveau: s.niveau }, true); return preparer(m, { k: "zone", rayon: 1.2, prep: .6, recup: .6, base: 0, o: {}, nul: true }); } }
+    if (c.type === "poison_periodique" && c.tT <= 0) { c.tT = (c.tous_les || 3) * TOUR; banniereMob(`☠️ ${c.nom} !`); return preparer(m, { k: "zone", rayon: 2.2, prep: 1, recup: 1, base: c.degats || 0, o: { poison: c.poison, duree: c.duree } }); }
+    if (c.type === "soin_self" && !c.utilise && pct < c.seuil) { c.utilise = !!c.une_fois; if (!c.une_fois) c.seuil = c.seuil / 2; banniereMob(`💚 ${c.nom}`); return preparer(m, { k: "zone", rayon: .1, prep: 1.1, recup: .4, base: 0, o: {}, soin: c.soin, nul: true }); }
+    if (c.type === "buff_renfort" && pct < c.seuil && c.cdT <= 0) { c.cdT = (c.recharge || 3) * TOUR; m.buff = { pct: c.atk_bonus, t: (c.duree || 2) * TOUR }; banniereMob(`🐺 ${c.nom} ! (+${c.atk_bonus} % ATK)`); if (c.renfort && chance(c.renfort_chance)) ajouterGarde(m, { nom: c.renfort.nom, hp: c.renfort.hp, atk: c.renfort.atk, def: 0, niveau: s.niveau }, true); return preparer(m, { k: "zone", rayon: .1, prep: .8, recup: .3, base: 0, o: {}, nul: true }); }
+    if (c.type === "absorption" && pct < c.seuil && c.cdT <= 0) { const g = mobs.filter(o => o.chef === m && o.hp > 0); if (g.length) { c.cdT = (c.recharge || 3) * TOUR; for (const o of g) { o.hp = 0; o.mort = .4; } const h = g.length * c.soin_par_garde; banniereMob(`🫧 ${c.nom} ! (+${h} HP)`); return preparer(m, { k: "zone", rayon: 1.5, prep: .9, recup: .5, base: 0, o: {}, soin: h }); } }
+  }
+  const spec = s.competences.find(c => c.type === "attaque_speciale" && c.cdT <= 0 && chance(c.chance));
+  const vol = s.competences.find(c => c.type === "vol");
+  let k = pat.k; if (k === "mix") k = d < 1.8 ? (chance(50) ? "coup" : "zone") : "ruee";
+  const base = spec ? spec.degats : s.atk, o = { vol: vol || null };
+  if (spec) { spec.cdT = (spec.recharge || 2) * TOUR; banniereMob(`💥 ${spec.nom} !`); }
+  const fact = spec ? 1.35 : 1, A = { k, base, o, portee: (pat.portee || 2) * (spec && k === "ruee" ? 1.3 : 1), rayon: (pat.rayon || 1.2) * (spec ? 1.3 : 1), angle: pat.angle || 1.9, prep: pat.prep * fact * (m.rage ? .8 : 1), act: pat.act || .3, recup: pat.recup, vole: pat.vole };
+  if (k === "ruee") A.portee = Math.min(A.portee, d + 1.2);
+  if (k === "saut") { const dd = Math.min(A.portee, d); A.tx = m.x + Math.cos(m.ang) * dd; A.ty = m.y + Math.sin(m.ang) * dd; A.suivre = m.s.boss; A.act = pat.act; }
+  if (k === "coup" || k === "tir") A.suivre = true;
+  return preparer(m, A);
+}
+function preparer(m, A) { A.ang = m.ang; A.recup = A.recup || .6; m.atq = A; m.etat = "prep"; m.et = A.prep || .5; if (A.nul) { A.base = 0; } }
+function verifierCompetencesMob(m) {
+  const pct = m.hp / m.s.hpMax * 100;
+  for (const c of m.s.competences) if (c.type === "rage" && !c.utilise && pct < c.seuil) { c.utilise = true; m.rage = c.atk_bonus; m.malusDef = c.def_malus || 0; m.rageT = (c.duree || 3) * TOUR * 2; banniereMob(`😡 ${c.nom} ! ${m.s.nom} est enragé !`); secouer(.3); }
+}
+function majProjectiles(dt) {
+  for (const p of projs) {
+    const st2 = Math.hypot(p.vx, p.vy) * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.dist += st2; p.ang = Math.atan2(p.vy, p.vx);
+    if (p.dist > p.portee || solide(map, Math.floor(p.x), Math.floor(p.y + .35))) { p.fini = true; for (let i = 0; i < 4; i++) emettre("eclat", p.x, p.y, { vx: rnd(-1, 1), vy: rnd(-1, 1), vie: .25, c: p.col || "#fff" }); continue; }
+    if (p.de === "p") { for (const m of mobs) { if (m.hp <= 0 || m.apparition > 0 || p.deja.has(m)) continue; if (Math.hypot(m.x - p.x, m.y - .35 - p.y) < m.r + p.r) { p.deja.add(m); frapperMob(m, p.mult, p.o); if (!p.o.perce) { p.fini = true; break; } } } }
+    else if (Math.hypot(P.x - p.x, P.y - .35 - p.y) < .4 + p.r) { p.fini = true; blesserJoueur(p.m, p.base, {}); for (let i = 0; i < 6; i++) emettre("eclat", p.x, p.y, { vx: rnd(-1.5, 1.5), vy: rnd(-1.5, 1.5), vie: .3, c: "#fff" }); }
+    if (p.k === "orbe" || p.k === "sort") emettre("eclat", p.x, p.y, { vie: .25, c: p.col || "#b8a8ff" });
+  }
+  projs = projs.filter(p => !p.fini);
+}
+function majTextes(dt) { for (const t of textes) { t.a += dt; if (!t.onde) t.y -= dt * (t.gros ? .9 : 1.3); } textes = textes.filter(t => t.a < t.vie); if (secousse > 0) secousse = Math.max(0, secousse - dt * 1.6); fileT -= dt; if (fileT <= 0 && fileToasts.length) { toast(fileToasts.shift()); fileT = 1.7; } }
+
+// ----- Dessin du combat
+function dessinerAlertes(camX, camY, time) {
+  for (const m of mobs) {
+    if (m.etat !== "prep" || !m.atq || m.atq.nul) continue; const A = m.atq, k = 1 - Math.max(0, m.et) / (A.prep || .5), x = m.x * TS - camX, y = m.y * TS - camY;
+    ctx.save(); ctx.globalAlpha = .18 + k * .3; ctx.fillStyle = A.o?.poison ? "#7ad04a" : "#ff3a2a"; ctx.strokeStyle = A.o?.poison ? "#c8ff8a" : "#ff8a6a"; ctx.lineWidth = 2;
+    ctx.beginPath();
+    if (A.k === "zone") ctx.arc(x, y, A.rayon * TS, 0, 7);
+    else if (A.k === "saut") ctx.arc(A.tx * TS - camX, A.ty * TS - camY, A.rayon * TS, 0, 7);
+    else if (A.k === "coup") { ctx.moveTo(x, y); ctx.arc(x, y, A.portee * TS, A.ang - A.angle / 2, A.ang + A.angle / 2); ctx.closePath(); }
+    else { const L = (A.k === "tir" ? 7 : A.portee + .4) * TS, w = (A.k === "tir" ? .25 : m.r + .2) * TS; ctx.translate(x, y); ctx.rotate(A.ang); ctx.rect(0, -w, L, w * 2); }
+    ctx.fill(); ctx.globalAlpha = .7; ctx.stroke();
+    if (A.k === "zone" || A.k === "saut") { ctx.globalAlpha = .35; ctx.beginPath(); ctx.arc(A.k === "saut" ? A.tx * TS - camX : x, A.k === "saut" ? A.ty * TS - camY : y, A.rayon * TS * k, 0, 7); ctx.fill(); }
+    ctx.restore();
+  }
+}
+function dessinerProjectiles(camX, camY, time) {
+  const u = TS / 32;
+  for (const p of projs) { const x = p.x * TS - camX, y = p.y * TS - camY; ctx.save(); ctx.translate(x, y); ctx.rotate(p.ang);
+    if (p.k === "fleche" || p.k === "carreau") { ctx.strokeStyle = "#8b5e34"; ctx.lineWidth = 2 * u; ctx.beginPath(); ctx.moveTo(-10 * u, 0); ctx.lineTo(6 * u, 0); ctx.stroke(); ctx.fillStyle = S.fleches?.type === "feu" ? "#ff7a2a" : "#ddd"; ctx.beginPath(); ctx.moveTo(9 * u, 0); ctx.lineTo(4 * u, -3 * u); ctx.lineTo(4 * u, 3 * u); ctx.fill(); ctx.fillStyle = "#e8e8e8"; ctx.fillRect(-11 * u, -2.5 * u, 4 * u, 1.5 * u); ctx.fillRect(-11 * u, 1 * u, 4 * u, 1.5 * u); }
+    else if (p.k === "neige") { ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(0, 0, 6 * u, 0, 7); ctx.fill(); ctx.fillStyle = "#cfe0f0"; ctx.beginPath(); ctx.arc(2 * u, 2 * u, 3 * u, 0, 7); ctx.fill(); }
+    else { const c = p.col || (p.de === "m" ? "#ff6a8a" : "#b8a8ff"); ctx.fillStyle = c + "55"; ctx.beginPath(); ctx.arc(0, 0, 10 * u, 0, 7); ctx.fill(); ctx.fillStyle = c; ctx.beginPath(); ctx.arc(0, 0, 5 * u, 0, 7); ctx.fill(); ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(-1 * u, -1 * u, 2 * u, 0, 7); ctx.fill(); }
+    ctx.restore(); }
+}
+function dessinerTextes(camX, camY) {
+  const u = TS / 32;
+  for (const t of textes) { const k = t.a / t.vie, x = t.x * TS - camX, y = t.y * TS - camY;
+    if (t.onde) { ctx.globalAlpha = (1 - k) * .8; ctx.strokeStyle = t.col; ctx.lineWidth = 4 * u * (1 - k); ctx.beginPath(); ctx.ellipse(x, y, t.r * TS * (.4 + k * .7), t.r * TS * (.4 + k * .7) * .6, 0, 0, 7); ctx.stroke(); continue; }
+    ctx.globalAlpha = k < .7 ? 1 : (1 - k) / .3; const sz = (t.gros ? 15 : 11) * u * (k < .12 ? 1 + (.12 - k) * 4 : 1);
+    ctx.font = `900 ${sz}px system-ui`; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.lineWidth = 3 * u; ctx.strokeStyle = "#000c"; ctx.strokeText(t.t, x, y); ctx.fillStyle = t.col; ctx.fillText(t.t, x, y); }
+  ctx.globalAlpha = 1;
+}
+// Effets autour du joueur (coup d'arme, charge, objet)
+function dessinerEffetsJoueur(x, y, time) {
+  const u = TS / 32, stl = styleArme();
+  if (P.etat === "attaque" && !stl.tir) { const k = Math.min(1, P.et / (P.ed * .55)), a0 = P.ang - stl.angle / 2, a1 = a0 + stl.angle * k, R = stl.portee * TS;
+    ctx.save(); ctx.globalAlpha = .55 * (1 - Math.max(0, P.et / P.ed - .55) / .45); const tr = tranchantInfo(); ctx.strokeStyle = P.niveauCharge >= 1 ? "#ffd76a" : tr ? tr.couleur.hex || "#fff" : "#fff"; ctx.lineCap = "round";
+    for (let i = 0; i < 3; i++) { ctx.lineWidth = (6 - i * 2) * u * (stl.lourd ? 1.6 : 1); ctx.globalAlpha *= .8; ctx.beginPath(); ctx.arc(x, y - 6 * u, R * (.75 + i * .1), Math.max(a0, a1 - 1.6), a1); ctx.stroke(); } ctx.restore(); }
+  if (P.etat === "charge") { const niv = P.charge >= 1.1 ? 2 : P.charge >= .55 ? 1 : 0, c = ["#ffffff", "#ffd76a", "#ff7a2a"][niv]; ctx.save(); ctx.globalAlpha = .35 + Math.sin(time * 20) * .15; ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x, y - 6 * u, (12 + niv * 4) * u, 0, 7); ctx.fill(); ctx.restore(); }
+  if (P.etat === "competence" && P.effet) { const k = P.effet.t / .38; ctx.save(); ctx.globalAlpha = .6 * (1 - k); ctx.strokeStyle = P.effet.col; ctx.lineWidth = 5 * u; ctx.beginPath(); ctx.arc(x, y - 6 * u, (P.effet.toutes ? 2.5 : 1.2) * TS * (.3 + k), 0, 7); ctx.stroke(); ctx.restore(); }
+  if (P.etat === "boit" || P.etat === "aiguise") { const k = P.et / P.ed; ctx.fillStyle = "#000a"; ctx.fillRect(x - 12 * u, y - 36 * u, 24 * u, 4 * u); ctx.fillStyle = "#8fe39a"; ctx.fillRect(x - 12 * u, y - 36 * u, 24 * u * k, 4 * u); ctx.font = `${12 * u}px system-ui`; ctx.textAlign = "center"; ctx.fillText(P.etat === "boit" ? O(P.objBu).emoji : "🪨", x, y - 42 * u); }
+  if (P.poison && Math.random() < .1) emettre("bulle", P.x + rnd(-.3, .3), P.y - .8, { vy: -.6, vie: .6 });
+}
+function dessinerBarreMob(m, x, y) {
+  if (m.hp <= 0 || (!m.aggro && m.hp >= m.s.hpMax) || m.s.boss) return; const u = TS / 32, w = (m.garde ? 22 : 30) * u, k = Math.max(0, m.hp / m.s.hpMax), yy = y - (m.r > .45 ? 40 : 30) * u;
+  ctx.fillStyle = "#000b"; ctx.fillRect(x - w / 2 - 1, yy - 1, w + 2, 5 * u + 2); ctx.fillStyle = m.rage ? "#ff7a2a" : m.rare ? "#ffd76a" : "#e8453a"; ctx.fillRect(x - w / 2, yy, w * k, 5 * u);
+  const ic = (m.st.poison ? "☠️" : "") + (m.st.saignement ? "🩸" : "") + (m.st.brulure ? "🔥" : "") + (m.stun > 0 ? "💫" : "") + (m.rage ? "😡" : ""); if (ic) { ctx.font = `${8 * u}px system-ui`; ctx.textAlign = "center"; ctx.fillText(ic, x, yy - 5 * u); }
+}
+
+// ----- Boutons et barres
+function majBoutons(force) {
+  if (!S) return; const dehors = !map?.interieur, combat = enCombatAction(), c = cible();
+  $("actions").classList.toggle("hidden", !dehors && !combat);
+  const a = $("abtn"), lab = c && !combat ? (c.pnj ? "💬" : c.porte ? "🚪" : c.spot ? "🌿" : "A") : (dehors ? "⚔️" : "A"); if (a.textContent !== lab) a.textContent = lab;
+  a.classList.toggle("glow", !!(c && !combat));
+  const sk = actionsSpeciales().slice(0, 4), box = $("skills");
+  if (force || box.childElementCount !== sk.length || box.dataset.cle !== sk.map(x => x.id).join()) { box.innerHTML = ""; box.dataset.cle = sk.map(x => x.id).join(); sk.forEach((c2, i) => { const b = document.createElement("button"); b.className = "skill"; b.innerHTML = `<span>${(c2.nom.match(/\p{Extended_Pictographic}/u) || ["✨"])[0]}</span><small>${c2.mp}</small><i></i>`; b.title = c2.nom; b.addEventListener("pointerdown", e => { e.preventDefault(); competence(i); }); box.appendChild(b); }); }
+  [...box.children].forEach((b, i) => { const c2 = sk[i], r = P.recharges[c2.id] || 0, tot = recharge(c2); b.querySelector("i").style.height = r > 0 ? (100 * r / tot) + "%" : "0"; b.classList.toggle("off", S.mp < c2.mp); });
+  const k = objetActuel(), oi = $("bObjI"), on = $("bObjN");
+  const ic = k ? (k === "_aiguiser" ? "🪨" : O(k).emoji) : "∅", n = k ? (k === "_aiguiser" ? (tranchantInfo()?.couleur.emoji || "") : "×" + S.inv[k]) : "";
+  if (oi.textContent !== ic) oi.textContent = ic; if (on.textContent !== n) on.textContent = n;
+  const ed = $("hend"); ed.style.width = P.endu + "%"; ed.parentElement.classList.toggle("bas", P.endu < 25);
+  // barre de boss
+  const boss = mobs.find(m => m.s?.boss && m.aggro && m.hp > 0), bb = $("bossbar");
+  if (boss) { bb.classList.remove("hidden"); $("bossnom").textContent = `👑 ${boss.s.nom}${boss.rage ? " 😡" : ""}`; $("bosshp").style.width = (100 * boss.hp / boss.s.hpMax) + "%"; } else bb.classList.add("hidden");
+}
 function refusConso(o) {
   if (S.niv < (o.niveau || 1)) return `Il faut être niveau ${o.niveau}.`;
   if (o.classes && !o.classes.includes(S.classe)) return `Réservé à : ${o.classes.map(c => D.classes[c]?.nom || c).join(", ")}.`;
@@ -2171,134 +2480,8 @@ function appliquerConso(o, c) {
   if (e.sac_bonus) { S.sacBonus = (S.sacBonus || 0) + e.sac_bonus; out.push(`+${e.sac_bonus} places dans ton sac, pour toujours`); }
   return out.join(", ") || "aucun effet";
 }
-// ----- Tour du joueur
-function action(a, arg) {
-  if (!C || C.fini || C.lock) return; const s = st(), m = C.mob;
-  if (a === "fuir" && m.boss) return toast("❌ Impossible de fuir un boss !");
-  if (a === "competence") { const c = actionsSpeciales().find(x => x.id === arg); if (!c || (C.recharges[arg] || 0) > 0 || S.mp < c.mp) return toast("❌ Pas maintenant."); }
-  if (a === "objet") { const o = O(arg), r = qte(arg) ? refusConso(o) : "Tu n'en as plus."; if (r) return toast("❌ " + r); if (!o.effet || o.effet.sac_bonus) return toast("❌ Cet objet ne s'utilise pas en combat."); }
-  C.lock = true; $("csub").innerHTML = ""; $("cact").querySelectorAll("button").forEach(b => b.disabled = true);
-  C.defend = false;
-  if (a === "fuir") {
-    const F = D.config.fuite; let ch = Math.min(F.max, F.base + F.par_agi * s.AGI); if (m.vitesse >= 3) ch -= F.malus_rapide;
-    if (chance(ch)) { L(`🏃 Tu prends la fuite ! (${ch} % de chance)`, "sys"); return viderLog(() => finCombat("fuite")); }
-    L(`🏃 Fuite ratée ! (${ch} % de chance)`, "bad");
-  } else if (a === "defendre") { C.defend = true; S.mp = Math.min(s.mpMax, S.mp + D.config.defendre.mp); L(`🛡️ Tu te mets en garde (-${D.config.defendre.reduction} % de dégâts ce tour, +${D.config.defendre.mp} MP).`, "sys"); }
-  else if (a === "objet") { const o = O(arg); takeItems({ [arg]: 1 }); L(`${o.emoji} Tu utilises ${o.nom} : ${appliquerConso(o, C)}`, "good", { k: "soin", sym: o.effet?.mana_pct && !o.effet?.soin_pct ? "✦" : "✚", col: o.effet?.mana_pct && !o.effet?.soin_pct ? "#8ac8ff" : "#8fe39a" }); }
-  else if (a === "competence") utiliserCompetence(arg, s);
-  else if (a === "aiguiser") { S.tranchantUse = 0; const t = tranchantInfo(); L(`🪨 Tu aiguises ton arme : tranchant ${t.couleur.emoji} ${t.couleur.nom} retrouvé !`, "good", { k: "burst", sym: "✨" }); }
-  else if (a === "gardes") attaqueJoueur(s, { cibleGarde: true });
-  else { const n = s.passif.coups || 1; for (let i = 0; i < n && (C.mob.hp > 0 || C.gardes.length); i++) attaqueJoueur(s, {}); }
-  annonceChef();
-  if (vaincuC()) return viderLog(() => finCombat("victoire"));
-  viderLog(() => {
-    setTimeout(() => {
-      tourMob();
-      if (S.hp > 0) { finDeTourJoueur(); annonceChef(); }
-      viderLog(() => {
-        if (S.hp <= 0) return finCombat("ko");
-        if (vaincuC()) return finCombat("victoire");
-        C.tour++; C.lock = false; menuCombat(); majHUD();
-      });
-    }, 280);
-  });
-}
-const vaincuC = () => C.mob.hp <= 0 && (!C.mob.groupe || C.gardes.length === 0);
-function annonceChef() { if (!C.mob.groupe || C.mob.hp > 0 || C.chefMort || !C.gardes.length) return; C.chefMort = true; L(`💀 ${C.mob.chef || C.mob.nom} est vaincu ! Il reste ${C.gardes.length} × ${C.mob.groupe.nom} : achève-les !`, "good"); }
-// ----- Tour du monstre
-function touche(s, nom) { if (!chance(D.config.toucher_mob - s.esquive)) { L(`💨 Tu esquives ${nom} !`, "good"); return false; } return true; }
-function blesser(d, txt) { S.hp -= d; L(txt.replace("{d}", d), "bad", { k: "joueur", d }); }
-function tourMob() {
-  const m = C.mob, s = st();
-  for (const [k, e, n] of [["poisonMob", "☠️", "poison"], ["saignementMob", "🩸", "saignement"], ["brulureMob", "🔥", "brûlure"]]) if (C[k] && m.hp > 0) { m.hp -= C[k].degats; L(`${e} ${m.nom} subit ${C[k].degats} dégâts de ${n}.`, "good", { k: "mob", d: C[k].degats, col: "#9f9" }); if (--C[k].tours <= 0) C[k] = null; }
-  if (m.hp <= 0) { if (m.groupe && C.gardes.length) { attaqueGardes(s); finTourMob(); } return; }
-  if (C.etourdi) { C.etourdi = false; L(`💫 ${m.nom} est étourdi et ne peut pas attaquer !`, "good"); attaqueGardes(s); finTourMob(); return; }
-  for (const c of m.competences) if (c.recharge_restante > 0) c.recharge_restante--;
-  const pct = m.hp / m.hpMax * 100; let mult = 1; if (C.buffMob) mult += C.buffMob.pct / 100; if (C.malusAtkMob) mult *= 1 - C.malusAtkMob.pct / 100;
-  let fait = false;
-  for (const c of m.competences) {
-    if (fait) break;
-    switch (c.type) {
-      case "rage": if (!c.utilise && pct < c.seuil) { c.utilise = true; C.buffMob = { pct: c.atk_bonus, tours: c.duree }; C.malusDefMob = { valeur: c.def_malus || 0, tours: c.duree }; mult = 1 + c.atk_bonus / 100; L(`😡 ${c.nom} ! ${m.nom} devient fou de rage (+${c.atk_bonus} % ATK, -${c.def_malus || 0} DEF).`, "bad"); } break;
-      case "soin_self": if (!c.utilise && pct < c.seuil) { c.utilise = !!c.une_fois; m.hp = Math.min(m.hpMax, m.hp + c.soin); L(`💚 ${c.nom} : ${m.nom} récupère ${c.soin} HP.`, "bad"); fait = true; } break;
-      case "buff_renfort": if (pct < c.seuil && c.recharge_restante <= 0) { c.recharge_restante = c.recharge; C.buffMob = { pct: c.atk_bonus, tours: c.duree }; L(`🐺 ${c.nom} ! ${m.nom} gagne +${c.atk_bonus} % ATK pendant ${c.duree} tours.`, "bad");
-        if (c.renfort && chance(c.renfort_chance)) { C.gardes.push({ nom: c.renfort.nom, hp: c.renfort.hp, hpMax: c.renfort.hp, atk: c.renfort.atk }); L(`⚠️ Un ${c.renfort.nom} arrive en renfort !`, "bad"); } fait = true; } break;
-      case "absorption": if (pct < c.seuil && C.gardes.length && c.recharge_restante <= 0) { c.recharge_restante = c.recharge; const n = C.gardes.length, h = n * c.soin_par_garde; m.hp = Math.min(m.hpMax, m.hp + h); C.gardes = []; L(`🫧 ${c.nom} ! ${m.nom} avale ses ${n} garde(s) et récupère ${h} HP !`, "bad"); fait = true; } break;
-      case "invocation": { const seuil = (c.seuils || []).find(x => pct < x && !c.seuils_faits.includes(x)), per = c.tous_les && C.tour % c.tous_les === 0;
-        if (seuil !== undefined || per) { if (seuil !== undefined) c.seuils_faits.push(seuil); const n = pct < (c.seuil_bas || 0) ? c.nombre_bas : c.nombre; for (let i = 0; i < n; i++) C.gardes.push({ nom: c.garde.nom, hp: c.garde.hp, hpMax: c.garde.hp, atk: c.garde.atk }); L(`📯 ${c.nom} ! ${n} × ${c.garde.nom} apparaissent !`, "bad"); fait = true; } break; }
-      case "poison_periodique": if (c.tous_les && C.tour % c.tous_les === 0) { fait = true; if (!touche(s, c.nom)) break;
-        if (c.degats) blesser(degatsSurJoueur(c.degats * mult, s), `🎯 ${c.nom} : ${m.nom} t'inflige {d} dégâts.`); else L(`🌫️ ${c.nom} !`, "bad");
-        if (C.antidote) L("💚 Ton antidote te protège du poison.", "good"); else { let dp = c.poison; if (s.resistPoison) dp = Math.max(1, Math.round(dp * (1 - s.resistPoison / 100))); C.poisonJoueur = { degats: dp, tours: c.duree }; L(`☠️ Tu es empoisonné : ${dp} dégâts/tour pendant ${c.duree} tours.`, "bad"); } } break;
-      case "attaque_speciale": if (c.recharge_restante <= 0 && chance(c.chance)) { c.recharge_restante = c.recharge; fait = true; if (!touche(s, c.nom)) break; blesser(degatsSurJoueur(c.degats * mult, s), `💥 ${c.nom} ! ${m.nom} t'inflige {d} dégâts.`); } break;
-      case "vol": if (chance(c.chance)) { const ks = Object.keys(S.sac).filter(k => S.sac[k] > 0); if (!ks.length) break; fait = true;
-        const k = ks[rint(0, ks.length - 1)], n = Math.min(S.sac[k], c.nombre || 1); S.sac[k] -= n; if (S.sac[k] <= 0) delete S.sac[k]; L(`🧝 ${c.nom} ! ${m.nom} te vole ${O(k).emoji} ${O(k).nom} ×${n} dans ton sac !`, "bad"); } break;
-    }
-  }
-  if (!fait) {
-    const nom = m.attaque.nom || "son attaque";
-    if (touche(s, `l'attaque de ${m.nom}`)) { if (s.blocage && chance(s.blocage)) L("🛡️ Ton bouclier bloque complètement l'attaque !", "good", { k: "burst", sym: "🛡️" }); else blesser(degatsSurJoueur(m.atk * mult, s), `🩸 ${m.nom} utilise ${nom} : {d} dégâts.`); }
-  }
-  attaqueGardes(s); finTourMob();
-}
-function attaqueGardes(s) { for (const g of C.gardes) { if (S.hp <= 0) break; if (!chance(D.config.toucher_mob - s.esquive)) continue; blesser(degatsSurJoueur(g.atk, s), `🩸 ${g.nom} : {d} dégâts.`); } }
-function finTourMob() { if (C.buffMob && --C.buffMob.tours <= 0) C.buffMob = null; if (C.malusDefMob && --C.malusDefMob.tours <= 0) C.malusDefMob = null; if (C.malusAtkMob && --C.malusAtkMob.tours <= 0) C.malusAtkMob = null; }
-function finDeTourJoueur() {
-  const s = st();
-  if (C.poisonJoueur && S.hp > 0) { S.hp -= C.poisonJoueur.degats; L(`☠️ Le poison te fait perdre ${C.poisonJoueur.degats} HP.`, "bad", { k: "joueur", d: C.poisonJoueur.degats }); if (--C.poisonJoueur.tours <= 0) C.poisonJoueur = null; }
-  if (s.regen && S.hp > 0) S.hp = Math.min(s.hpMax, S.hp + s.regen);
-  if (C.regenJoueur && S.hp > 0) { S.hp = Math.min(s.hpMax, S.hp + C.regenJoueur.hp); L(`💚 +${C.regenJoueur.hp} HP (régénération).`, "good"); if (--C.regenJoueur.tours <= 0) C.regenJoueur = null; }
-  for (const k in C.recharges) if (C.recharges[k] > 0) C.recharges[k]--;
-  if (C.buffJoueur && --C.buffJoueur.tours <= 0) C.buffJoueur = null;
-}
-// ----- Récompenses
 function multEcartXp(nj, nm) { const E = D.config.xp_ecart, e = nj - nm; if (e < 0) return 1 + Math.min(E.bonus_max, E.bonus_par_niveau * -e) / 100; if (e >= E.zero_ecart) return 0; if (e >= E.malus_50_ecart) return .5; return 1; }
 function tirerLoot(loot, mult = 1) { const out = {}; for (const l of loot) if (chance(Math.min(100, l.chance * mult))) out[l.objet] = (out[l.objet] || 0) + rint(l.min, l.max); return out; }
-function finCombat(res) {
-  if (!C || C.fini) return; C.fini = true; const m = C.mob, ent = C.ent; S.stats.combats++;
-  const a = $("cact"); a.innerHTML = ""; $("csub").innerHTML = ""; const txt = [];
-  if (res === "victoire") {
-    let xp = m.xp * multEcartXp(S.niv, m.niveau) * bonusEvent("xp"); const premier = m.boss && !S.bossVaincus[m.id]; if (premier) xp *= D.config.premier_kill_boss_mult; xp = Math.floor(xp);
-    let or = rint(m.or[0], m.or[1]); const cl = S.classe && D.classes[S.classe]; if (cl?.or_pct) or *= 1 + cl.or_pct / 100; or = Math.round(or * bonusEvent("or"));
-    const dehors = !villageIci(); if (dehors) S.sacOr = (S.sacOr || 0) + or; else S.or += or;
-    const loot = tirerLoot(m.loot, bonusEvent("loot")), lt = [];
-    for (const [k, n] of Object.entries(loot)) { let g = n; if (O(k).secret) addItem(k, n); else g = ramasser(k, n); if (g) lt.push(`${O(k).emoji} ${O(k).nom} ×${g}`); if (O(k).secret) lt.push("🌟 (objet secret !)"); }
-    txt.push(`🏆 ${m.groupe ? m.nom + " : tout le groupe est vaincu !" : m.nom + " est vaincu !"}`, `✨ +${xp} XP${xp === 0 ? " (monstre trop faible pour toi)" : premier ? " (premier kill de boss : XP ×2 !)" : ""} · 🪙 +${or} or${dehors ? " (dans le sac)" : ""}`);
-    if (lt.length) txt.push("🎒 " + lt.join(", "));
-    S.tues[m.id] = (S.tues[m.id] || 0) + 1; if (map.region) S.killsZone[map.region] = (S.killsZone[map.region] || 0) + 1; if (m.rare) S.killsRares = (S.killsRares || 0) + 1;
-    if (S.huile && --S.huile.combats <= 0) { S.huile = null; txt.push("☠️ Ton huile empoisonnée est épuisée."); }
-    if (m.boss) { S.bossVaincus[m.id] = (S.bossVaincus[m.id] || 0) + 1; if (m.id === "roi_slime" || m.id === "empereur_slime") S.bossDernier = S.killsZone.coeur || 0; }
-    if (noelActif()) {
-      const F = D.config.noel.flocons; let fl = m.boss ? F.boss : Math.floor(1 + m.niveau / 10) * (m.noel ? F.mult_noel : 1) * (m.rare ? F.mult_rare : 1);
-      S.flocons += fl; txt.push(`❄️ +${fl} flocons`); if (m.noel) S.noelKills = (S.noelKills || 0) + 1;
-      if (m.id === "krampus" || m.id === "krampus_dore") { S.krampusDernier = S.noelKills; ajouterTitre(D.config.noel.krampus.titre); txt.push(`🏅 Titre : « ${D.config.noel.krampus.titre} »`); }
-      S.bossMondial = (S.bossMondial || 0) + m.hpMax; verifierBossMondial();
-      if (!m.boss && chance(D.config.noel.cadeau.chance)) { if (ramasser("cadeau_perdu", 1)) txt.push("🎁 Tu trouves un cadeau perdu dans la neige ! (il s'ouvrira au village)"); }
-      if (krampusPret() && map.id !== "bois" && !S.krampusVu) { S.krampusVu = true; txt.push("👹 Un rire glacial résonne dans le Bois Profond... Le Krampus est sorti de sa cachette !"); }
-    }
-    const qMsgs = progresKill(m.id, m.rare, m.boss); txt.push(...qMsgs);
-    txt.push(...gainXP(xp));
-    C.gardes = []; C.poisonMob = C.saignementMob = C.brulureMob = null; C.etourdi = false;
-    const i = mobs.indexOf(ent); if (i >= 0) mobs.splice(i, 1);
-    $("cbg").classList.add("mort"); setTimeout(() => { const bg = $("cbg"); bg.className = "apparait"; bg.textContent = ""; bg.style.backgroundImage = `url(img/evt_victoire.jpg)`; for (let k = 0; k < 12; k++) fxEl("burst", "🪙", $("cimg"), { "--dx": rnd(-140, 140).toFixed(0) + "px", "--dy": rnd(-90, 40).toFixed(0) + "px", "--d": k * 40 + "ms" }); son("coin"); }, 650);
-    if (PREFS.musique) fanfare("victoire"); else son("win");
-  } else if (res === "ko") {
-    const K2 = D.config.ko, gardeOr = Math.floor((S.sacOr || 0) * (1 - K2.perte_loot / 100)), perdu = {};
-    for (const [k, n] of Object.entries(S.sac)) { let g = 0; for (let i = 0; i < n; i++) if (!chance(K2.perte_loot)) g++; if (n - g) perdu[k] = n - g; if (g) S.sac[k] = g; else delete S.sac[k]; }
-    S.sacOr = gardeOr; const frais = Math.min(S.or, K2.frais_par_niveau * S.niv); S.or -= frais; S.stats.ko++;
-    txt.push("💀 K.O. ! Tu t'effondres...", `🏥 Tu te réveilles à l'hôpital de Firstia avec ${K2.hp_retour} % de tes HP.`, `📉 Tu perds ${K2.perte_loot} % du butin de ton sac${Object.keys(perdu).length ? " (" + Object.entries(perdu).map(([k, n]) => `${O(k).emoji}×${n}`).join(" ") + ")" : ""}.`, `💸 Frais d'hôpital : ${frais} or.`);
-    $("cbg").classList.add("gris"); setTimeout(() => { const bg = $("cbg"); bg.className = "apparait"; bg.textContent = ""; bg.style.backgroundImage = `url(img/evt_ko.jpg)`; }, 700); son("ko"); fanfare("ko");
-  } else txt.push("🏃 Tu t'es échappé.");
-  for (const t of txt) log(t, res === "ko" ? "bad" : "good");
-  majCombat();
-  const b = document.createElement("button"); b.className = "btn g"; b.style.gridColumn = "1/4"; b.textContent = "Continuer ▸"; a.appendChild(b);
-  b.onclick = () => {
-    $("combat").classList.add("hidden"); $("abtn").classList.remove("hidden"); $("hud").classList.remove("hidden"); $("joy").style.display = ""; enCombat = false; const fin = C; C = null;
-    if (res === "ko") { const s = st(); S.hp = Math.max(1, Math.round(s.hpMax * D.config.ko.hp_retour / 100)); S.mp = Math.ceil(s.mpMax / 2); transition(() => { entrerCarte("hopital_firstia", 4.5, 5.6); P.invuln = 3; }, 400); }
-    else if (res === "fuite") { P.invuln = 2.5; if (ent) ent.stun = 3; }
-    else { P.invuln = 1; }
-    if (S.hp <= 0) S.hp = 1; majHUD(); sauver(true);
-  };
-}
 
 // ---------------------------------------------------------------- ÉCRAN TITRE / CRÉATION
 function ecranTitre() {
@@ -2316,8 +2499,11 @@ function demarrer(nouveau, migre) {
   if (S.hp == null) { const s = st(); S.hp = s.hpMax; S.mp = s.mpMax; }
   if (!MAPS[S.map]) { S.map = "firstia"; S.x = 15.5; S.y = 12.6; }
   entrerCarte(S.map, S.x, S.y, true); majHUD(); sauver(true);
-  if (nouveau) seq("🌲 Forêt de l'Éveil", [`Bienvenue à Firstia, ${S.nom} !`, "Déplace-toi avec le joystick (glisse ton doigt sur la gauche de l'écran) ou les flèches du clavier.", "Le bouton A sert à parler, cueillir et interagir. Un ❗ ou une ⭐ au-dessus d'un habitant : il a une quête pour toi. Mais attention : une mauvaise réponse et il ne te parlera plus avant demain !", "Le tableau 📜 de chaque village propose des quêtes (3 en même temps au maximum).", "Hors des villages, ton butin va dans ton sac d'expédition. Si tu es K.O., tu en perds 75 % ! Il se range tout seul quand tu entres dans un village.", "Commence par les Plaines, à l'est. Aldric, près de la fontaine, aura une histoire pour toi au niveau 5."]);
-  else if (migre || S.migre) { delete S.migre; sauver(true); seq("🆕 Version 2.0", ["Le jeu a été entièrement refait avec TOUTES les données du bot givbot : monstres, objets, armes (15 par classe), compétences, sorts, 7 villages, 46 habitants, quêtes, histoire en 6 chapitres, forge, marchés du jour, sac d'expédition... et l'événement de Noël !", `Ton niveau ${S.niv} est conservé, et ton or aussi. Tes ${S.pts} points de stats sont à replacer (☰ → Profil). Les objets qui n'existent plus ont été remboursés en or.`, "C'est beaucoup plus dur : les zones demandent un niveau minimum (Rives 12, Bois 22, Cœur 35), le Roi Slime est niveau 50 et ne se réveille qu'après 30 monstres vaincus au Cœur de la Forêt.", S.classe ? `Tu restes ${D.classes[S.classe].nom}. ${S.equip.arme && S.equip.arme.id !== "gourdin_bois" ? `Ton arme est devenue : ${nomObj(S.equip.arme.id)}. ` : ""}La forge de Brom (Firstia) fabrique et fait évoluer les armes de ta classe : chacune a ses propres compétences.` : "Tu choisiras ta classe au niveau 10 (☰ → Profil)."]); }
+  if (nouveau) { S.vuAction = true; seq("🌲 Forêt de l'Éveil", [`Bienvenue à Firstia, ${S.nom} !`, "Déplace-toi avec le joystick (glisse ton doigt sur la gauche de l'écran) ou les flèches du clavier.", "Le gros bouton sert à parler, cueillir et interagir (💬). Un ❗ ou une ⭐ au-dessus d'un habitant : il a une quête pour toi. Mais attention : une mauvaise réponse et il ne te parlera plus avant demain !",
+    "⚔️ Les combats sont en temps réel ! Frappe avec ⚔️ (enchaîne pour faire des combos), esquive avec la roulade 🌀 (ça coûte de l'endurance, la barre verte). Quand une zone rouge apparaît au sol, le monstre va attaquer : sors-en vite !",
+    "🧪 Le bouton vert utilise un objet pendant le combat (⇄ pour changer). Les boutons violets sont tes compétences, débloquées par ton arme.", "Le tableau 📜 de chaque village propose des quêtes (3 en même temps au maximum).", "Hors des villages, ton butin va dans ton sac d'expédition. Si tu es K.O., tu en perds 75 % ! Il se range tout seul quand tu entres dans un village.", "Commence par les Plaines, à l'est. Aldric, près de la fontaine, aura une histoire pour toi au niveau 5."]); }
+  else if (!S.vuAction && !migre && !S.migre) { S.vuAction = true; sauver(true); seq("⚔️ Nouveau : combats en temps réel", ["Fini le tour par tour ! Les combats se passent maintenant directement sur la carte, comme dans Monster Hunter.", "⚔️ Frappe : appuie plusieurs fois pour enchaîner un combo. Avec une arme lourde (grande épée, marteau) ou un arc, garde appuyé pour charger un coup plus fort.", "🌀 Roulade : tu es invincible pendant la roulade. Elle coûte de l'endurance (la barre verte sous tes MP).", "⚠️ Quand une zone rouge apparaît au sol, le monstre prépare une attaque : sors de la zone ou roule au bon moment ! Juste après, il est sans défense : c'est le moment de frapper.", "🧪 Bouton vert : boire une potion ou aiguiser ton arme (🪨), ⇄ pour changer d'objet. Boutons violets : tes compétences (elles coûtent des MP, et chaque coup réussi te rend un peu de MP).", "Les boss ont 3 fois plus de HP qu'avant. Bonne chasse !"]); }
+  if (migre || S.migre) { delete S.migre; sauver(true); seq("🆕 Version 2.0", ["Le jeu a été entièrement refait avec TOUTES les données du bot givbot : monstres, objets, armes (15 par classe), compétences, sorts, 7 villages, 46 habitants, quêtes, histoire en 6 chapitres, forge, marchés du jour, sac d'expédition... et l'événement de Noël !", `Ton niveau ${S.niv} est conservé, et ton or aussi. Tes ${S.pts} points de stats sont à replacer (☰ → Profil). Les objets qui n'existent plus ont été remboursés en or.`, "C'est beaucoup plus dur : les zones demandent un niveau minimum (Rives 12, Bois 22, Cœur 35), le Roi Slime est niveau 50 et ne se réveille qu'après 30 monstres vaincus au Cœur de la Forêt.", S.classe ? `Tu restes ${D.classes[S.classe].nom}. ${S.equip.arme && S.equip.arme.id !== "gourdin_bois" ? `Ton arme est devenue : ${nomObj(S.equip.arme.id)}. ` : ""}La forge de Brom (Firstia) fabrique et fait évoluer les armes de ta classe : chacune a ses propres compétences.` : "Tu choisiras ta classe au niveau 10 (☰ → Profil)."]); }
 }
 
 // ---------------------------------------------------------------- ENTRÉES
@@ -2333,15 +2519,23 @@ function setupInput() {
   cv.addEventListener("pointermove", e => { if (e.pointerId !== jid) return; let dx = e.clientX - jx, dy = e.clientY - jy; const l = Math.hypot(dx, dy), mx = 50; if (l > mx) { dx = dx / l * mx; dy = dy / l * mx; } knob.style.transform = `translate(${dx}px,${dy}px)`; input.x = dx / mx; input.y = dy / mx; });
   const up = e => { if (e.pointerId !== jid) return; jid = null; input.x = input.y = 0; joy.style.display = "none"; };
   cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up);
-  $("abtn").addEventListener("pointerdown", e => { e.preventDefault(); if (S) initAudio(); interagir(); });
+  const ab = $("abtn"); ab.addEventListener("pointerdown", e => { e.preventDefault(); try { ab.setPointerCapture(e.pointerId); } catch (er) { } attaquePresse(); });
+  for (const ev of ["pointerup", "pointercancel", "lostpointercapture"]) ab.addEventListener(ev, () => attaqueRelache());
+  $("bRoul").addEventListener("pointerdown", e => { e.preventDefault(); roulade(); });
+  $("bObj").addEventListener("pointerdown", e => { e.preventDefault(); utiliserRapide(); });
+  $("bObjSw").addEventListener("pointerdown", e => { e.preventDefault(); changerObjet(); });
   $("menubtn").onclick = () => { if (!enCombat && !uiOuverte) ouvrirMenu(); };
   $("pclose").onclick = fermerPanel;
   addEventListener("keydown", e => {
     keys[e.code] = true;
-    if (e.code === "Space" || e.code === "KeyE" || e.code === "Enter") { if (!$("dlg").classList.contains("hidden")) { $("dlgch").firstElementChild?.click(); } else interagir(); e.preventDefault(); }
+    if (e.code === "Space" || e.code === "KeyE" || e.code === "Enter" || e.code === "KeyJ") { if (!$("dlg").classList.contains("hidden")) { if (!e.repeat) $("dlgch").firstElementChild?.click(); } else if (!e.repeat) attaquePresse(); e.preventDefault(); }
+    if ((e.code === "KeyK" || e.code === "ShiftLeft" || e.code === "ShiftRight") && !e.repeat) roulade();
+    if (/^Digit[1-4]$/.test(e.code) && !e.repeat) competence(+e.code.slice(5) - 1);
+    if (e.code === "KeyR" && !e.repeat) utiliserRapide();
+    if ((e.code === "KeyF" || e.code === "Tab") && !e.repeat) { changerObjet(); e.preventDefault(); }
     if (e.code === "Escape" || e.code === "KeyI") { if (!$("panel").classList.contains("hidden")) fermerPanel(); else if (S && !enCombat && !uiOuverte) ouvrirMenu(); }
   });
-  addEventListener("keyup", e => keys[e.code] = false);
+  addEventListener("keyup", e => { keys[e.code] = false; if (["Space", "KeyE", "Enter", "KeyJ"].includes(e.code)) attaqueRelache(); });
   addEventListener("blur", () => { for (const k in keys) keys[k] = false; });
   document.addEventListener("visibilitychange", () => { if (document.hidden && S && !enCombat) { S.x = P.x; S.y = P.y; sauver(true); } try { if (AC) document.hidden ? AC.suspend() : AC.resume(); } catch (e) { } });
   setInterval(() => { if (S && map && !enCombat) { S.x = P.x; S.y = P.y; } }, 1000);
@@ -2353,4 +2547,4 @@ const _sauver = sauver; sauver = function (sil) { if (S && map && !enCombat) { S
 if (!CanvasRenderingContext2D.prototype.roundRect) CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h) { this.rect(x, y, w, h); };
 cv = $("cv"); ctx = cv.getContext("2d"); resize(); addEventListener("resize", resize); setupInput();
 chargerDonnees().then(() => { defMaps(); ecranTitre(); requestAnimationFrame(boucle); }).catch(e => { $("tnew").textContent = "⚠️ Données introuvables (" + e.message + ")"; console.error(e); });
-window.__dbg = { M, PISTES, musique, initAudio, get S() { return S; }, set S(v) { S = v; }, get P() { return P; }, get mobs() { return mobs; }, get map() { return map; }, get parts() { return parts; }, get C() { return C; }, get D() { return D; }, lancerCombat, entrerCarte, MAPS, gainXP, action, interagir, cible, ouvrirMenu, ouvrirForge, ouvrirTableau, ouvrirMarche, migrer, st, spawnBoss, spawnKrampus, villageIci, sauver };
+window.__dbg = { M, PISTES, musique, initAudio, get S() { return S; }, set S(v) { S = v; }, get P() { return P; }, get mobs() { return mobs; }, get map() { return map; }, get parts() { return parts; }, get projs() { return projs; }, get D() { return D; }, entrerCarte, MAPS, gainXP, interagir, cible, ouvrirMenu, ouvrirForge, ouvrirTableau, ouvrirMarche, migrer, st, spawnBoss, spawnKrampus, spawnMob, villageIci, sauver, initMob, provoquer, frapperMob, attaquePresse, attaqueRelache, roulade, competence, utiliserRapide, changerObjet, enCombatAction, majBoutons, setInput(x, y) { input.x = x; input.y = y; } };

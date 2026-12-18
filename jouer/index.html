@@ -40,6 +40,32 @@ button{font:inherit;color:inherit;cursor:pointer;border:none}
 #abtn{position:fixed;right:calc(22px + env(safe-area-inset-right));bottom:calc(34px + env(safe-area-inset-bottom));width:78px;height:78px;border-radius:50%;background:radial-gradient(#e8b94a,#a67718);border:3px solid #fff6;font-weight:800;font-size:20px;color:#2b1d05;box-shadow:0 4px 12px #0008}
 #abtn.glow{animation:glow 1s infinite alternate}
 @keyframes glow{to{box-shadow:0 0 22px #ffd76a}}
+.en{height:5px;margin-top:3px}.en i{background:linear-gradient(#8ee06a,#4aa83a);transition:width .1s}.en.bas i{background:#e8a03a;animation:clign .3s infinite alternate}
+@keyframes clign{to{opacity:.4}}
+#abtn{z-index:6;touch-action:none;user-select:none;-webkit-user-select:none}
+#actions{position:fixed;inset:0;pointer-events:none;z-index:5}
+#actions button{pointer-events:auto;position:absolute;border-radius:50%;touch-action:none;user-select:none;-webkit-user-select:none;box-shadow:0 3px 10px #0008}
+#bRoul{right:calc(116px + env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));width:60px;height:60px;font-size:26px;background:radial-gradient(#7ab8e8,#2a5a8a);border:3px solid #fff5}
+#bObj{right:calc(188px + env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));width:52px;height:52px;font-size:22px;background:radial-gradient(#6ac87a,#2a6a3a);border:3px solid #fff5;display:flex;align-items:center;justify-content:center}
+#bObj small{position:absolute;right:-4px;bottom:-4px;background:#000c;border-radius:8px;padding:0 4px;font-size:11px;font-weight:800}
+#bObjSw{right:calc(244px + env(safe-area-inset-right));bottom:calc(26px + env(safe-area-inset-bottom));width:32px;height:32px;font-size:15px;background:#1a2418e6;border:2px solid #5b4a2c}
+#skills{position:absolute;right:calc(14px + env(safe-area-inset-right));bottom:calc(104px + env(safe-area-inset-bottom));display:flex;flex-direction:row-reverse;gap:8px;pointer-events:none}
+#skills .skill{position:relative;width:48px;height:48px;font-size:21px;background:radial-gradient(#a888e8,#4a2a8a);border:3px solid #fff5;overflow:hidden;display:flex;align-items:center;justify-content:center}
+#skills .skill small{position:absolute;bottom:1px;left:0;right:0;text-align:center;font-size:9px;font-weight:800;color:#cfe4ff;text-shadow:0 0 3px #000}
+#skills .skill i{position:absolute;left:0;right:0;bottom:0;background:#000b;height:0}
+#skills .skill.off{filter:grayscale(1) brightness(.7)}
+#bossbar{position:fixed;top:calc(8px + env(safe-area-inset-top));left:calc(50% + 100px);transform:translateX(-50%);width:min(40vw,380px);z-index:4;pointer-events:none;text-align:center}
+#bossbar b{font-size:14px;text-shadow:0 2px 3px #000;color:#ffd76a}
+#bossbar div{height:12px;background:#000b;border:2px solid #d8b04a;border-radius:7px;overflow:hidden;margin-top:2px}
+#bossbar i{display:block;height:100%;background:linear-gradient(#ff6a4a,#b8221a);transition:width .2s}
+#banniere{position:fixed;top:26%;left:50%;transform:translate(-50%,-50%);z-index:7;pointer-events:none;font-weight:900;font-size:20px;padding:8px 18px;border-radius:10px;opacity:0;white-space:nowrap;text-shadow:0 2px 4px #000}
+#banniere.mob{background:linear-gradient(90deg,#0000,#7a0a0acc,#0000);color:#ffd0c0}
+#banniere.joueur{background:linear-gradient(90deg,#0000,#2a3a8acc,#0000);color:#e8e0ff;top:18%}
+#banniere.on{animation:ban 1.6s ease-out}
+@keyframes ban{0%{opacity:0;transform:translate(-50%,-50%) scale(1.4)}12%{opacity:1;transform:translate(-50%,-50%) scale(1)}75%{opacity:1}100%{opacity:0}}
+#hurtflash{position:fixed;inset:0;pointer-events:none;z-index:3;box-shadow:inset 0 0 90px 30px #ff0000;opacity:0}
+#hurtflash.on{animation:hurt .45s ease-out}
+@keyframes hurt{0%{opacity:.8}100%{opacity:0}}
 #joy{position:fixed;width:120px;height:120px;border-radius:50%;background:#ffffff18;border:2px solid #ffffff40;pointer-events:none;display:none}
 #joy i{position:absolute;width:52px;height:52px;border-radius:50%;background:#ffffff55;left:34px;top:34px}
 /* panels */
@@ -174,12 +200,22 @@ input.name{width:100%;padding:10px;border-radius:8px;border:2px solid #6b5631;ba
     <div id="hudname"><span id="hn"></span><span><span id="hheure"></span> <span id="hor"></span></span></div>
     <div class="bar hp"><u id="hhpu"></u><i id="hhp"></i><b id="hhpt"></b></div>
     <div class="bar mp"><i id="hmp"></i><b id="hmpt"></b></div>
+    <div class="bar en"><i id="hend"></i></div>
     <div class="bar xp"><i id="hxp"></i></div>
   </div>
   <button id="menubtn">☰</button>
 </div>
 <div id="joy"><i></i></div>
+<div id="actions" class="hidden">
+  <div id="skills"></div>
+  <button id="bRoul" title="Roulade (Maj / K)">🌀</button>
+  <button id="bObj" title="Utiliser l'objet (R)"><span id="bObjI">🧪</span><small id="bObjN"></small></button>
+  <button id="bObjSw" title="Changer d'objet (F)">⇄</button>
+</div>
 <button id="abtn" class="hidden">A</button>
+<div id="bossbar" class="hidden"><b id="bossnom"></b><div><i id="bosshp"></i></div></div>
+<div id="banniere"></div>
+<div id="hurtflash"></div>
 <div id="zonetoast"></div>
 <div id="toast"></div>
 <div id="fade"></div>
