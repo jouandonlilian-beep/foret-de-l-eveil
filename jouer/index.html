@@ -43,6 +43,16 @@ button{font:inherit;color:inherit;cursor:pointer;border:none}
 .en{height:5px;margin-top:3px}.en i{background:linear-gradient(#8ee06a,#4aa83a);transition:width .1s}.en.bas i{background:#e8a03a;animation:clign .3s infinite alternate}
 @keyframes clign{to{opacity:.4}}
 #abtn{z-index:6;touch-action:none;user-select:none;-webkit-user-select:none}
+#abtn::after{content:"";position:absolute;inset:-3px;border-radius:50%;pointer-events:none;background:conic-gradient(rgba(0,0,0,.55) calc(var(--cd,0) * 360deg),transparent 0)}
+#abtn.fincd::after{background:conic-gradient(rgba(110,10,0,.62) calc(var(--cd,0) * 360deg),transparent 0)}
+#abtn.refus{animation:refus .25s}
+@keyframes refus{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+#combo{position:fixed;right:calc(22px + env(safe-area-inset-right));bottom:calc(118px + env(safe-area-inset-bottom));width:78px;display:flex;justify-content:center;gap:4px;pointer-events:none;z-index:6}
+#combo i{width:9px;height:9px;border-radius:50%;border:2px solid #fff9;background:#0007;transition:background .1s,transform .1s}
+#combo i.der{width:12px;height:12px;margin-top:-1px;border-color:#ffd76a}
+#combo i.on{background:#fff;transform:scale(1.15)}
+#combo i.or{background:#ffd76a;transform:scale(1.35);box-shadow:0 0 8px #ffd76a}
+#combo.recharge i{border-color:#ff8a7a88;background:#5a0a0a99}
 #actions{position:fixed;inset:0;pointer-events:none;z-index:5}
 #actions button{pointer-events:auto;position:absolute;border-radius:50%;touch-action:none;user-select:none;-webkit-user-select:none;box-shadow:0 3px 10px #0008}
 #bRoul{right:calc(116px + env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));width:60px;height:60px;font-size:26px;background:radial-gradient(#7ab8e8,#2a5a8a);border:3px solid #fff5}
@@ -160,6 +170,7 @@ input.name{width:100%;padding:10px;border-radius:8px;border:2px solid #6b5631;ba
   #hudbox{max-width:280px;padding:4px 8px}
   #menubtn{width:42px;height:42px}
   #abtn{width:70px;height:70px;bottom:calc(20px + env(safe-area-inset-bottom));right:calc(24px + env(safe-area-inset-right))}
+  #combo{right:calc(24px + env(safe-area-inset-right));bottom:calc(93px + env(safe-area-inset-bottom));width:70px}
   #combat{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto auto auto;padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
   #cimg{grid-column:1;grid-row:1/5;height:auto}
   #cimg:after{background:linear-gradient(90deg,#0000 75%,#0d140c)}
@@ -213,6 +224,7 @@ input.name{width:100%;padding:10px;border-radius:8px;border:2px solid #6b5631;ba
   <button id="bObjSw" title="Changer d'objet (F)">⇄</button>
 </div>
 <button id="abtn" class="hidden">A</button>
+<div id="combo"></div>
 <div id="bossbar" class="hidden"><b id="bossnom"></b><div><i id="bosshp"></i></div></div>
 <div id="banniere"></div>
 <div id="hurtflash"></div>

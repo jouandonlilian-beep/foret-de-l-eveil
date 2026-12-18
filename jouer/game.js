@@ -903,7 +903,7 @@ function boucle(t) {
   let dt = Math.min(.05, (t - last) / 1000 || 0); last = t;
   if (ralenti > 0) { ralenti -= dt; dt *= .35; }
   if (S && map && !enCombat && !uiOuverte && !transit) { if (hitStop > 0) hitStop -= dt; else maj(dt); majTextes(dt); }
-  boutonsT -= dt; if (S && map && boutonsT <= 0) { boutonsT = .1; majBoutons(); }
+  boutonsT -= dt; if (S && map && boutonsT <= 0) { boutonsT = .1; majBoutons(); } if (S && map) majCombo();
   if (S && map && !enCombat) { majParticules(dt, t / 1000); if (fete && !uiOuverte) celebrer(); }
   if (S && map) dessiner(t / 1000);
   musiqueT -= dt; if (S && musiqueT <= 0 && M.out) { musiqueT = .5; musique(PREFS.musique ? pisteVoulue() : null); }
@@ -1907,6 +1907,7 @@ function ouvrirMenu(onglet = "profil") {
   if (onglet === "equip") {
     for (const sl of SLOTS) { if (sl === "grimoire" && S.classe !== "mage") continue; if (sl === "accessoire2" && S.niv < D.config.paliers.accessoire_2) continue; const e = S.equip[sl];
       h += ligne(`${NOMS_SLOTS[sl]} : ${e ? nomObj(encoder(e.id, e.plus)) : "<i class='muted'>vide</i>"}`, e ? descObj(e.id) : "", e ? `<button class="btn" data-de="${sl}">Retirer</button>` : ""); }
+    { const stl = styleArme(); h += `<p class="muted">⚔️ Combo : ${stl.coups.map((c, i) => i === stl.coups.length - 1 ? "★ " + c.nom : c.nom).join(" → ")}${stl.charge ? " · garde appuyé pour un coup chargé" : ""}<br>⏱️ Entre deux coups : ${fmtS(stl.delai)} s · pause après le combo : ${fmtS(stl.fin)} s</p>`; }
     const tr = tranchantInfo(); if (tr) h += `<p class="muted">Tranchant : ${tr.couleur.emoji} ${tr.couleur.nom} (${tr.reste}/${tr.total}, dégâts ×${tr.mult}). Il baisse à chaque coup : aiguise ton arme en combat (🪨) ou dors à l'auberge.</p>`;
     h += `<h3>Équipements dans l'inventaire</h3>`; let n = 0;
     for (const k of Object.keys(S.inv).sort()) { const { id } = decoder(k); if (O(id).type !== "equipement") continue; n++; const err = verifierEquip(id);
@@ -1947,7 +1948,7 @@ function ouvrirMenu(onglet = "profil") {
       + ligne("🔉 Volume de la musique", Math.round(PREFS.volMus * 100) + " %", `<button class="btn" data-o="vm-">−</button><button class="btn" data-o="vm+">+</button>`)
       + ligne("🔊 Bruitages", "", `<button class="btn ${PREFS.sons ? "g" : ""}" data-o="sfx">${PREFS.sons ? "Activés" : "Coupés"}</button>`)
       + `<br><button class="btn g" data-o="save" style="width:100%">💾 Sauvegarder</button><br><br><button class="btn r" data-o="reset" style="width:100%">🗑️ Effacer la partie</button>
-      <p class="muted">Joystick (glisser à gauche) ou flèches/ZQSD pour bouger. ⚔️ (Espace ou J) : frapper, et parler près d'un habitant. Garde appuyé avec une arme lourde ou un arc pour charger. 🌀 (Maj ou K) : roulade. Compétences : boutons ronds (1 à 4). 🧪 (R) : utiliser l'objet, ⇄ (F) : changer d'objet. ☰ ou Échap : ce menu.<br><br>Version 2.0 : toutes les données (monstres, objets, quêtes, habitants, recettes) viennent du bot givbot. Ce qui n'existe qu'à plusieurs (classement, dons entre joueurs, groupes) n'est pas dans le jeu solo.</p>`;
+      <p class="muted">Joystick (glisser à gauche) ou flèches/ZQSD pour bouger. ⚔️ (Espace ou J) : frapper (appuie plusieurs fois pour un combo, puis pause), et parler près d'un habitant. Garde appuyé avec une arme lourde ou un arc pour charger. 🌀 (Maj ou K) : roulade. Compétences : boutons ronds (1 à 4). 🧪 (R) : utiliser l'objet, ⇄ (F) : changer d'objet. ☰ ou Échap : ce menu.<br><br>Version 2.0 : toutes les données (monstres, objets, quêtes, habitants, recettes) viennent du bot givbot. Ce qui n'existe qu'à plusieurs (classement, dons entre joueurs, groupes) n'est pas dans le jeu solo.</p>`;
   }
   ouvrirPanel("☰ Menu", h, tabs);
   bind("button[data-st]", d => { if (!S.pts) return; S.base[d.st]++; S.pts--; limiterVie(); sauver(true); ouvrirMenu("profil"); });
@@ -1981,19 +1982,22 @@ function creerMob(id, rare) {
   return m;
 }
 // Styles d'armes : portée (cases), angle du coup (radians), combo (multiplicateurs), durée d'un coup, temps de récupération
+// Styles d'armes. coups = le combo (un appui = un coup) ; delai = attente entre deux coups ; fin = pause après le dernier coup du combo
+// m = multiplicateur de dégâts ; zone = coup tout autour ; hits = touches multiples ; multi = plusieurs projectiles ; perce = traverse ; explosion = rayon
 const STYLES = {
-  aucun: { portee: 1.2, angle: 1.9, combo: [1, 1.2], duree: .36, recup: .12 },
-  epee_bouclier: { portee: 1.3, angle: 2, combo: [.9, .9, 1.3], duree: .28, recup: .08, bouclier: true },
-  grande_epee: { portee: 1.8, angle: 2.6, combo: [1.3, 1.6], duree: .52, recup: .2, charge: true, lourd: true },
-  marteau: { portee: 1.45, angle: 2.3, combo: [1.2, 1.5], duree: .46, recup: .18, charge: true, lourd: true },
-  doubles_lames: { portee: 1.1, angle: 1.8, combo: [.5, .5, .55, .8], duree: .17, recup: .05 },
-  dague: { portee: 1.05, angle: 1.6, combo: [.7, .75, 1.15], duree: .2, recup: .06, dos: true },
-  masse: { portee: 1.3, angle: 2, combo: [1, 1.1, 1.35], duree: .34, recup: .1 },
-  arc: { tir: "fleche", vitesse: 15, portee: 8, combo: [1], duree: .36, recup: .1, charge: true },
-  arbalete: { tir: "carreau", vitesse: 19, portee: 9, combo: [1.35], duree: .6, recup: .12 },
-  baton: { tir: "orbe", vitesse: 9, portee: 7, combo: [1, 1, 1.3], duree: .4, recup: .1, magique: true },
-  orbe: { tir: "orbe", vitesse: 11, portee: 7, combo: [.8, .8], duree: .3, recup: .08, magique: true },
+  aucun: { portee: 1.2, angle: 1.9, duree: .34, delai: .2, fin: .7, coups: [{ nom: "Coup", m: 1 }, { nom: "Gros coup", m: 1.5, secousse: .12 }] },
+  epee_bouclier: { portee: 1.3, angle: 2, duree: .26, delai: .14, fin: .6, bouclier: true, coups: [{ nom: "Taille", m: .9 }, { nom: "Revers", m: .95 }, { nom: "Coup de bouclier", m: 1.35, etourdir: 25, recul: 2.5 }] },
+  grande_epee: { portee: 1.8, angle: 2.6, duree: .5, delai: .32, fin: 1.1, charge: true, lourd: true, coups: [{ nom: "Frappe", m: 1.3 }, { nom: "Balayage", m: 1.4, angle: 3.6 }, { nom: "Coup vertical", m: 2.1, angle: 1.4, portee: 2.1, secousse: .3, duree: 1.2 }] },
+  marteau: { portee: 1.45, angle: 2.3, duree: .44, delai: .3, fin: 1, charge: true, lourd: true, coups: [{ nom: "Coup", m: 1.2 }, { nom: "Coup montant", m: 1.35, choc: 1 }, { nom: "Fracas", m: 1.9, zone: 2, choc: 2, secousse: .35, duree: 1.2 }] },
+  doubles_lames: { portee: 1.1, angle: 1.8, duree: .16, delai: .06, fin: .75, coups: [{ nom: "Entaille", m: .5 }, { nom: "Entaille", m: .5 }, { nom: "Double entaille", m: .6, hits: 2 }, { nom: "Tourbillon", m: .45, zone: 1.6, hits: 3, duree: 1.6 }] },
+  dague: { portee: 1.05, angle: 1.6, duree: .19, delai: .08, fin: .6, dos: true, coups: [{ nom: "Estoc", m: .7 }, { nom: "Estoc", m: .75 }, { nom: "Coup bas", m: 1.2, saigne: true, crit: 25 }] },
+  masse: { portee: 1.3, angle: 2, duree: .32, delai: .2, fin: .75, coups: [{ nom: "Coup", m: 1 }, { nom: "Revers", m: 1.1 }, { nom: "Jugement", m: 1.45, zone: 1.5, soin: 3, secousse: .15 }] },
+  arc: { tir: "fleche", vitesse: 15, portee: 8, duree: .32, delai: .28, fin: .9, charge: true, coups: [{ nom: "Tir", m: .9 }, { nom: "Tir", m: .9 }, { nom: "Tir triple", m: .8, multi: 3 }] },
+  arbalete: { tir: "carreau", vitesse: 19, portee: 9, duree: .5, delai: .5, fin: 1.1, coups: [{ nom: "Carreau", m: 1.3 }, { nom: "Carreau", m: 1.3 }, { nom: "Carreau perçant", m: 1.8, perce: true }] },
+  baton: { tir: "orbe", vitesse: 9, portee: 7, duree: .38, delai: .26, fin: .9, magique: true, coups: [{ nom: "Orbe", m: 1 }, { nom: "Orbe", m: 1 }, { nom: "Nova", m: 1.6, explosion: 1.4 }] },
+  orbe: { tir: "orbe", vitesse: 11, portee: 7, duree: .28, delai: .16, fin: .8, magique: true, coups: [{ nom: "Éclat", m: .75 }, { nom: "Éclat", m: .75 }, { nom: "Éclat", m: .8 }, { nom: "Rafale", m: .6, multi: 3 }] },
 };
+const fmtS = v => String(+v.toFixed(2)).replace(".", ",");
 // Façon d'attaquer de chaque monstre
 const PAT = {
   slime: { k: "saut", portee: 2.4, rayon: .9, prep: .6, act: .45, recup: .8, cd: [1.4, 2.2], vit: 1.3 },
@@ -2049,12 +2053,14 @@ function provoquer(m) {
 function attaquePresse() {
   if (!S || uiOuverte || transit || P.etat === "ko") return; initAudio();
   const c = cible(); if (c && !enCombatAction()) { interagir(); return; }
-  if (P.btn) return; P.btn = true; P.btnT = 0; P.buf = styleArme().charge && P.etat === "libre" ? 0 : .3;
+  if (P.btn) return; P.btn = true; P.btnT = 0;
+  if (P.finCd && P.cdT > .15) { P.buf = 0; const ab = $("abtn"); ab.classList.remove("refus"); void ab.offsetWidth; ab.classList.add("refus"); return; }
+  P.buf = styleArme().charge && P.etat === "libre" && P.cdT <= 0 ? 0 : .35;
 }
 function attaqueRelache() {
   if (!P.btn) return; P.btn = false;
   if (P.etat === "charge") { const niv = P.charge >= 1.1 ? 2 : P.charge >= .55 ? 1 : 0; lancerAttaque(niv); }
-  else if (styleArme().charge && P.btnT <= .22) P.buf = .3;
+  else if (styleArme().charge && P.btnT <= .22 && !(P.finCd && P.cdT > .15)) P.buf = .35;
 }
 function cibleAuto(portee) {
   let best = null, bs = 1e9;
@@ -2063,36 +2069,47 @@ function cibleAuto(portee) {
 }
 function viser(portee) { const m = cibleAuto(portee); if (m) { P.ang = Math.atan2(m.y - P.y, m.x - P.x); P.dir = dirDeAng(P.ang); } return m; }
 function lancerAttaque(niveauCharge = -1) {
-  const stl = styleArme();
-  if (niveauCharge < 0) P.combo = P.comboT > 0 ? (P.combo + 1) % stl.combo.length : 0; else P.combo = stl.combo.length - 1;
-  P.etat = "attaque"; P.et = 0; P.ed = stl.duree * (niveauCharge >= 0 ? 1.15 : 1); P.frappe = false; P.buf = 0; P.charge = 0;
-  P.mult = stl.combo[P.combo] * (niveauCharge >= 0 ? [1.2, 1.7, 2.4][niveauCharge] : 1); P.niveauCharge = niveauCharge;
-  viser(stl.tir ? stl.portee : stl.portee + 1.6);
+  const stl = styleArme(), n = stl.coups.length, i = niveauCharge >= 0 ? n - 1 : P.comboT > 0 ? Math.min(P.combo, n - 1) : 0, c = stl.coups[i];
+  P.coup = c; P.coupI = i; P.etat = "attaque"; P.et = 0; P.ed = stl.duree * (c.duree || 1) * (niveauCharge >= 0 ? 1.15 : 1); P.frappe = false; P.buf = 0; P.charge = 0;
+  P.mult = c.m * (niveauCharge >= 0 ? [1.2, 1.7, 2.4][niveauCharge] : 1); P.niveauCharge = niveauCharge; P.finCombo = i === n - 1 || niveauCharge >= 0;
+  viser(stl.tir ? stl.portee : (c.zone || c.portee || stl.portee) + 1.6);
   if (!stl.tir) son("swing");
+  if (niveauCharge >= 0) texte(P.x, P.y - 1.6, ["Coup chargé", "Coup chargé ★", "Coup chargé ★★"][niveauCharge], "#ffd76a", true);
+  else if (n > 1 && i > 0) texte(P.x, P.y - 1.6, P.finCombo ? `★ ${c.nom} !` : c.nom, P.finCombo ? "#ffd76a" : "#e8f0ff", P.finCombo);
 }
 function frappeJoueur() {
-  const stl = styleArme(), s = sc();
+  const stl = styleArme(), s = sc(), c = P.coup || {};
   if (stl.tir) {
     const fl = s.passif.fleches && S.fleches ? S.fleches.type : null, mag = !!stl.magique || s.attaqueMagique;
-    tirer({ de: "p", k: stl.tir, x: P.x + Math.cos(P.ang) * .4, y: P.y - .35 + Math.sin(P.ang) * .4, ang: P.ang, v: stl.vitesse, portee: stl.portee, mult: P.mult, o: { magique: mag, fleche: !!fl, perce: P.niveauCharge >= 2 } });
-    if (P.niveauCharge >= 1 && stl.tir === "fleche") for (const da of [-.14, .14]) tirer({ de: "p", k: "fleche", x: P.x, y: P.y - .35, ang: P.ang + da, v: stl.vitesse, portee: stl.portee, mult: P.mult * .5, o: {} });
+    const multi = c.multi || (P.niveauCharge >= 1 && stl.tir === "fleche" ? 3 : 1);
+    for (let k = 0; k < multi; k++) { const centre = k === (multi - 1) / 2 || multi === 1, da = multi > 1 ? (k - (multi - 1) / 2) * .16 : 0;
+      tirer({ de: "p", k: stl.tir, x: P.x + Math.cos(P.ang) * .4, y: P.y - .35 + Math.sin(P.ang) * .4, ang: P.ang + da, v: stl.vitesse, portee: stl.portee, mult: P.mult * (centre ? 1 : .7), o: { magique: mag, fleche: centre && !!fl, perce: !!c.perce || P.niveauCharge >= 2, explosion: c.explosion || 0 }, col: c.explosion ? "#e0a0ff" : undefined }); }
     son(mag ? "magie" : "tir"); return;
   }
-  let touche = 0;
+  const portee = c.zone || c.portee || stl.portee, angle = c.angle || stl.angle; let touche = false;
   for (const m of [...mobs]) {
     if (m.hp <= 0 || m.apparition > 0) continue; const dx = m.x - P.x, dy = m.y - (P.y - .1), d = Math.hypot(dx, dy);
-    if (d - m.r > stl.portee || (d > .5 && angDiff(Math.atan2(dy, dx), P.ang) > stl.angle / 2 + .25)) continue;
-    let o = {}; if (stl.dos && m.etat !== "poursuit" && angDiff(Math.atan2(-dy, -dx), m.ang) < 1.2) o.critBonus = 30;
-    frapperMob(m, P.mult, o); touche++;
+    if (d - m.r > portee || (!c.zone && d > .5 && angDiff(Math.atan2(dy, dx), P.ang) > angle / 2 + .25)) continue;
+    const o = { critBonus: c.crit || 0, choc: c.choc || 0 }; if (stl.dos && m.etat !== "poursuit" && angDiff(Math.atan2(-dy, -dx), m.ang) < 1.2) o.critBonus += 30;
+    touche = true; frapperMob(m, P.mult, o);
+    for (let k = 1; k < (c.hits || 1); k++) setTimeout(() => { if (m.hp > 0 && m.mort === undefined) frapperMob(m, P.mult, { choc: 0 }); }, k * 75);
+    if (m.hp > 0) {
+      if (c.etourdir && chance(c.etourdir)) etourdirMob(m, 1.4);
+      if (c.recul && !m.s.boss) { const a = Math.atan2(dy, dx); m.kx += Math.cos(a) * c.recul * 2; m.ky += Math.sin(a) * c.recul * 2; }
+      if (c.saigne) etatMob(m, "saignement", Math.max(2, Math.round(s.atk * .25)), 3);
+    }
   }
-  for (let i = 0; i < 6; i++) { const a = P.ang + rnd(-stl.angle / 2, stl.angle / 2); emettre("poussiere", P.x + Math.cos(a) * stl.portee * .8, P.y + Math.sin(a) * stl.portee * .8, { vie: .3 }); }
-  if (stl.lourd && P.niveauCharge >= 1) { secouer(.25); son("boum"); }
+  if (c.soin && touche) { const av = S.hp; S.hp = Math.min(s.hpMax, S.hp + Math.max(1, Math.round(s.hpMax * c.soin / 100))); if (S.hp > av) texte(P.x, P.y - 1.2, "+" + (S.hp - av), "#8fe39a"); }
+  if (c.zone) onde(P.x, P.y, c.zone, P.finCombo ? "#ffd76a" : "#ffffffaa");
+  if (c.secousse && touche) secouer(c.secousse);
+  for (let i = 0; i < 6; i++) { const a = c.zone ? rnd(0, 6.28) : P.ang + rnd(-angle / 2, angle / 2); emettre("poussiere", P.x + Math.cos(a) * portee * .8, P.y + Math.sin(a) * portee * .8, { vie: .3 }); }
+  if (stl.lourd && (P.niveauCharge >= 1 || P.finCombo)) { secouer(.25); son("boum"); }
 }
 function roulade() {
   if (!S || uiOuverte || transit) return; initAudio();
   if (P.etat === "ko" || P.etat === "roulade" || (P.etat === "touche" && P.et < .15)) return;
   if (P.endu < 25) { texte(P.x, P.y - 1.2, "Fatigué…", "#ffd76a"); return; }
-  P.endu -= 25; P.enduT = .6; P.etat = "roulade"; P.et = 0; P.ed = .36; P.charge = 0;
+  P.endu -= 25; P.enduT = .6; P.etat = "roulade"; P.et = 0; P.ed = .36; P.charge = 0; P.combo = 0; P.comboT = 0; P.buf = 0;
   let ix = input.x, iy = input.y; if (keys.ArrowLeft || keys.KeyA || keys.KeyQ) ix = -1; if (keys.ArrowRight || keys.KeyD) ix = 1; if (keys.ArrowUp || keys.KeyW || keys.KeyZ) iy = -1; if (keys.ArrowDown || keys.KeyS) iy = 1;
   const a = Math.hypot(ix, iy) > .2 ? Math.atan2(iy, ix) : P.ang; P.rx = Math.cos(a); P.ry = Math.sin(a); P.ang = a; P.dir = dirDeAng(a); son("roulade");
   for (let i = 0; i < 5; i++) emettre("poussiere", P.x + rnd(-.2, .2), P.y + .3, { vie: .5 });
@@ -2234,7 +2251,7 @@ function blesserJoueur(m, base, o = {}) {
   if (s.blocage && P.etat !== "attaque" && angDiff(a, P.ang) < 1.4 && chance(s.blocage)) { texte(P.x, P.y - 1.3, "🛡️ Bloqué", "#ffe6a8"); P.kx -= Math.cos(a) * 2; P.ky -= Math.sin(a) * 2; son("hit"); P.invuln = .25; return false; }
   let mult = 1; if (m.buff) mult += m.buff.pct / 100; if (m.rage) mult += m.rage / 100; if (m.malus) mult *= 1 - m.malus.pct / 100;
   const d = Math.max(1, Math.round(base * mult * (1 - reductionDef(s.def))));
-  S.hp -= d; P.invuln = .6; P.etat = "touche"; P.et = 0; P.ed = .28; P.charge = 0; P.kx = -Math.cos(a) * (o.fort ? 7 : 4); P.ky = -Math.sin(a) * (o.fort ? 7 : 4);
+  S.hp -= d; P.invuln = .6; P.etat = "touche"; P.et = 0; P.ed = .28; P.charge = 0; P.combo = 0; P.comboT = 0; P.buf = 0; P.kx = -Math.cos(a) * (o.fort ? 7 : 4); P.ky = -Math.sin(a) * (o.fort ? 7 : 4);
   texte(P.x, P.y - 1.3, "-" + d, "#ff6b5b", o.fort); secouer(o.fort ? .45 : .22); hitStop = Math.max(hitStop, .06); son("hurt");
   const hf = $("hurtflash"); hf.classList.remove("on"); void hf.offsetWidth; hf.classList.add("on");
   if (o.poison) { if (P.antidote > 0) texte(P.x, P.y - 1.7, "💚 Antidote", "#8fe39a"); else { let dp = o.poison; if (s.resistPoison) dp = Math.max(1, Math.round(dp * (1 - s.resistPoison / 100))); P.poison = { deg: dp, t: (o.duree || 3) * 1.5, tick: 1.5 }; texte(P.x, P.y - 1.7, "☠️ Empoisonné", "#bfa"); } }
@@ -2283,7 +2300,9 @@ function majJoueurAction(dt, ix, iy) {
     case "touche": P.et += dt; P.moving = false; if (P.et >= P.ed) P.etat = "libre"; return;
     case "attaque": P.et += dt; if (!stl.tir && P.et < P.ed * .4) bouge(P, Math.cos(P.ang) * 1.6 * dt, Math.sin(P.ang) * 1.6 * dt);
       if (!P.frappe && P.et >= P.ed * .45) { P.frappe = true; frappeJoueur(); }
-      if (P.et >= P.ed) { P.etat = "libre"; P.comboT = .5; P.cdT = stl.recup; }
+      if (P.et >= P.ed) { P.etat = "libre";
+        if (P.finCombo) { P.combo = 0; P.comboT = 0; P.cdT = P.cdMax = stl.fin; P.finCd = true; }
+        else { P.combo = P.coupI + 1; P.cdT = P.cdMax = stl.delai; P.comboT = stl.delai + .6; P.finCd = false; } }
       P.moving = false; vit = 0; break;
     case "competence": P.et += dt; P.moving = false; if (P.effet) P.effet.t += dt; if (P.et >= P.ed) { P.etat = "libre"; P.effet = null; } vit = 0; break;
     case "charge": P.charge = Math.min(1.3, P.charge + dt); vit = 1.2; if (P.charge > .55 && P.charge - dt <= .55 || P.charge >= 1.1 && P.charge - dt < 1.1) { son("pick"); for (let i = 0; i < 6; i++) emettre("etincelle", P.x + rnd(-.4, .4), P.y - .5, { vy: -rnd(.4, 1), vie: .5 }); } if (dirIn) P.ang = Math.atan2(iy, ix); break;
@@ -2291,10 +2310,9 @@ function majJoueurAction(dt, ix, iy) {
   }
   if (P.etat === "libre") {
     if (P.bufComp !== undefined) { const i = P.bufComp; P.bufComp = undefined; competence(i); }
-    else if (stl.charge && P.btn && P.btnT > .22 && P.buf <= 0) { P.etat = "charge"; P.charge = 0; }
-    else if ((P.buf > 0 || (P.btn && !stl.charge)) && (P.cdT || 0) <= 0) lancerAttaque();
+    else if (stl.charge && P.btn && P.btnT > .22 && P.buf <= 0 && (P.cdT || 0) <= 0) { P.etat = "charge"; P.charge = 0; P.combo = 0; P.comboT = 0; }
+    else if (P.buf > 0 && (P.cdT || 0) <= 0) lancerAttaque();
   }
-  if (P.etat === "attaque" && P.buf > 0 && P.et > P.ed * .55 && P.comboT <= 0) { /* le prochain coup partira à la fin de celui-ci */ }
   P.moving = dirIn && vit > 0;
   if (P.moving) {
     bouge(P, ix * vit * dt, iy * vit * dt);
@@ -2389,7 +2407,7 @@ function majProjectiles(dt) {
   for (const p of projs) {
     const st2 = Math.hypot(p.vx, p.vy) * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.dist += st2; p.ang = Math.atan2(p.vy, p.vx);
     if (p.dist > p.portee || solide(map, Math.floor(p.x), Math.floor(p.y + .35))) { p.fini = true; for (let i = 0; i < 4; i++) emettre("eclat", p.x, p.y, { vx: rnd(-1, 1), vy: rnd(-1, 1), vie: .25, c: p.col || "#fff" }); continue; }
-    if (p.de === "p") { for (const m of mobs) { if (m.hp <= 0 || m.apparition > 0 || p.deja.has(m)) continue; if (Math.hypot(m.x - p.x, m.y - .35 - p.y) < m.r + p.r) { p.deja.add(m); frapperMob(m, p.mult, p.o); if (!p.o.perce) { p.fini = true; break; } } } }
+    if (p.de === "p") { for (const m of mobs) { if (m.hp <= 0 || m.apparition > 0 || p.deja.has(m)) continue; if (Math.hypot(m.x - p.x, m.y - .35 - p.y) < m.r + p.r) { p.deja.add(m); frapperMob(m, p.mult, p.o); if (p.o.explosion) { for (const o2 of [...mobs]) if (o2 !== m && o2.hp > 0 && Math.hypot(o2.x - p.x, o2.y - .35 - p.y) < p.o.explosion + o2.r) frapperMob(o2, p.mult * .6, { ...p.o, explosion: 0 }); onde(p.x, p.y + .35, p.o.explosion, "#d8a8ff"); secouer(.12); p.fini = true; break; } if (!p.o.perce) { p.fini = true; break; } } } }
     else if (Math.hypot(P.x - p.x, P.y - .35 - p.y) < .4 + p.r) { p.fini = true; blesserJoueur(p.m, p.base, {}); for (let i = 0; i < 6; i++) emettre("eclat", p.x, p.y, { vx: rnd(-1.5, 1.5), vy: rnd(-1.5, 1.5), vie: .3, c: "#fff" }); }
     if (p.k === "orbe" || p.k === "sort") emettre("eclat", p.x, p.y, { vie: .25, c: p.col || "#b8a8ff" });
   }
@@ -2431,9 +2449,9 @@ function dessinerTextes(camX, camY) {
 // Effets autour du joueur (coup d'arme, charge, objet)
 function dessinerEffetsJoueur(x, y, time) {
   const u = TS / 32, stl = styleArme();
-  if (P.etat === "attaque" && !stl.tir) { const k = Math.min(1, P.et / (P.ed * .55)), a0 = P.ang - stl.angle / 2, a1 = a0 + stl.angle * k, R = stl.portee * TS;
-    ctx.save(); ctx.globalAlpha = .55 * (1 - Math.max(0, P.et / P.ed - .55) / .45); const tr = tranchantInfo(); ctx.strokeStyle = P.niveauCharge >= 1 ? "#ffd76a" : tr ? tr.couleur.hex || "#fff" : "#fff"; ctx.lineCap = "round";
-    for (let i = 0; i < 3; i++) { ctx.lineWidth = (6 - i * 2) * u * (stl.lourd ? 1.6 : 1); ctx.globalAlpha *= .8; ctx.beginPath(); ctx.arc(x, y - 6 * u, R * (.75 + i * .1), Math.max(a0, a1 - 1.6), a1); ctx.stroke(); } ctx.restore(); }
+  if (P.etat === "attaque" && !stl.tir) { const c = P.coup || {}, zone = !!c.zone, ang = zone ? 6.28 : (c.angle || stl.angle), k = Math.min(1, P.et / (P.ed * .55)), a0 = P.ang - ang / 2, a1 = a0 + ang * k, R = (c.zone || c.portee || stl.portee) * TS;
+    ctx.save(); ctx.globalAlpha = .55 * (1 - Math.max(0, P.et / P.ed - .55) / .45); const tr = tranchantInfo(); ctx.strokeStyle = P.finCombo || P.niveauCharge >= 1 ? "#ffd76a" : tr ? tr.couleur.hex || "#fff" : "#fff"; ctx.lineCap = "round";
+    for (let i = 0; i < 3; i++) { ctx.lineWidth = (6 - i * 2) * u * (stl.lourd || P.finCombo ? 1.6 : 1); ctx.globalAlpha *= .8; ctx.beginPath(); ctx.arc(x, y - 6 * u, R * (.75 + i * .1), Math.max(a0, a1 - (zone ? 6.28 : 1.6)), a1); ctx.stroke(); } ctx.restore(); }
   if (P.etat === "charge") { const niv = P.charge >= 1.1 ? 2 : P.charge >= .55 ? 1 : 0, c = ["#ffffff", "#ffd76a", "#ff7a2a"][niv]; ctx.save(); ctx.globalAlpha = .35 + Math.sin(time * 20) * .15; ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x, y - 6 * u, (12 + niv * 4) * u, 0, 7); ctx.fill(); ctx.restore(); }
   if (P.etat === "competence" && P.effet) { const k = P.effet.t / .38; ctx.save(); ctx.globalAlpha = .6 * (1 - k); ctx.strokeStyle = P.effet.col; ctx.lineWidth = 5 * u; ctx.beginPath(); ctx.arc(x, y - 6 * u, (P.effet.toutes ? 2.5 : 1.2) * TS * (.3 + k), 0, 7); ctx.stroke(); ctx.restore(); }
   if (P.etat === "boit" || P.etat === "aiguise") { const k = P.et / P.ed; ctx.fillStyle = "#000a"; ctx.fillRect(x - 12 * u, y - 36 * u, 24 * u, 4 * u); ctx.fillStyle = "#8fe39a"; ctx.fillRect(x - 12 * u, y - 36 * u, 24 * u * k, 4 * u); ctx.font = `${12 * u}px system-ui`; ctx.textAlign = "center"; ctx.fillText(P.etat === "boit" ? O(P.objBu).emoji : "🪨", x, y - 42 * u); }
@@ -2446,6 +2464,16 @@ function dessinerBarreMob(m, x, y) {
 }
 
 // ----- Boutons et barres
+let comboAff = "";
+function majCombo() {
+  if (!S || !map) return; const stl = styleArme(), n = stl.coups.length, ab = $("abtn");
+  const cd = P.cdT > 0 && P.cdMax ? Math.min(1, P.cdT / P.cdMax) : 0; ab.style.setProperty("--cd", cd.toFixed(3)); ab.classList.toggle("fincd", !!(P.finCd && P.cdT > 0));
+  const faits = P.etat === "attaque" ? P.coupI + 1 : P.comboT > 0 ? P.combo : 0, cle = n + ":" + faits + ":" + (P.finCd && P.cdT > 0 ? 1 : 0) + ":" + (P.etat === "attaque" && P.finCombo ? 1 : 0);
+  const cb = $("combo"), cache = $("actions").classList.contains("hidden") || $("hud").classList.contains("hidden"); if (cb.style.display !== (cache ? "none" : "")) cb.style.display = cache ? "none" : "";
+  if (cle === comboAff) return; comboAff = cle;
+  cb.innerHTML = n > 1 ? Array.from({ length: n }, (_, i) => `<i class="${i < faits ? (P.finCombo && P.etat === "attaque" ? "or" : "on") : ""}${i === n - 1 ? " der" : ""}"></i>`).join("") : "";
+  cb.classList.toggle("recharge", !!(P.finCd && P.cdT > 0));
+}
 function majBoutons(force) {
   if (!S) return; const dehors = !map?.interieur, combat = enCombatAction(), c = cible();
   $("actions").classList.toggle("hidden", !dehors && !combat);
@@ -2500,9 +2528,9 @@ function demarrer(nouveau, migre) {
   if (!MAPS[S.map]) { S.map = "firstia"; S.x = 15.5; S.y = 12.6; }
   entrerCarte(S.map, S.x, S.y, true); majHUD(); sauver(true);
   if (nouveau) { S.vuAction = true; seq("🌲 Forêt de l'Éveil", [`Bienvenue à Firstia, ${S.nom} !`, "Déplace-toi avec le joystick (glisse ton doigt sur la gauche de l'écran) ou les flèches du clavier.", "Le gros bouton sert à parler, cueillir et interagir (💬). Un ❗ ou une ⭐ au-dessus d'un habitant : il a une quête pour toi. Mais attention : une mauvaise réponse et il ne te parlera plus avant demain !",
-    "⚔️ Les combats sont en temps réel ! Frappe avec ⚔️ (enchaîne pour faire des combos), esquive avec la roulade 🌀 (ça coûte de l'endurance, la barre verte). Quand une zone rouge apparaît au sol, le monstre va attaquer : sors-en vite !",
+    "⚔️ Les combats sont en temps réel ! Frappe avec ⚔️ (appuie plusieurs fois pour un combo, le dernier coup ★ est le plus fort, puis petite pause), esquive avec la roulade 🌀 (ça coûte de l'endurance, la barre verte). Quand une zone rouge apparaît au sol, le monstre va attaquer : sors-en vite !",
     "🧪 Le bouton vert utilise un objet pendant le combat (⇄ pour changer). Les boutons violets sont tes compétences, débloquées par ton arme.", "Le tableau 📜 de chaque village propose des quêtes (3 en même temps au maximum).", "Hors des villages, ton butin va dans ton sac d'expédition. Si tu es K.O., tu en perds 75 % ! Il se range tout seul quand tu entres dans un village.", "Commence par les Plaines, à l'est. Aldric, près de la fontaine, aura une histoire pour toi au niveau 5."]); }
-  else if (!S.vuAction && !migre && !S.migre) { S.vuAction = true; sauver(true); seq("⚔️ Nouveau : combats en temps réel", ["Fini le tour par tour ! Les combats se passent maintenant directement sur la carte, comme dans Monster Hunter.", "⚔️ Frappe : appuie plusieurs fois pour enchaîner un combo. Avec une arme lourde (grande épée, marteau) ou un arc, garde appuyé pour charger un coup plus fort.", "🌀 Roulade : tu es invincible pendant la roulade. Elle coûte de l'endurance (la barre verte sous tes MP).", "⚠️ Quand une zone rouge apparaît au sol, le monstre prépare une attaque : sors de la zone ou roule au bon moment ! Juste après, il est sans défense : c'est le moment de frapper.", "🧪 Bouton vert : boire une potion ou aiguiser ton arme (🪨), ⇄ pour changer d'objet. Boutons violets : tes compétences (elles coûtent des MP, et chaque coup réussi te rend un peu de MP).", "Les boss ont 3 fois plus de HP qu'avant. Bonne chasse !"]); }
+  else if (!S.vuAction && !migre && !S.migre) { S.vuAction = true; sauver(true); seq("⚔️ Nouveau : combats en temps réel", ["Fini le tour par tour ! Les combats se passent maintenant directement sur la carte, comme dans Monster Hunter.", "⚔️ Frappe : chaque appui donne un coup. Enchaîne les appuis pour faire un combo (les points sur le bouton) : le dernier coup ★ est le plus fort. Après lui, une petite pause avant de pouvoir refrapper (le cercle sur le bouton). Chaque arme a son propre combo et sa propre vitesse (voir ☰ → Équipement).", "Avec une arme lourde (grande épée, marteau) ou un arc, garde appuyé pour charger un coup plus fort.", "🌀 Roulade : tu es invincible pendant la roulade. Elle coûte de l'endurance (la barre verte sous tes MP).", "⚠️ Quand une zone rouge apparaît au sol, le monstre prépare une attaque : sors de la zone ou roule au bon moment ! Juste après, il est sans défense : c'est le moment de frapper.", "🧪 Bouton vert : boire une potion ou aiguiser ton arme (🪨), ⇄ pour changer d'objet. Boutons violets : tes compétences (elles coûtent des MP, et chaque coup réussi te rend un peu de MP).", "Les boss ont 3 fois plus de HP qu'avant. Bonne chasse !"]); }
   if (migre || S.migre) { delete S.migre; sauver(true); seq("🆕 Version 2.0", ["Le jeu a été entièrement refait avec TOUTES les données du bot givbot : monstres, objets, armes (15 par classe), compétences, sorts, 7 villages, 46 habitants, quêtes, histoire en 6 chapitres, forge, marchés du jour, sac d'expédition... et l'événement de Noël !", `Ton niveau ${S.niv} est conservé, et ton or aussi. Tes ${S.pts} points de stats sont à replacer (☰ → Profil). Les objets qui n'existent plus ont été remboursés en or.`, "C'est beaucoup plus dur : les zones demandent un niveau minimum (Rives 12, Bois 22, Cœur 35), le Roi Slime est niveau 50 et ne se réveille qu'après 30 monstres vaincus au Cœur de la Forêt.", S.classe ? `Tu restes ${D.classes[S.classe].nom}. ${S.equip.arme && S.equip.arme.id !== "gourdin_bois" ? `Ton arme est devenue : ${nomObj(S.equip.arme.id)}. ` : ""}La forge de Brom (Firstia) fabrique et fait évoluer les armes de ta classe : chacune a ses propres compétences.` : "Tu choisiras ta classe au niveau 10 (☰ → Profil)."]); }
 }
 
