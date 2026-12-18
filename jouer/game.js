@@ -194,8 +194,9 @@ function son(t) {
   if (!PREFS.sons) return;
   try {
     if (!AC) AC = new (window.AudioContext || window.webkitAudioContext)();
-    if (BRUITS[t]) { const B = BRUITS[t], n = Math.floor(AC.sampleRate * B.d), buf = AC.createBuffer(1, n, AC.sampleRate), dt = buf.getChannelData(0); for (let i = 0; i < n; i++) dt[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, B.dec);
-      const src = AC.createBufferSource(), f = AC.createBiquadFilter(), g = AC.createGain(), t0 = AC.currentTime; src.buffer = buf; f.type = B.type; f.frequency.setValueAtTime(B.f0, t0); f.frequency.exponentialRampToValueAtTime(B.f1, t0 + B.d); f.Q.value = B.q || 1; g.gain.value = B.vol; src.connect(f).connect(g).connect(AC.destination); src.start(); if (B.ton) { const o = AC.createOscillator(), g2 = AC.createGain(); o.frequency.setValueAtTime(B.ton, t0); o.frequency.exponentialRampToValueAtTime(B.ton / 3, t0 + B.d); g2.gain.setValueAtTime(B.vol * .8, t0); g2.gain.exponentialRampToValueAtTime(.001, t0 + B.d); o.connect(g2).connect(AC.destination); o.start(); o.stop(t0 + B.d); } return; }
+    if (BRUITS[t]) { const B = BRUITS[t];
+      if (!B.buf) { const n = Math.floor(AC.sampleRate * B.d), dt = (B.buf = AC.createBuffer(1, n, AC.sampleRate)).getChannelData(0); for (let i = 0; i < n; i++) dt[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, B.dec); }
+      const buf = B.buf, src = AC.createBufferSource(), f = AC.createBiquadFilter(), g = AC.createGain(), t0 = AC.currentTime; src.buffer = buf; f.type = B.type; f.frequency.setValueAtTime(B.f0, t0); f.frequency.exponentialRampToValueAtTime(B.f1, t0 + B.d); f.Q.value = B.q || 1; g.gain.value = B.vol; src.connect(f).connect(g).connect(AC.destination); src.start(); if (B.ton) { const o = AC.createOscillator(), g2 = AC.createGain(); o.frequency.setValueAtTime(B.ton, t0); o.frequency.exponentialRampToValueAtTime(B.ton / 3, t0 + B.d); g2.gain.setValueAtTime(B.vol * .8, t0); g2.gain.exponentialRampToValueAtTime(.001, t0 + B.d); o.connect(g2).connect(AC.destination); o.start(); o.stop(t0 + B.d); } return; }
     const seq = { hit: [[220, .05], [140, .07]], crit: [[440, .05], [660, .08]], hurt: [[120, .1]], lvl: [[523, .1], [659, .1], [784, .18]], win: [[392, .1], [523, .1], [659, .2]], step: [[0, 0]], pick: [[660, .06], [880, .08]], ko: [[200, .2], [120, .35]], coin: [[988, .05], [1319, .1]], porte: [[150, .06], [110, .08]], coffre: [[523, .08], [659, .08], [784, .08], [1047, .2]], alerte: [[880, .05], [1175, .07]], cot: [[1400, .03], [1100, .03]], magie: [[660, .06], [990, .06], [1320, .08]], soin: [[523, .08], [784, .12]], nuit: [[392, .2], [330, .3]] }[t];
     if (!seq) return; let tt = AC.currentTime;
     for (const [f, d] of seq) { if (!f) continue; const o = AC.createOscillator(), g = AC.createGain(); o.type = t === "magie" || t === "soin" || t === "coffre" ? "triangle" : "square"; o.frequency.value = f; g.gain.setValueAtTime(.05, tt); g.gain.exponentialRampToValueAtTime(.001, tt + d); o.connect(g).connect(AC.destination); o.start(tt); o.stop(tt + d); tt += d; }
@@ -797,7 +798,7 @@ function entrerCarte(id, x, y, premier) {
   if (map.krampus && krampusPret()) spawnKrampus();
   if (map.region) { for (let i = 0; i < map.nbSpots; i++) spawnSpot("herbe"); if (map.riviere) for (let i = 0; i < 5; i++) spawnSpot("riviere"); }
   bestioles = map.bestioles.map(b => ({ ...b, ox: b.x, oy: b.y, vx: 0, vy: 0, t: rnd(0, 2), anim: rnd(0, 6), face: 1 }));
-  if (map.id === "coeur" && chance(10)) { const c = caseLibre(6); if (c) bestioles.push({ k: "lapin_blanc", x: c[0], y: c[1], ox: c[0], oy: c[1], vx: 0, vy: 0, t: 0, anim: 0, face: 1 }); }
+  if (map.id === "coeur" && chance(10 + 10 * SLOTS.reduce((a, k) => a + (S.equip[k] ? (O(S.equip[k].id).effets?.chance_village || 0) : 0), 0))) { const c = caseLibre(6); if (c) bestioles.push({ k: "lapin_blanc", x: c[0], y: c[1], ox: c[0], oy: c[1], vx: 0, vy: 0, t: 0, anim: 0, face: 1 }); }
   majVillage(true);
   zoneToast(map.nom + (map.region ? `\nNiveau ${D.regions[map.region].niveau_min}+` : "")); majHUD();
   if (!premier) sauver(true);
@@ -1319,8 +1320,8 @@ function dessinerJoueur(x, y, time) {
   if (P.etat === "roulade") { const k = P.et / P.ed; ctx.save(); ctx.globalAlpha = .25; ctx.translate(x - P.rx * 10 * u0, y - P.ry * 6 * u0); ctx.scale(1, .9); dessinerJoueur2(0, 0, time); ctx.restore(); ctx.save(); ctx.translate(x, y - 7 * u0); ctx.rotate(k * Math.PI * 2 * (P.rx < 0 ? -1 : 1)); ctx.scale(1, .85); dessinerJoueur2(0, 7 * u0, time); ctx.restore(); return; }
   if (P.etat === "ko") { ctx.save(); ctx.translate(x, y); ctx.rotate(Math.PI / 2 * Math.min(1, (P.et += .016) * 3)); dessinerJoueur2(0, 0, time); ctx.restore(); return; }
   if (P.invuln > 0 && P.etat !== "touche" && Math.floor(P.invuln * 10) % 2) return;
-  if (P.etat === "touche") ctx.filter = "brightness(1.6) sepia(1) hue-rotate(-50deg) saturate(4)";
-  dessinerJoueur2(x, y, time); ctx.filter = "none";
+  dessinerJoueur2(x, y, time);
+  if (P.etat === "touche") { ctx.save(); ctx.globalCompositeOperation = "lighter"; ctx.globalAlpha = .5 * (1 - P.et / P.ed); ctx.fillStyle = "#ff3a2a"; ctx.beginPath(); ctx.ellipse(x, y - 8 * u0, 10 * u0, 14 * u0, 0, 0, 7); ctx.fill(); ctx.restore(); }
   dessinerEffetsJoueur(x, y, time);
 }
 function dessinerJoueur2(x, y, time) {
@@ -1429,7 +1430,6 @@ function dessinerMob(m, x, y, time) {
   if (m.haut) { ctx.fillStyle = "#0004"; ctx.beginPath(); ctx.ellipse(x, y + 8 * u * sc, 10 * u * sc, 4 * u * sc, 0, 0, 7); ctx.fill(); y -= m.haut * TS; }
   if (m.etat === "prep" && !m.atq?.nul) { x += Math.sin(time * 70) * 1.5 * u; sc *= 1 + Math.sin(time * 20) * .04; }
   if (m.rage) { ctx.fillStyle = `rgba(255,60,30,${.18 + Math.sin(time * 8) * .08})`; ctx.beginPath(); ctx.arc(x, y - 4 * u * sc, 16 * u * sc, 0, 7); ctx.fill(); }
-  if (m.flash > 0) ctx.filter = "brightness(2.6)";
   if (m.mort !== undefined) { ctx.globalAlpha = Math.max(0, m.mort / .5); sc *= 1 + (.5 - m.mort); }
   if (m.apparition > 0) { sc *= 1 - m.apparition / .6; ctx.globalAlpha = 1 - m.apparition / .6; }
   const oriente = ["vorpalin", "serpent", "loup", "meute_loups", "renne_enrage"].includes(m.type) ? (m.face || 1) : 1;
@@ -1457,7 +1457,8 @@ function dessinerMob(m, x, y, time) {
     default: dessinerMobNoel(m, u, time, b); break;
     case "guepe": { const fl = Math.sin(time * 40) * 3 * u; ctx.fillStyle = "#ffffff99"; ctx.beginPath(); ctx.ellipse(-3 * u, -8 * u - b, 4 * u, 7 * u + fl, -.5, 0, 7); ctx.ellipse(3 * u, -8 * u - b, 4 * u, 7 * u - fl, .5, 0, 7); ctx.fill(); ctx.fillStyle = m.rare ? "#ff9a2a" : "#f5c518"; ctx.beginPath(); ctx.ellipse(0, -2 * u - b, 7 * u, 9 * u, 0, 0, 7); ctx.fill(); ctx.fillStyle = "#222"; ctx.fillRect(-7 * u, -3 * u - b, 14 * u, 2 * u); ctx.fillRect(-6 * u, 2 * u - b, 12 * u, 2 * u); ctx.beginPath(); ctx.moveTo(-2 * u, 7 * u - b); ctx.lineTo(0, 11 * u - b); ctx.lineTo(2 * u, 7 * u - b); ctx.fill(); yeux(3 * u, -7 * u - b, "#c00"); break; }
   }
-  ctx.restore(); ctx.globalAlpha = 1; ctx.filter = "none";
+  ctx.restore(); ctx.globalAlpha = 1;
+  if (m.flash > 0 && m.mort === undefined) { ctx.save(); ctx.globalCompositeOperation = "lighter"; ctx.globalAlpha = Math.min(1, m.flash / .12) * .6; ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.ellipse(x, y - 5 * u * sc, 12 * u * sc, 11 * u * sc, 0, 0, 7); ctx.fill(); ctx.restore(); }
   if (m.mort !== undefined) return;
   const niv = m.s ? m.s.niveau : MD.niveau, col = niv > S.niv + 3 ? "#ff7b6b" : niv > S.niv ? "#ffd76a" : "#cfe8c8";
   if (m.alerte > 0) bulle(x, y - (m.boss ? 56 : 30) * u - (.9 - m.alerte) * 8 * u, "❗", "#ff6b5b");
@@ -1501,12 +1502,26 @@ function majHUD() {
   $("hxp").style.width = (100 * S.xp / xpPour(S.niv)) + "%";
 }
 let toastT;
-function toast(t) { const e = $("toast"); e.textContent = t; e.style.opacity = 1; clearTimeout(toastT); toastT = setTimeout(() => e.style.opacity = 0, 2600); }
+// Le bot parle en « tours » et en commandes Discord : on traduit pour le combat en temps réel
+const CMD_BOT = { "/utiliser": "le menu ☰ → Objets", "/voyager": "☰ → Quêtes → 🗺️ Voyager", "/grimoire": "le grimoire (bibliothèque)", "/forgeron": "la forge de Brom", "/craft": "☰ → Craft", "/quetes": "le tableau des quêtes", "/parler": "en parlant aux habitants", "/marchand": "le marché", "/classe": "☰ → Profil", "/sac": "Mila (Herboristerie de Firstia)", "/avent": "le calendrier de l'Avent (place de Firstia)", "/expedition": "les zones sauvages" };
+function txtJeu(t) {
+  if (!t || typeof t !== "string") return t;
+  return t.replace(/(\d+) dégâts\s*\/\s*tour pendant (\d+) tours?/g, (_, d, n) => `${d} dégâts toutes les 1,5 s pendant ${fmtS(n * 1.5)} s`)
+    .replace(/(\d+) HP\s*\/\s*tour pendant (\d+) tours?/g, (_, d, n) => `${d} HP toutes les 1,5 s pendant ${fmtS(n * TOUR)} s`)
+    .replace(/(\d+) HP par tour pendant (\d+) tours?/g, (_, d, n) => `${d} HP toutes les 1,5 s pendant ${fmtS(n * TOUR)} s`)
+    .replace(/(\d+) HP par tour( en combat)?/g, "$1 HP toutes les 1,5 s en combat")
+    .replace(/pendant (\d+) tours?/g, (_, n) => `pendant ${fmtS(n * TOUR)} s`)
+    .replace(/\(il perd son tour, sauf boss\)/g, "(immobilisé 2 s, sauf boss)").replace(/\(il perd son tour\)/g, "(gelé 1,5 s)").replace(/il perd son prochain tour/g, "il est étourdi 2 s")
+    .replace(/ ?\(prend ton tour\)/g, "").replace(/ ce tour \(pas d'attaque\)/g, "").replace(/Frappe 2 fois par attaque/g, "Combo rapide de 4 coups").replace(/2 coups par attaque/g, "combo de 4 coups rapides")
+    .replace(/\/[a-z][a-z_-]+/g, c => CMD_BOT[c] || c);
+}
+function toast(t) { t = txtJeu(t); const e = $("toast"); e.textContent = t; e.style.opacity = 1; clearTimeout(toastT); toastT = setTimeout(() => e.style.opacity = 0, 2600); }
 let zoneT;
 function zoneToast(t) { const e = $("zonetoast"); e.innerText = t; e.style.opacity = 1; clearTimeout(zoneT); zoneT = setTimeout(() => e.style.opacity = 0, 1800); }
 
 // ---------------------------------------------------------------- DIALOGUES
 function dire(nom, texte, choix) { // choix: [[label, fn]]
+  texte = txtJeu(texte); if (choix) choix = choix.map(([l, f]) => [txtJeu(l), f]);
   uiOuverte = true; $("dlg").classList.remove("hidden"); $("dlgname").textContent = nom; $("dlgtext").textContent = texte;
   const ch = $("dlgch"); ch.innerHTML = "";
   for (const [lab, fn] of (choix || [["Continuer", null]])) {
@@ -1724,17 +1739,24 @@ function ouvrirPanel(titre, html, tabs) {
 function fermerPanel() { $("panel").classList.add("hidden"); uiOuverte = !$("dlg").classList.contains("hidden"); majHUD(); }
 function bind(sel, fn) { $("pbody").querySelectorAll(sel).forEach(b => b.onclick = () => fn(b.dataset)); }
 const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-const ligne = (titre, sous, boutons = "") => `<div class="row"><div class="t">${titre}${sous ? `<small>${sous}</small>` : ""}</div>${boutons}</div>`;
+const ligne = (titre, sous, boutons = "") => `<div class="row"><div class="t">${txtJeu(titre)}${sous ? `<small>${txtJeu(sous)}</small>` : ""}</div>${boutons}</div>`;
 function descObj(id) {
   const o = O(id), t = [];
   if (o.niveau) t.push(`niv. ${o.niveau}`); if (o.classes && !o.classes.includes("toutes")) t.push(o.classes.map(c => D.classes[c]?.nom || c).join("/"));
   if (o.atk) t.push(`+${o.atk} ATK`); if (o.matk) t.push(`+${o.matk} ATK mag.`); if (o.def) t.push(`+${o.def} DEF`); if (o.res) t.push(`+${o.res} RES`); if (o.hp) t.push(`+${o.hp} HP`); if (o.mp) t.push(`+${o.mp} MP`);
   for (const [k, v] of Object.entries(o.bonus || {})) t.push(`+${v} ${k}`);
-  const ef = o.effets || {}; if (ef.crit_bonus) t.push(`+${ef.crit_bonus} % crit.`); if (ef.esquive_bonus) t.push(`+${ef.esquive_bonus} % esquive`); if (ef.blocage) t.push(`🛡️ ${ef.blocage} % blocage`); if (ef.poison_chance) t.push(`☠️ ${ef.poison_chance} % poison`); if (ef.saignement_chance) t.push(`🩸 ${ef.saignement_chance} % saignement`); if (ef.regen) t.push(`💚 +${ef.regen} HP/tour`); if (ef.soins_bonus) t.push(`+${ef.soins_bonus} % soins`); if (ef.resist_poison) t.push(`-${ef.resist_poison} % poison subi`); if (ef.tranche_destin) t.push(`🔱 ${ef.tranche_destin} % tranche-destin`);
+  const ef = o.effets || {}, duree = n => fmtS((n || 3) * 1.5);
+  if (ef.crit_bonus) t.push(`+${ef.crit_bonus} % critique`); if (ef.esquive_bonus) t.push(`+${ef.esquive_bonus} % esquive`); if (ef.blocage) t.push(`🛡️ ${ef.blocage} % de chance de bloquer un coup de face`);
+  if (ef.poison_chance) t.push(`☠️ ${ef.poison_chance} % de chance d'empoisonner (${ef.poison} dégâts toutes les 1,5 s pendant ${duree(ef.duree)} s)`);
+  if (ef.saignement_chance) t.push(`🩸 ${ef.saignement_chance} % de chance de faire saigner (${ef.saignement} dégâts toutes les 1,5 s pendant ${duree(ef.duree)} s)`);
+  if (ef.regen) t.push(`💚 +${ef.regen} HP toutes les 1,5 s en combat`); if (ef.soins_bonus) t.push(`+${ef.soins_bonus} % de soins`); if (ef.resist_poison) t.push(`-${ef.resist_poison} % de dégâts de poison`);
+  if (ef.tranche_destin) t.push(`🔱 ${ef.tranche_destin} % de chance de vaincre un monstre d'un coup (sauf boss)`); if (ef.atk_par_5_niveaux) t.push(`+${ef.atk_par_5_niveaux} ATK tous les 5 niveaux`); if (ef.chance_village) t.push("🐇 le lapin blanc apparaît plus souvent");
   if (o.arme_type) t.push(`${D.armes.types[o.arme_type]?.emoji || ""} ${D.armes.types[o.arme_type]?.nom || ""}`); if (o.tranchant) t.push("tranchant " + o.tranchant.map((n, i) => n ? D.couleursTranchant[i].emoji + n : "").join(""));
   if (o.emplacements) t.push(`📖 ${o.emplacements} sort(s)`);
   if (o.competences) t.push("✨ " + o.competences.map(c => `${D.competences[c.id]?.nom || c.id} (niv. ${c.niveau})`).join(", "));
-  const e = o.effet || {}; if (e.soin_pct) t.push(`soigne ${e.soin_pct} %${e.soin_min ? " (min " + e.soin_min + ")" : ""}`); if (e.mana_pct) t.push(`rend ${e.mana_pct} % MP`); if (e.antidote) t.push("soigne le poison");
+  const e = o.effet || {}; if (e.soin_pct) t.push(`soigne ${e.soin_pct} %${e.soin_min ? " (min " + e.soin_min + ")" : ""}`); if (e.mana_pct) t.push(`rend ${e.mana_pct} % MP`); if (e.antidote) t.push("soigne le poison et protège 30 s");
+  if (e.buff_atk) t.push(`+${e.buff_atk} % ATK pendant ${fmtS((e.duree || 3) * TOUR)} s`); if (e.huile) t.push(`tes coups ont ${e.huile.chance} % de chance d'empoisonner (${e.huile.poison} dégâts toutes les 1,5 s pendant ${fmtS(e.huile.duree * 1.5)} s), pour les ${e.huile.combats} prochains monstres vaincus`); if (e.sac_bonus) t.push(`+${e.sac_bonus} places de sac pour toujours`);
+  if (o.type === "consommable" && o.effet && !e.sac_bonus) t.push("🧪 utilisable en combat avec le bouton vert");
   if (o.description && (!t.length || o.type !== "equipement")) t.push(o.description);
   return t.join(" · ");
 }
@@ -1849,7 +1871,7 @@ function ouvrirGrimoire(biblio) {
   let h = `<p class="muted">${O(S.equip.grimoire.id).nom} : ${cap} emplacement(s). Placer un sort dans un emplacement vide est gratuit ; remplacer un sort coûte ${D.config.grimoire.prix_changement} or.${biblio ? "" : " (Seulement dans un village avec bibliothèque.)"}</p>`;
   sl.forEach((id, i) => h += ligne(`📖 Emplacement ${i + 1} : ${id ? D.sorts[id].nom : "<i>vide</i>"}`, id ? D.sorts[id].description : ""));
   h += `<h3>Sorts appris</h3>`;
-  for (const id of S.sorts) { const so = D.sorts[id]; h += ligne(`${so.nom} <span class="muted">niv. ${so.niveau} · ${so.mp} MP</span>`, so.description, biblio && !sl.includes(id) ? `<button class="btn g" data-p="${id}">Placer</button>` : sl.includes(id) ? "✅" : ""); }
+  for (const id of S.sorts) { const so = D.sorts[id]; h += ligne(`${so.nom} <span class="muted">niv. ${so.niveau} · ${so.mp} MP${so.effet && Object.keys(so.effet).length ? " · recharge " + fmtS(recharge(so)) + " s" : ""}</span>`, so.description, biblio && !sl.includes(id) ? `<button class="btn g" data-p="${id}">Placer</button>` : sl.includes(id) ? "✅" : ""); }
   if (!S.sorts.length) h += `<p class="muted">Aucun sort. Les sorts s'apprennent avec des parchemins (butin rare, quêtes de la Ville des Magiciens).</p>`;
   ouvrirPanel("📖 Grimoire", h);
   bind("button[data-p]", d => { const vide = sl.indexOf(null);
@@ -1893,14 +1915,14 @@ function ouvrirMenu(onglet = "profil") {
   const s = st(); let h = "";
   if (onglet === "profil") {
     h += `<div><b>${esc(S.nom)}</b> — ${S.classe ? D.classes[S.classe].nom : "Sans classe"} · Niveau ${S.niv} · ${rang(S.niv)}${S.titre ? " · 🏅 " + S.titre : ""}</div><div class="muted">XP ${S.xp}/${xpPour(S.niv)} · 🪙 ${S.or}${noelActif() ? " · ❄️ " + S.flocons : ""} · Combats ${S.stats.combats} · K.O. ${S.stats.ko}</div>`;
-    h += `<div class="statgrid"><div>❤️ HP ${S.hp}/${s.hpMax}</div><div>🔷 MP ${S.mp}/${s.mpMax}</div><div>⚔️ ATK ${s.atk}</div><div>🔮 ATK mag. ${s.matk}</div><div>🛡️ DEF ${s.def}</div><div>✨ RES ${s.res}</div><div>🎯 Critique ${s.crit} %</div><div>💨 Esquive ${s.esquive} %</div><div>⚡ Initiative ${s.initiative}</div><div>🎒 Sac ${remplissageSac()}/${placesSac()}</div></div>`;
+    h += `<div class="statgrid"><div>❤️ HP ${S.hp}/${s.hpMax}</div><div>🔷 MP ${S.mp}/${s.mpMax}</div><div>⚔️ ATK ${s.atk}</div><div>🔮 ATK mag. ${s.matk}</div><div>🛡️ DEF ${s.def}</div><div>✨ RES ${s.res}</div><div>🎯 Critique ${s.crit} %</div><div>💨 Esquive auto ${Math.min(20, Math.floor(s.esquive / 2))} %</div><div>🏃 Vitesse +${Math.round(Math.min(.2, (s.initiative - 2) * .02) * 100)} %</div><div>🎒 Sac ${remplissageSac()}/${placesSac()}</div></div>`;
     if (!S.classe && S.niv >= D.config.paliers.classe) { h += `<h3>🎓 Choisis ta classe</h3>`; for (const [id, c] of Object.entries(D.classes)) h += ligne(c.nom, c.description, `<button class="btn g" data-cl="${id}">Choisir</button>`); }
     else if (!S.classe) h += `<p class="muted">🎓 Classe : au niveau ${D.config.paliers.classe}.</p>`;
     h += `<h3>Points de stats : ${S.pts}</h3>`;
-    const info = { FOR: `+${D.config.stats.FOR.atk} ATK`, VIT: `+${D.config.stats.VIT.hp} HP`, INT: "+1 ATK mag., +2 MP", AGI: "+1 % critique, +1 % esquive, initiative, fuite", END: "+1 DEF, +1 RES tous les 2" };
+    const info = { FOR: `+${D.config.stats.FOR.atk} ATK`, VIT: `+${D.config.stats.VIT.hp} HP`, INT: "+1 ATK mag., +2 MP", AGI: "+1 % critique, +1 % esquive (la moitié en esquive automatique, max 20 %), +2 % de vitesse tous les 5 points", END: "+1 DEF, +1 RES tous les 2" };
     for (const k of ["FOR", "VIT", "INT", "AGI", "END"]) h += ligne(`<b>${k}</b> ${s[k]} <span class="muted">(${S.base[k]} placés)</span>`, info[k], `<button class="btn g" data-st="${k}" ${S.pts ? "" : "disabled"}>+1</button><button class="btn" data-st5="${k}" ${S.pts >= 5 ? "" : "disabled"}>+5</button>`);
     const comps = competencesArme(true); h += `<h3>Compétences de l'arme</h3>`;
-    for (const c of comps) h += ligne(`${c.debloquee ? "" : "🔒 "}${c.nom} <span class="muted">(${c.mp} MP · recharge ${c.recharge})</span>`, `${c.description} · niveau ${c.niveauRequis}`);
+    for (const c of comps) h += ligne(`${c.debloquee ? "" : "🔒 "}${c.nom} <span class="muted">(${c.mp} MP · recharge ${fmtS(recharge(c))} s)</span>`, `${c.description} · niveau ${c.niveauRequis}`);
     if (!comps.length) h += `<p class="muted">Ton arme n'a pas de compétence.</p>`;
     if (S.titres.length) { h += `<h3>🏅 Titres</h3>`; for (const t of S.titres) h += ligne(t, "", t === S.titre ? "✅" : `<button class="btn" data-ti="${esc(t)}">Porter</button>`); }
   }
@@ -2179,7 +2201,7 @@ function frapperMob(m, mult, o = {}) {
   if (s.trancheDestin && !m.s.boss && chance(s.trancheDestin)) { d = m.hp; texte(m.x, m.y - 1.8, "🔱 TRANCHE-DESTIN !", "#ffd76a", true); }
   m.hp -= d; m.flash = .12; provoquer(m);
   const a = Math.atan2(m.y - P.y, m.x - P.x), kb = m.s.boss ? .2 : styleArme().lourd ? 3.2 : 1.6; m.kx += Math.cos(a) * kb; m.ky += Math.sin(a) * kb;
-  hitStop = Math.max(hitStop, crit ? .09 : .045); if (crit) secouer(.18);
+  if (crit) secouer(.18);
   texte(m.x, m.y - (m.boss ? 2.2 : 1.1), (crit ? "💥" : "") + d, crit ? "#ffd76a" : mod > 0 ? "#ff9a6a" : mod < 0 ? "#aaa" : "#fff", crit);
   son(crit ? "crit" : "hit");
   for (let i = 0; i < (crit ? 10 : 5); i++) emettre("eclat", m.x + rnd(-.3, .3), m.y - .4 + rnd(-.3, .3), { vx: Math.cos(a) * rnd(1, 3) + rnd(-1, 1), vy: Math.sin(a) * rnd(1, 3) - rnd(0, 1.5), vie: .35, c: o.col || (crit ? "#ffd76a" : "#fff") });
@@ -2191,7 +2213,7 @@ function frapperMob(m, mult, o = {}) {
     if (e.poison) etatMob(m, "poison", e.poison, e.duree); else if (s.poisonArme && chance(s.poisonArme.chance)) etatMob(m, "poison", s.poisonArme.degats, s.poisonArme.duree); else if (S.huile && chance(S.huile.chance)) etatMob(m, "poison", S.huile.poison, S.huile.duree);
     if (e.saignement && chance(e.saignement_chance ?? 100)) etatMob(m, "saignement", e.saignement, e.duree); else if (s.saignementArme && chance(s.saignementArme.chance)) etatMob(m, "saignement", s.saignementArme.degats, s.saignementArme.duree);
     if (e.brulure) etatMob(m, "brulure", e.brulure, e.duree);
-    if (fl?.type === "poison") etatMob(m, "poison", fl.poison, fl.duree); if (fl?.type === "feu") etatMob(m, "brulure", fl.brulure, fl.duree); if (fl?.type === "glace" && chance(fl.gel || 0)) etourdirMob(m, 1.6);
+    if (fl?.type === "poison") etatMob(m, "poison", fl.poison, fl.duree); if (fl?.type === "feu") etatMob(m, "brulure", fl.brulure, fl.duree); if (fl?.type === "glace" && chance(fl.gel || 0)) etourdirMob(m, 1.5);
     if (e.etourdir && chance(e.etourdir)) etourdirMob(m, 2);
     if (e.malus_atk_mob) { m.malus = { pct: e.malus_atk_mob, t: (e.duree_malus || 2) * TOUR }; texte(m.x, m.y - 1.6, `⬇️ ATK -${e.malus_atk_mob} %`, "#9fd"); }
     const ch = s.passif.choc; if (ch && !mag) { m.choc += 1 + (o.choc || 0); if (m.choc >= (m.s.boss ? ch.seuil_boss : ch.seuil)) { m.choc = 0; texte(m.x, m.y - 2, "🔨 BOUM !", "#ffd76a", true); secouer(.35); etourdirMob(m, m.s.boss ? 2.2 : 2.8, true); } }
@@ -2212,7 +2234,7 @@ function tuerMob(m) {
   m.hp = 0; m.mort = .5; m.etat = "mort";
   for (let i = 0; i < (m.s.boss ? 40 : 14); i++) emettre("eclat", m.x + rnd(-.5, .5), m.y - .4 + rnd(-.5, .3), { vx: rnd(-2, 2), vy: -rnd(.5, 2.5), vie: rnd(.4, .8), c: m.s.boss ? "#ffd76a" : "#fff" });
   if (m.garde) { son("hit"); return; }
-  hitStop = m.s.boss ? .35 : .08; if (m.s.boss) { secouer(.6); ralenti = 1.2; }
+  if (m.s.boss) { secouer(.6); ralenti = 1.2; }
   recompenses(m);
 }
 // Récompenses d'un monstre vaincu (comme dans le bot)
@@ -2252,7 +2274,7 @@ function blesserJoueur(m, base, o = {}) {
   let mult = 1; if (m.buff) mult += m.buff.pct / 100; if (m.rage) mult += m.rage / 100; if (m.malus) mult *= 1 - m.malus.pct / 100;
   const d = Math.max(1, Math.round(base * mult * (1 - reductionDef(s.def))));
   S.hp -= d; P.invuln = .6; P.etat = "touche"; P.et = 0; P.ed = .28; P.charge = 0; P.combo = 0; P.comboT = 0; P.buf = 0; P.kx = -Math.cos(a) * (o.fort ? 7 : 4); P.ky = -Math.sin(a) * (o.fort ? 7 : 4);
-  texte(P.x, P.y - 1.3, "-" + d, "#ff6b5b", o.fort); secouer(o.fort ? .45 : .22); hitStop = Math.max(hitStop, .06); son("hurt");
+  texte(P.x, P.y - 1.3, "-" + d, "#ff6b5b", o.fort); secouer(o.fort ? .45 : .22); son("hurt");
   const hf = $("hurtflash"); hf.classList.remove("on"); void hf.offsetWidth; hf.classList.add("on");
   if (o.poison) { if (P.antidote > 0) texte(P.x, P.y - 1.7, "💚 Antidote", "#8fe39a"); else { let dp = o.poison; if (s.resistPoison) dp = Math.max(1, Math.round(dp * (1 - s.resistPoison / 100))); P.poison = { deg: dp, t: (o.duree || 3) * 1.5, tick: 1.5 }; texte(P.x, P.y - 1.7, "☠️ Empoisonné", "#bfa"); } }
   if (o.vol) volSac(m, o.vol);
@@ -2293,7 +2315,7 @@ function majJoueurAction(dt, ix, iy) {
   // recul
   if (P.kx || P.ky) { bouge(P, P.kx * dt, P.ky * dt); P.kx *= Math.pow(.0005, dt); P.ky *= Math.pow(.0005, dt); if (Math.hypot(P.kx, P.ky) < .05) P.kx = P.ky = 0; }
   const l = Math.hypot(ix, iy), dirIn = l > .15; if (l > 1) { ix /= l; iy /= l; }
-  let vit = 4.2;
+  let vit = 4.2 * (1 + Math.min(.2, ((s.initiative || 2) - 2) * .02));
   switch (P.etat) {
     case "ko": P.moving = false; return;
     case "roulade": P.et += dt; bouge(P, P.rx * 6.2 * dt * (1 - P.et / P.ed * .5), P.ry * 6.2 * dt * (1 - P.et / P.ed * .5)); P.anim += dt * 16; P.moving = true; if (P.et >= P.ed) { P.etat = "libre"; } return;
@@ -2503,8 +2525,8 @@ function appliquerConso(o, c) {
   if (e.mana_pct) { const av = S.mp; S.mp = Math.min(s.mpMax, S.mp + Math.max(e.mana_min || 0, Math.round(s.mpMax * e.mana_pct / 100))); out.push(`+${S.mp - av} MP`); }
   if (e.antidote) { if (c) { c.poisonJoueur = null; c.antidote = true; } out.push("poison soigné" + (c ? " et protection jusqu'à la fin du combat" : "")); }
   if (e.fleches) { S.fleches = { ...e.fleches }; out.push(`${e.fleches.nombre} flèches ${({ feu: "de feu 🔥", poison: "empoisonnées ☠️", glace: "de glace ❄️" })[e.fleches.type] || "renforcées"} prêtes`); }
-  if (e.huile) { S.huile = { ...e.huile }; out.push(`tes coups peuvent empoisonner pendant ${e.huile.combats} combats`); }
-  if (e.buff_atk && c) { c.buffJoueur = { pct: e.buff_atk, tours: e.duree }; out.push(`+${e.buff_atk} % d'ATK pendant ${e.duree} tours`); }
+  if (e.huile) { S.huile = { ...e.huile }; out.push(`tes coups peuvent empoisonner (${e.huile.combats} prochains monstres)`); }
+  if (e.buff_atk && c) { c.buffJoueur = { pct: e.buff_atk, tours: e.duree }; out.push(`+${e.buff_atk} % d'ATK pendant ${fmtS(e.duree * TOUR)} s`); }
   if (e.sac_bonus) { S.sacBonus = (S.sacBonus || 0) + e.sac_bonus; out.push(`+${e.sac_bonus} places dans ton sac, pour toujours`); }
   return out.join(", ") || "aucun effet";
 }
