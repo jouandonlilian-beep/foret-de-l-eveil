@@ -801,6 +801,7 @@ function entrerCarte(id, x, y, premier) {
   if (map.id === "coeur" && chance(10 + 10 * SLOTS.reduce((a, k) => a + (S.equip[k] ? (O(S.equip[k].id).effets?.chance_village || 0) : 0), 0))) { const c = caseLibre(6); if (c) bestioles.push({ k: "lapin_blanc", x: c[0], y: c[1], ox: c[0], oy: c[1], vx: 0, vy: 0, t: 0, anim: 0, face: 1 }); }
   majVillage(true);
   zoneToast(map.nom + (map.region ? `\nNiveau ${D.regions[map.region].niveau_min}+` : "")); majHUD();
+  P.tutoAlerte = false; if (id === "plaines") avancerTuto("sortir");
   if (!premier) sauver(true);
 }
 let villageAct = null;
@@ -904,7 +905,7 @@ function boucle(t) {
   let dt = Math.min(.05, (t - last) / 1000 || 0); last = t;
   if (ralenti > 0) { ralenti -= dt; dt *= .35; }
   if (S && map && !enCombat && !uiOuverte && !transit) { if (hitStop > 0) hitStop -= dt; else maj(dt); majTextes(dt); }
-  boutonsT -= dt; if (S && map && boutonsT <= 0) { boutonsT = .1; majBoutons(); } if (S && map) majCombo();
+  boutonsT -= dt; if (S && map && boutonsT <= 0) { boutonsT = .1; majBoutons(); } if (S && map) { majCombo(); majObjectif(); }
   if (S && map && !enCombat) { majParticules(dt, t / 1000); if (fete && !uiOuverte) celebrer(); }
   if (S && map) dessiner(t / 1000);
   musiqueT -= dt; if (S && musiqueT <= 0 && M.out) { musiqueT = .5; musique(PREFS.musique ? pisteVoulue() : null); }
@@ -917,6 +918,7 @@ function maj(dt) {
   if (keys.ArrowLeft || keys.KeyA || keys.KeyQ) ix = -1; if (keys.ArrowRight || keys.KeyD) ix = 1;
   if (keys.ArrowUp || keys.KeyW || keys.KeyZ) iy = -1; if (keys.ArrowDown || keys.KeyS) iy = 1;
   majJoueurAction(dt, ix, iy); if (P.etat === "ko") { majMobs(dt); return; }
+  majTuto(dt);
   if (P.invuln > 0) P.invuln -= dt;
   // portes des bâtiments (on entre en marchant dedans) + aide pour s'aligner
   for (const b of map.portes) {
@@ -1046,6 +1048,7 @@ function dessiner(time) {
   eclairage(camX, camY, time, n);
   dessinerParticules(camX, camY, time, true);
   dessinerTextes(camX, camY);
+  dessinerFlecheTuto(camX, camY, time);
   // indications : sorties, portes
   ctx.font = `bold ${TS * .45}px system-ui`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
   for (const ex of map.exits) {
@@ -1624,7 +1627,7 @@ function interagir() {
   if (p.role === "tableau") return ouvrirTableau(p.village);
   if (p.role === "feu") { const s = st(); return dire("🔥 Feu de camp", `Tu te réchauffes près du feu. Ici, au village, tu récupères ${Math.round(D.config.regeneration.village.pourcent)} % de tes HP et MP toutes les ${D.config.regeneration.village.minutes} minutes.\nHP ${S.hp}/${s.hpMax} · MP ${S.mp}/${s.mpMax}`); }
   if (p.role === "service") return menuServices(p, () => dire(p.nom, p.texte || "..."));
-  if (p.role === "hab") { if (p.services) return menuServices(p, () => parlerHab(p)); return parlerHab(p); }
+  if (p.role === "hab") { if (tutoParler(p)) return; if (p.services) return menuServices(p, () => parlerHab(p)); return parlerHab(p); }
 }
 function menuServices(p, parler) {
   const L = { marche: ["🛒 Marché", () => ouvrirMarche(villageIci() || "firstia")], forge: ["🔨 Forge", () => ouvrirForge(p)], hopital: ["💖 Soins express", () => soinsExpress(p)], auberge: ["🛏️ Dormir", () => dormir(p)], grimoire: ["📖 Grimoire", () => ouvrirGrimoire(true)], oracle: ["🔄 Redistribuer mes points", () => respec(p)], sac: ["🎒 Agrandir mon sac", () => ouvrirSacUp(p)], noel: ["🎄 Marché de Noël", () => ouvrirMarcheNoel()], krampus: ["👹 Le Grand Krampus", infoBossMondial] };
@@ -1663,6 +1666,7 @@ function pickpocket(p, h, nom) {
   dire(nom, (h.dialogue?.texte || "« Hé, l'ami ! »") + "\n\n...Pendant que tu parles, une main se glisse dans ta bourse.", [["Hé !", () => toast(msg + " (il a filé jusqu'à demain)")]]);
 }
 function cueillir(s) {
+  avancerTuto("cueillir");
   spots.splice(spots.indexOf(s), 1); const R = D.regions[map.region];
   if (s.kind === "riviere") {
     const RV = R.riviere || {};
@@ -1911,6 +1915,7 @@ function choisirClasse(id) {
 }
 // ----- Menu principal
 function ouvrirMenu(onglet = "profil") {
+  avancerTuto("menu");
   const tabs = [["👤 Profil", "profil"], ["⚔️ Équipement", "equip"], ["🎒 Objets", "sac"], ["⚗️ Craft", "craft"], ["📜 Quêtes", "quetes"], ["📖 Bestiaire", "best"], ["⚙️", "opt"]].map(([l, k]) => [l, () => ouvrirMenu(k), onglet === k]);
   const s = st(); let h = "";
   if (onglet === "profil") {
@@ -1969,6 +1974,8 @@ function ouvrirMenu(onglet = "profil") {
     h += ligne("🎵 Musique", "Thèmes d'ambiance générés par le jeu", `<button class="btn ${PREFS.musique ? "g" : ""}" data-o="mus">${PREFS.musique ? "Activée" : "Coupée"}</button>`)
       + ligne("🔉 Volume de la musique", Math.round(PREFS.volMus * 100) + " %", `<button class="btn" data-o="vm-">−</button><button class="btn" data-o="vm+">+</button>`)
       + ligne("🔊 Bruitages", "", `<button class="btn ${PREFS.sons ? "g" : ""}" data-o="sfx">${PREFS.sons ? "Activés" : "Coupés"}</button>`)
+      + ligne("🎬 Introduction", "Le début de l'histoire", `<button class="btn" data-o="intro">Revoir</button>`)
+      + ligne("🎓 Didacticiel", S.tuto && !S.tuto.fini ? "En cours" : "Les bases du jeu, avec la flèche dorée", `<button class="btn" data-o="tuto">${S.tuto && !S.tuto.fini ? "Passer" : "Recommencer"}</button>`)
       + `<br><button class="btn g" data-o="save" style="width:100%">💾 Sauvegarder</button><br><br><button class="btn r" data-o="reset" style="width:100%">🗑️ Effacer la partie</button>
       <p class="muted">Joystick (glisser à gauche) ou flèches/ZQSD pour bouger. ⚔️ (Espace ou J) : frapper (appuie plusieurs fois pour un combo, puis pause), et parler près d'un habitant. Garde appuyé avec une arme lourde ou un arc pour charger. 🌀 (Maj ou K) : roulade. Compétences : boutons ronds (1 à 4). 🧪 (R) : utiliser l'objet, ⇄ (F) : changer d'objet. ☰ ou Échap : ce menu.<br><br>Version 2.0 : toutes les données (monstres, objets, quêtes, habitants, recettes) viennent du bot givbot. Ce qui n'existe qu'à plusieurs (classement, dons entre joueurs, groupes) n'est pas dans le jeu solo.</p>`;
   }
@@ -1984,6 +1991,8 @@ function ouvrirMenu(onglet = "profil") {
   bind("button[data-x]", d => dire("📜 Abandonner", `Abandonner « ${D.quetes[d.x].nom} » ?`, [["Oui", () => { delete S.quetes[d.x]; sauver(true); ouvrirMenu("quetes"); }], ["Non", () => ouvrirMenu("quetes")]]));
   bind("button[data-o]", d => {
     if (d.o === "voy") { fermerPanel(); return ouvrirVoyage(); }
+    if (d.o === "intro") { fermerPanel(); return jouerIntro(); }
+    if (d.o === "tuto") { fermerPanel(); if (S.tuto && !S.tuto.fini) return passerTuto(); S.tuto = { e: 1 }; tutoDist = 0; transition(() => { entrerCarte("firstia", 15.5, 12.6); majObjectif(true); }); return; }
     if (["mus", "sfx", "vm-", "vm+"].includes(d.o)) { if (d.o === "mus") PREFS.musique = !PREFS.musique; if (d.o === "sfx") PREFS.sons = !PREFS.sons; if (d.o === "vm-") PREFS.volMus = Math.max(.1, +(PREFS.volMus - .1).toFixed(1)); if (d.o === "vm+") PREFS.volMus = Math.min(1.5, +(PREFS.volMus + .1).toFixed(1)); sauverPrefs(); initAudio(); volumeMusique(); musique(PREFS.musique ? pisteVoulue() : null); return ouvrirMenu("opt"); }
     if (d.o === "save") sauver(); else dire("⚠️ Effacer", "Effacer définitivement ta partie ?", [["Oui, effacer", () => { try { localStorage.removeItem(SAVE_KEY); } catch (e) { } location.reload(); }], ["Annuler", null]]);
   });
@@ -2131,6 +2140,7 @@ function roulade() {
   if (!S || uiOuverte || transit) return; initAudio();
   if (P.etat === "ko" || P.etat === "roulade" || (P.etat === "touche" && P.et < .15)) return;
   if (P.endu < 25) { texte(P.x, P.y - 1.2, "Fatigué…", "#ffd76a"); return; }
+  avancerTuto("rouler"); P.tutoAlerte = false;
   P.endu -= 25; P.enduT = .6; P.etat = "roulade"; P.et = 0; P.ed = .36; P.charge = 0; P.combo = 0; P.comboT = 0; P.buf = 0;
   let ix = input.x, iy = input.y; if (keys.ArrowLeft || keys.KeyA || keys.KeyQ) ix = -1; if (keys.ArrowRight || keys.KeyD) ix = 1; if (keys.ArrowUp || keys.KeyW || keys.KeyZ) iy = -1; if (keys.ArrowDown || keys.KeyS) iy = 1;
   const a = Math.hypot(ix, iy) > .2 ? Math.atan2(iy, ix) : P.ang; P.rx = Math.cos(a); P.ry = Math.sin(a); P.ang = a; P.dir = dirDeAng(a); son("roulade");
@@ -2149,7 +2159,7 @@ function utiliserRapide() {
 }
 function finObjet() {
   if (P.etat === "aiguise") { S.tranchantUse = 0; const t = tranchantInfo(); texte(P.x, P.y - 1.4, `${t.couleur.emoji} Affûtée !`, "#cfe8ff"); son("pick"); for (let i = 0; i < 10; i++) emettre("etincelle", P.x + rnd(-.4, .4), P.y - .5, { vy: -rnd(.5, 1.5), vx: rnd(-1, 1), vie: .6 }); return; }
-  const k = P.objBu, o = O(k); if (!qte(k)) return; takeItems({ [k]: 1 });
+  const k = P.objBu, o = O(k); if (!qte(k)) return; takeItems({ [k]: 1 }); avancerTuto("potion");
   const r = appliquerConso(o, null);
   if (o.effet?.antidote) { P.poison = null; P.antidote = 30; } if (o.effet?.buff_atk) P.buff = { pct: o.effet.buff_atk, t: (o.effet.duree || 3) * TOUR };
   texte(P.x, P.y - 1.4, `${o.emoji} ${r}`, "#8fe39a"); son("soin"); for (let i = 0; i < 8; i++) emettre("eclat", P.x + rnd(-.5, .5), P.y - rnd(0, 1.2), { vy: -rnd(.5, 1), vie: .8, c: o.effet?.mana_pct && !o.effet?.soin_pct ? "#8ac8ff" : "#8fe39a" });
@@ -2199,7 +2209,7 @@ function frapperMob(m, mult, o = {}) {
   let def = mag ? m.s.res : Math.max(0, m.s.def - (m.malusDef || 0)); const ig = (o.ignoreDef || 0) + (s.passif.ignore_def || 0); if (ig) def = Math.floor(def * (1 - Math.min(100, ig) / 100));
   let d = base * (1 - reductionDef(def)); const mod = (m.s.modificateurs[type] || 0) + (mag && type !== "magie" ? (m.s.modificateurs.magie || 0) : 0) + (element ? (m.s.modificateurs[element] || 0) : 0); d = Math.max(1, Math.round(d * (1 + mod / 100)));
   if (s.trancheDestin && !m.s.boss && chance(s.trancheDestin)) { d = m.hp; texte(m.x, m.y - 1.8, "🔱 TRANCHE-DESTIN !", "#ffd76a", true); }
-  m.hp -= d; m.flash = .12; provoquer(m);
+  m.hp -= d; m.flash = .12; provoquer(m); if (m.tuto) { avancerTuto("frapper"); if (etapeTuto() === "rouler") m.cd = .4; }
   const a = Math.atan2(m.y - P.y, m.x - P.x), kb = m.s.boss ? .2 : styleArme().lourd ? 3.2 : 1.6; m.kx += Math.cos(a) * kb; m.ky += Math.sin(a) * kb;
   if (crit) secouer(.18);
   texte(m.x, m.y - (m.boss ? 2.2 : 1.1), (crit ? "💥" : "") + d, crit ? "#ffd76a" : mod > 0 ? "#ff9a6a" : mod < 0 ? "#aaa" : "#fff", crit);
@@ -2232,6 +2242,7 @@ function etourdirMob(m, t, force) {
   m.stun = t; m.etat = "poursuit"; texte(m.x, m.y - 1.7, "💫 Étourdi", "#ffe"); }
 function tuerMob(m) {
   m.hp = 0; m.mort = .5; m.etat = "mort";
+  if (m.tuto && S.tuto && !S.tuto.fini) { const e = etapeTuto(); if (e === "frapper" || e === "rouler") S.tuto.e = TUTO.findIndex(t => t.id === "achever"); avancerTuto("achever"); }
   for (let i = 0; i < (m.s.boss ? 40 : 14); i++) emettre("eclat", m.x + rnd(-.5, .5), m.y - .4 + rnd(-.5, .3), { vx: rnd(-2, 2), vy: -rnd(.5, 2.5), vie: rnd(.4, .8), c: m.s.boss ? "#ffd76a" : "#fff" });
   if (m.garde) { son("hit"); return; }
   if (m.s.boss) { secouer(.6); ralenti = 1.2; }
@@ -2533,6 +2544,142 @@ function appliquerConso(o, c) {
 function multEcartXp(nj, nm) { const E = D.config.xp_ecart, e = nj - nm; if (e < 0) return 1 + Math.min(E.bonus_max, E.bonus_par_niveau * -e) / 100; if (e >= E.zero_ecart) return 0; if (e >= E.malus_50_ecart) return .5; return 1; }
 function tirerLoot(loot, mult = 1) { const out = {}; for (const l of loot) if (chance(Math.min(100, l.chance * mult))) out[l.objet] = (out[l.objet] || 0) + rint(l.min, l.max); return out; }
 
+// ---------------------------------------------------------------- INTRODUCTION (début de l'histoire) ET DIDACTICIEL GUIDÉ
+const INTRO = [
+  "Il y a cent ans, au plus profond de la Forêt de l'Éveil, battait le Cœur de l'Éveil : un cristal né de trois pierres, l'Eau, la Forêt et l'Air.",
+  "Tant qu'il battait, la forêt vivait en paix. Les rivières chantaient, les arbres dormaient, et les slimes n'étaient que de petites bêtes rigolotes.",
+  "Puis vint la Nuit sans Lune. Personne ne sait ce qui s'est passé cette nuit-là… Au matin, le Cœur avait disparu, et la forêt s'était tue.",
+  "Cent ans plus tard, la forêt recommence à murmurer. Les herbes fanent près de la rivière, l'eau a un goût de pierre, et les slimes s'agitent jusqu'aux portes des villages.",
+  "Sur la place de Firstia, une vieille statue porte ces mots, à moitié effacés : « Quand la forêt murmure, un héros s'éveille. »",
+  "Ce matin, à Firstia, quelqu'un ouvre les yeux. Il s'appelle {nom}… et la forêt murmure."
+];
+function jouerIntro(fin) {
+  const o = $("intro"), t = $("introtxt"); let i = 0; o.classList.remove("hidden"); uiOuverte = true; musique(PREFS.musique ? "nuit" : null);
+  const montrer = () => { t.classList.remove("on"); void t.offsetWidth; t.textContent = INTRO[i].replace("{nom}", S.nom); t.classList.add("on"); $("introsuiv").textContent = i < INTRO.length - 1 ? "Suivant ▸" : "⚔️ Se réveiller"; $("intropas").style.visibility = i < INTRO.length - 1 ? "" : "hidden"; };
+  const finir = () => { o.classList.add("hidden"); uiOuverte = false; musique(PREFS.musique ? pisteVoulue() : null); if (fin) fin(); };
+  $("introsuiv").onclick = () => { if (++i >= INTRO.length) finir(); else { son("pick"); montrer(); } };
+  $("intropas").onclick = finir;
+  montrer();
+}
+// Étapes du didacticiel : texte de l'objectif, cible sur la carte (flèche dorée) et bouton à montrer (flèche à l'écran)
+const TUTO = [
+  { id: "bouger", txt: () => "Glisse ton doigt sur la gauche de l'écran (ou ZQSD / flèches) pour te déplacer.", ui: "joy" },
+  { id: "aldric", txt: () => "Va parler à Aldric l'Ancien, le vieil homme près de la fontaine.", cible: () => pnjCible("firstia", "aldric"), ui: () => prochePnj("aldric") ? "abtn" : null },
+  { id: "mila", txt: () => "Entre dans l'herboristerie de Mila (la boutique 🧪 au nord de la place) et parle-lui.", cible: () => pnjCible("boutique_firstia", "mila"), ui: () => prochePnj("mila") ? "abtn" : null },
+  { id: "sortir", txt: () => "Sors du village par l'est pour rejoindre les Plaines de l'Éveil.", cible: () => ({ map: "plaines" }) },
+  { id: "frapper", txt: () => "Un slime ! Approche-toi et appuie sur ⚔️ pour frapper. Appuie plusieurs fois pour enchaîner un combo.", cible: () => slimeTuto(), ui: () => { const m = slimeTuto(); return m && Math.hypot(m.x - P.x, m.y - P.y) < 2.6 ? "abtn" : null; } },
+  { id: "rouler", txt: () => P.tutoAlerte ? "⚠️ Zone rouge : le slime va sauter ! Appuie sur 🌀 pour rouler et l'esquiver !" : "Le slime est en colère. Quand une zone rouge apparaît au sol, roule avec 🌀 pour esquiver. Tu peux aussi essayer tout de suite.", cible: () => slimeTuto(), ui: "bRoul" },
+  { id: "achever", txt: () => "Bien joué ! Achève le slime. Après le dernier coup d'un combo ★, il y a une petite pause (le cercle sur le bouton).", cible: () => slimeTuto(), ui: "abtn" },
+  { id: "potion", txt: () => S.hp < st().hpMax ? "Tu es blessé : appuie sur le bouton vert 🧪 pour boire une potion." : "Le bouton vert 🧪 sert à boire une potion, même en plein combat. Essaie-le !", ui: "bObj" },
+  { id: "cueillir", txt: () => "Les herbes qui brillent se ramassent : approche-toi d'une touffe ✨ et appuie sur 🌿.", cible: () => spotTuto(), ui: () => { const sp = spotTuto(); return sp && Math.hypot(sp.x - P.x, sp.y - P.y) < 1.6 ? "abtn" : null; } },
+  { id: "menu", txt: () => "Hors des villages, ton butin va dans ton sac 🎒. Ouvre le menu ☰ pour voir tes objets, ton équipement et tes quêtes.", ui: "menubtn" },
+  { id: "retour", txt: () => "Retourne à Firstia raconter ton combat à Aldric.", cible: () => pnjCible("firstia", "aldric"), ui: () => prochePnj("aldric") ? "abtn" : null },
+];
+const tutoActif = () => S && S.tuto && !S.tuto.fini && TUTO[S.tuto.e];
+const etapeTuto = () => tutoActif() ? TUTO[S.tuto.e].id : null;
+function pnjCible(mapId, id) { const p = MAPS[mapId].pnj.find(x => x.id === id); return { map: mapId, x: p.x, y: p.y, pnj: id }; }
+function prochePnj(id) { const p = map.pnj.find(x => x.id === id); return p && Math.hypot(p.x - P.x, p.y - P.y) < 2; }
+function slimeTuto() { const m = mobs.find(o => o.tuto && o.hp > 0 && o.mort === undefined); return m ? { map: map.id, x: m.x, y: m.y, mob: m } : map.id === "plaines" ? null : { map: "plaines" }; }
+function spotTuto() { if (map.id !== "plaines") return { map: "plaines" }; let b = null, bd = 1e9; for (const s of spots) { if (s.kind !== "herbe") continue; const d = Math.hypot(s.x - P.x, s.y - P.y); if (d < bd) { bd = d; b = s; } } return b ? { map: "plaines", x: b.x, y: b.y } : null; }
+// Chemin vers une carte : porte du bâtiment, sortie d'un intérieur ou bord de la carte
+function versCarte(cible) {
+  if (!cible) return null; if (cible.map === map.id) return cible.x !== undefined ? cible : null;
+  if (map.interieur) return { x: map.sortieX + .5, y: map.h - 1, porte: true };
+  const b = map.portes.find(p => p.to === cible.map); if (b) return { x: b.porte.x + .5, y: b.porte.y + .5, porte: true };
+  const I = MAPS[cible.map], dest = I && I.interieur ? I.retour.map : cible.map;
+  if (dest === map.id && I.interieur) { const b2 = map.portes.find(p => p.to === cible.map); if (b2) return { x: b2.porte.x + .5, y: b2.porte.y + .5, porte: true }; }
+  const ex = map.exits.find(e => e.to === dest); if (!ex) return null;
+  const m = (ex.a + ex.b + 1) / 2; return ex.side === "e" ? { x: map.w - .5, y: m } : ex.side === "w" ? { x: .5, y: m } : ex.side === "n" ? { x: m, y: .5 } : { x: m, y: map.h - .5 };
+}
+function avancerTuto(id) {
+  if (etapeTuto() !== id) return false;
+  S.tuto.e++; son("pick"); for (let i = 0; i < 10; i++) emettre("eclat", P.x + rnd(-.5, .5), P.y - rnd(0, 1.2), { vy: -rnd(.6, 1.4), vie: .8, c: "#ffd76a" });
+  if (S.tuto.e >= TUTO.length) S.tuto.fini = true;
+  const suiv = etapeTuto();
+  if (suiv === "frapper" && map.id === "plaines") spawnSlimeTuto();
+  if (suiv === "cueillir" && map.id === "plaines" && !spots.some(s => s.kind === "herbe" && Math.hypot(s.x - P.x, s.y - P.y) < 8)) spotPres();
+  majObjectif(true); sauver(true); return true;
+}
+function spawnSlimeTuto() {
+  if (mobs.some(m => m.tuto)) return; let x = P.x + 3, y = P.y; if (solide(map, Math.floor(x), Math.floor(y))) { x = P.x + 2; y = P.y + 1; }
+  const m = { type: "slime", rare: false, x, y, ox: x, oy: y, vx: 0, vy: 0, t: 0, anim: 0, face: 1, alerte: 0, apparition: .6, tuto: true };
+  mobs.push(m); initMob(m); m.s.hpMax = m.hp = 40; m.s.atk = 2; m.pat = { ...m.pat, cd: [1.2, 1.8], prep: .9 }; m.ox = x; m.oy = y;
+}
+function spotPres() { for (let k = 0; k < 40; k++) { const x = Math.floor(P.x + rnd(-4, 4)), y = Math.floor(P.y + rnd(-3, 3)); if (x < 1 || y < 1 || x >= map.w - 1 || y >= map.h - 1 || solide(map, x, y) || map.g[y][x] === T.CHEMIN || Math.hypot(x + .5 - P.x, y + .5 - P.y) < 2) continue; spots.push({ kind: "herbe", x: x + .5, y: y + .5, ph: rnd(0, 6) }); return; } }
+// Appelé à chaque image
+let tutoDist = 0, tutoT = 0;
+function majTuto(dt) {
+  const e = etapeTuto(); if (!e) return;
+  if (e === "bouger" && P.moving) { tutoDist += 4.2 * dt; if (tutoDist > 3) avancerTuto("bouger"); }
+  if ((e === "frapper" || e === "rouler" || e === "achever") && map.id === "plaines" && !mobs.some(m => m.tuto)) spawnSlimeTuto();
+  if (e === "rouler") { const m = mobs.find(o => o.tuto && o.etat === "prep"); if (m && !P.tutoAlerte) { P.tutoAlerte = true; ralenti = Math.max(ralenti, 1.4); majObjectif(true); } if (!m && P.tutoAlerte && P.etat !== "roulade") { P.tutoAlerte = false; majObjectif(true); } }
+  if (e === "potion") { tutoT += dt; if (tutoT > 14) { tutoT = 0; avancerTuto("potion"); } } else tutoT = 0;
+}
+// Dialogues spéciaux du didacticiel (début de l'histoire)
+function tutoParler(p) {
+  const e = etapeTuto(); if (!e) return false;
+  if (p.id === "aldric" && (e === "aldric" || e === "bouger")) {
+    if (e === "bouger") S.tuto.e = 1;
+    seq("👴 Aldric l'Ancien", [`« Ah, te voilà debout, ${S.nom} ! Bienvenue à Firstia. Je suis Aldric, le doyen du village. »`,
+      "« Écoute bien. Depuis quelques lunes, la forêt murmure la nuit. Les herbes fanent près de la rivière, et les slimes s'agitent jusqu'à nos portes. Personne ne sait pourquoi. »",
+      "« Les anciens parlent du Cœur de l'Éveil, brisé la Nuit sans Lune, il y a cent ans... Moi, je croyais que c'était une légende. Maintenant, je n'en suis plus si sûr. »",
+      "« Tu as vu la statue, sur la place ? « Quand la forêt murmure, un héros s'éveille. » ... Hé hé. Et si c'était toi ? »",
+      "« Mais un héros sans potion ne va pas bien loin. Va d'abord voir Mila, à l'herboristerie, juste au nord de la place. Dis-lui que je t'envoie. »"], () => avancerTuto("aldric"));
+    return true;
+  }
+  if (p.id === "mila" && e === "mila") {
+    seq("🌿 Mila l'Herboriste", ["« Aldric t'envoie ? Alors tiens, prends ces 3 petites potions de soin. C'est offert, pour cette fois ! »",
+      "« En combat, bois-les avec le bouton vert 🧪. Ça prend une seconde : choisis bien ton moment ! »",
+      "« Les slimes rôdent juste à l'est du village, dans les Plaines de l'Éveil. Et si tu trouves des herbes en chemin, rapporte-les : on fera des affaires. »"], () => { addItem("petite_potion_soin", 3); toast("🧪 +3 Petites potions de soin"); avancerTuto("mila"); });
+    return true;
+  }
+  if (p.id === "aldric" && e === "retour") {
+    seq("👴 Aldric l'Ancien", ["« Alors, ce slime ? ... Il ne t'a pas raté, on dirait, mais tu es toujours debout. Tu as la main, petit ! »",
+      "« Les slimes ne s'agitent pas sans raison. Quelque chose les réveille, au fond de la forêt... Il faudra un aventurier solide pour découvrir quoi. »",
+      "« Entraîne-toi dans les Plaines. Quand tu auras atteint le niveau 5, reviens me voir : je te confierai le premier chapitre de cette histoire. Tu verras une ⭐ au-dessus de ma tête. »",
+      "« Et n'oublie pas : le tableau 📜 de la place propose des quêtes, Brom, à la forge, fabriquera tes armes quand tu choisiras ta classe au niveau 10, et Sœur Agathe soigne les blessés à l'hôpital. Va, maintenant ! »"], () => {
+        S.or += 30; avancerTuto("retour"); S.tuto.fini = true; majObjectif(true); fanfare("niveau"); son("lvl");
+        dire("🎓 Didacticiel terminé !", `Bravo ${S.nom} ! Tu as reçu 🪙 30 or.\n\nTu sais te déplacer, combattre, esquiver, te soigner et ramasser des herbes. La suite de l'histoire commence au niveau 5, avec Aldric.\n\nTu peux revoir l'introduction dans ☰ → ⚙️.`);
+      });
+    return true;
+  }
+  return false;
+}
+// ----- Affichage : objectif en haut de l'écran et flèches
+let objAff = "";
+function majObjectif(force) {
+  const o = $("objectif"), e = tutoActif();
+  if (!e || $("hud").classList.contains("hidden")) { if (!o.classList.contains("hidden")) o.classList.add("hidden"); $("tutofleche").classList.add("hidden"); objAff = ""; return; }
+  const t = `${S.tuto.e + 1}/${TUTO.length} · ${e.txt()}`;
+  if (force || t !== objAff) { objAff = t; $("objtxt").textContent = t; o.classList.remove("hidden"); o.classList.remove("nouveau"); void o.offsetWidth; o.classList.add("nouveau"); }
+  // flèche sur un bouton de l'écran
+  const ui = typeof e.ui === "function" ? e.ui() : e.ui, f = $("tutofleche");
+  if (!ui || uiOuverte) { f.classList.add("hidden"); return; }
+  let x, y, bas = false;
+  if (ui === "joy") { x = innerWidth * .2; y = innerHeight * .62; f.textContent = "👆"; f.className = "glisse"; }
+  else { const el = $(ui); if (!el || el.offsetParent === null && getComputedStyle(el).position !== "fixed") { f.classList.add("hidden"); return; } const r = el.getBoundingClientRect(); if (!r.width) { f.classList.add("hidden"); return; } x = r.left + r.width / 2; y = r.top - 6; if (r.top < 90) { y = r.bottom + 6; bas = true; } f.textContent = bas ? "👆" : "👇"; f.className = bas ? "haut" : ""; }
+  f.style.left = x + "px"; f.style.top = y + "px";
+}
+function dessinerFlecheTuto(camX, camY, time) {
+  const e = tutoActif(); if (!e || !e.cible || uiOuverte) return;
+  const c = versCarte(e.cible()); if (!c) return;
+  const u = TS / 32, x = c.x * TS - camX, y = c.y * TS - camY, b = Math.sin(time * 5) * 5 * u;
+  const dans = x > 20 && x < W - 20 && y > 30 && y < H - 20;
+  ctx.save();
+  if (dans) {
+    const hy = y - (c.porte ? 22 : 38) * u + b;
+    ctx.fillStyle = "rgba(255,215,106,.25)"; ctx.beginPath(); ctx.ellipse(x, y + 4 * u, 14 * u, 5 * u, 0, 0, 7); ctx.fill();
+    ctx.translate(x, hy); ctx.shadowColor = "#ffd76a"; ctx.shadowBlur = 12 * u; ctx.fillStyle = "#ffd76a"; ctx.strokeStyle = "#7a5418"; ctx.lineWidth = 2 * u;
+    ctx.beginPath(); ctx.moveTo(-7 * u, -16 * u); ctx.lineTo(7 * u, -16 * u); ctx.lineTo(7 * u, -6 * u); ctx.lineTo(13 * u, -6 * u); ctx.lineTo(0, 7 * u); ctx.lineTo(-13 * u, -6 * u); ctx.lineTo(-7 * u, -6 * u); ctx.closePath(); ctx.fill(); ctx.shadowBlur = 0; ctx.stroke();
+  } else {
+    const a = Math.atan2(y - H / 2, x - W / 2), m = 46 * u, ex = clamp(W / 2 + Math.cos(a) * W, m, W - m), ey = clamp(H / 2 + Math.sin(a) * H, m + 20, H - m), pul = 1 + Math.sin(time * 6) * .08;
+    ctx.translate(ex, ey); ctx.rotate(a); ctx.scale(pul, pul); ctx.shadowColor = "#ffd76a"; ctx.shadowBlur = 14 * u; ctx.fillStyle = "#ffd76a"; ctx.strokeStyle = "#7a5418"; ctx.lineWidth = 2 * u;
+    ctx.beginPath(); ctx.moveTo(18 * u, 0); ctx.lineTo(-8 * u, -14 * u); ctx.lineTo(-3 * u, 0); ctx.lineTo(-8 * u, 14 * u); ctx.closePath(); ctx.fill(); ctx.shadowBlur = 0; ctx.stroke();
+  }
+  ctx.restore();
+}
+function passerTuto() { dire("🎓 Didacticiel", "Passer le didacticiel ? Tu pourras toujours relancer l'introduction depuis ☰ → ⚙️.", [["Oui, passer", () => { if (!S.tuto) S.tuto = {}; S.tuto.fini = true; addItem("petite_potion_soin", 3); majObjectif(true); sauver(true); toast("🧪 +3 Petites potions de soin (cadeau de Mila)"); }], ["Non, continuer", null]]); }
+
 // ---------------------------------------------------------------- ÉCRAN TITRE / CRÉATION
 function ecranTitre() {
   let sv = charger(); if (sv) $("tcont").classList.remove("hidden");
@@ -2549,9 +2696,8 @@ function demarrer(nouveau, migre) {
   if (S.hp == null) { const s = st(); S.hp = s.hpMax; S.mp = s.mpMax; }
   if (!MAPS[S.map]) { S.map = "firstia"; S.x = 15.5; S.y = 12.6; }
   entrerCarte(S.map, S.x, S.y, true); majHUD(); sauver(true);
-  if (nouveau) { S.vuAction = true; seq("🌲 Forêt de l'Éveil", [`Bienvenue à Firstia, ${S.nom} !`, "Déplace-toi avec le joystick (glisse ton doigt sur la gauche de l'écran) ou les flèches du clavier.", "Le gros bouton sert à parler, cueillir et interagir (💬). Un ❗ ou une ⭐ au-dessus d'un habitant : il a une quête pour toi. Mais attention : une mauvaise réponse et il ne te parlera plus avant demain !",
-    "⚔️ Les combats sont en temps réel ! Frappe avec ⚔️ (appuie plusieurs fois pour un combo, le dernier coup ★ est le plus fort, puis petite pause), esquive avec la roulade 🌀 (ça coûte de l'endurance, la barre verte). Quand une zone rouge apparaît au sol, le monstre va attaquer : sors-en vite !",
-    "🧪 Le bouton vert utilise un objet pendant le combat (⇄ pour changer). Les boutons violets sont tes compétences, débloquées par ton arme.", "Le tableau 📜 de chaque village propose des quêtes (3 en même temps au maximum).", "Hors des villages, ton butin va dans ton sac d'expédition. Si tu es K.O., tu en perds 75 % ! Il se range tout seul quand tu entres dans un village.", "Commence par les Plaines, à l'est. Aldric, près de la fontaine, aura une histoire pour toi au niveau 5."]); }
+  if (!S.tuto) S.tuto = nouveau ? { e: 0 } : { fini: true };
+  if (nouveau) { S.vuAction = true; sauver(true); jouerIntro(() => { majObjectif(true); toast("🎯 Suis la flèche dorée !"); }); }
   else if (!S.vuAction && !migre && !S.migre) { S.vuAction = true; sauver(true); seq("⚔️ Nouveau : combats en temps réel", ["Fini le tour par tour ! Les combats se passent maintenant directement sur la carte, comme dans Monster Hunter.", "⚔️ Frappe : chaque appui donne un coup. Enchaîne les appuis pour faire un combo (les points sur le bouton) : le dernier coup ★ est le plus fort. Après lui, une petite pause avant de pouvoir refrapper (le cercle sur le bouton). Chaque arme a son propre combo et sa propre vitesse (voir ☰ → Équipement).", "Avec une arme lourde (grande épée, marteau) ou un arc, garde appuyé pour charger un coup plus fort.", "🌀 Roulade : tu es invincible pendant la roulade. Elle coûte de l'endurance (la barre verte sous tes MP).", "⚠️ Quand une zone rouge apparaît au sol, le monstre prépare une attaque : sors de la zone ou roule au bon moment ! Juste après, il est sans défense : c'est le moment de frapper.", "🧪 Bouton vert : boire une potion ou aiguiser ton arme (🪨), ⇄ pour changer d'objet. Boutons violets : tes compétences (elles coûtent des MP, et chaque coup réussi te rend un peu de MP).", "Les boss ont 3 fois plus de HP qu'avant. Bonne chasse !"]); }
   if (migre || S.migre) { delete S.migre; sauver(true); seq("🆕 Version 2.0", ["Le jeu a été entièrement refait avec TOUTES les données du bot givbot : monstres, objets, armes (15 par classe), compétences, sorts, 7 villages, 46 habitants, quêtes, histoire en 6 chapitres, forge, marchés du jour, sac d'expédition... et l'événement de Noël !", `Ton niveau ${S.niv} est conservé, et ton or aussi. Tes ${S.pts} points de stats sont à replacer (☰ → Profil). Les objets qui n'existent plus ont été remboursés en or.`, "C'est beaucoup plus dur : les zones demandent un niveau minimum (Rives 12, Bois 22, Cœur 35), le Roi Slime est niveau 50 et ne se réveille qu'après 30 monstres vaincus au Cœur de la Forêt.", S.classe ? `Tu restes ${D.classes[S.classe].nom}. ${S.equip.arme && S.equip.arme.id !== "gourdin_bois" ? `Ton arme est devenue : ${nomObj(S.equip.arme.id)}. ` : ""}La forge de Brom (Firstia) fabrique et fait évoluer les armes de ta classe : chacune a ses propres compétences.` : "Tu choisiras ta classe au niveau 10 (☰ → Profil)."]); }
 }
@@ -2574,6 +2720,7 @@ function setupInput() {
   $("bRoul").addEventListener("pointerdown", e => { e.preventDefault(); roulade(); });
   $("bObj").addEventListener("pointerdown", e => { e.preventDefault(); utiliserRapide(); });
   $("bObjSw").addEventListener("pointerdown", e => { e.preventDefault(); changerObjet(); });
+  $("objpasser").addEventListener("click", () => passerTuto());
   $("menubtn").onclick = () => { if (!enCombat && !uiOuverte) ouvrirMenu(); };
   $("pclose").onclick = fermerPanel;
   addEventListener("keydown", e => {
@@ -2597,4 +2744,4 @@ const _sauver = sauver; sauver = function (sil) { if (S && map && !enCombat) { S
 if (!CanvasRenderingContext2D.prototype.roundRect) CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h) { this.rect(x, y, w, h); };
 cv = $("cv"); ctx = cv.getContext("2d"); resize(); addEventListener("resize", resize); setupInput();
 chargerDonnees().then(() => { defMaps(); ecranTitre(); requestAnimationFrame(boucle); }).catch(e => { $("tnew").textContent = "⚠️ Données introuvables (" + e.message + ")"; console.error(e); });
-window.__dbg = { M, PISTES, musique, initAudio, get S() { return S; }, set S(v) { S = v; }, get P() { return P; }, get mobs() { return mobs; }, get map() { return map; }, get parts() { return parts; }, get projs() { return projs; }, get D() { return D; }, entrerCarte, MAPS, gainXP, interagir, cible, ouvrirMenu, ouvrirForge, ouvrirTableau, ouvrirMarche, migrer, st, spawnBoss, spawnKrampus, spawnMob, villageIci, sauver, initMob, provoquer, frapperMob, attaquePresse, attaqueRelache, roulade, competence, utiliserRapide, changerObjet, enCombatAction, majBoutons, setInput(x, y) { input.x = x; input.y = y; } };
+window.__dbg = { M, PISTES, musique, initAudio, get S() { return S; }, set S(v) { S = v; }, get P() { return P; }, get mobs() { return mobs; }, get map() { return map; }, get parts() { return parts; }, get projs() { return projs; }, get spots() { return spots; }, etapeTuto, avancerTuto, get D() { return D; }, entrerCarte, MAPS, gainXP, interagir, cible, ouvrirMenu, ouvrirForge, ouvrirTableau, ouvrirMarche, migrer, st, spawnBoss, spawnKrampus, spawnMob, villageIci, sauver, initMob, provoquer, frapperMob, attaquePresse, attaqueRelache, roulade, competence, utiliserRapide, changerObjet, enCombatAction, majBoutons, setInput(x, y) { input.x = x; input.y = y; } };
