@@ -22,7 +22,19 @@ button{font:inherit;color:inherit;cursor:pointer;border:none}
 .bar u{position:absolute;left:0;top:0;bottom:0;background:#fff9;border-radius:5px;transition:width .7s .35s;width:100%}
 .bar b{position:absolute;inset:0;z-index:2;font-size:8px;line-height:9px;text-align:center;font-weight:700;text-shadow:0 0 2px #000}
 .hp i{background:linear-gradient(#ef5a4f,#b8322a)} .mp i{background:linear-gradient(#5aa2ef,#2a5cb8)} .xp i{background:linear-gradient(#f5d142,#c99a1b)}
-#menubtn{pointer-events:auto;width:46px;height:46px;border-radius:12px;background:#1a2418e6;border:2px solid #5b4a2c;font-size:22px}
+#menubtn,#pausebtn{pointer-events:auto;width:46px;height:46px;border-radius:12px;background:#1a2418e6;border:2px solid #5b4a2c;font-size:22px}
+#pausebtn{display:flex;align-items:center;justify-content:center;gap:6px;padding:0}
+#pausebtn i{display:block;width:6px;height:18px;border-radius:2px;background:#f0e6c8}
+#pause{position:fixed;inset:0;z-index:25;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at center,#0b120cb3,#000e);padding:calc(env(safe-area-inset-top) + 10px) calc(env(safe-area-inset-right) + 10px) calc(env(safe-area-inset-bottom) + 10px) calc(env(safe-area-inset-left) + 10px)}
+#pause .pbox{width:min(620px,100%);max-height:100%;overflow:auto;background:#1a2418f2;border:2px solid #6b5631;border-radius:16px;padding:12px 16px 14px;box-shadow:0 10px 40px #000c,inset 0 0 0 1px #ffd76a22;text-align:center;animation:pin .18s ease-out}
+@keyframes pin{from{transform:scale(.94);opacity:0}}
+#pause .ptitre{font-family:Georgia,"Times New Roman",serif;font-size:26px;color:#ffd76a;letter-spacing:3px;text-shadow:0 2px 0 #000}
+#pause .ptitre small{display:block;font-size:11px;letter-spacing:4px;color:#c9a24a;opacity:.8}
+#pinfo{font-size:13px;color:#d8cfb0;margin:6px 0 10px;line-height:1.5}
+#preprendre{width:100%;font-size:18px;padding:10px}
+#pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+#pgrid .btn{font-size:13px;padding:9px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:520px){#pgrid{grid-template-columns:repeat(2,1fr)}}
 #zonetoast{position:fixed;top:30%;left:50%;transform:translate(-50%,-50%);background:#000b;padding:10px 18px;border-radius:12px;font-weight:700;font-size:18px;text-align:center;pointer-events:none;transition:opacity .6s;opacity:0}
 #toast{position:fixed;z-index:40;bottom:calc(150px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#000c;padding:8px 14px;border-radius:10px;font-size:14px;pointer-events:none;transition:opacity .4s;opacity:0;max-width:90vw;text-align:center}
 #fade{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .25s;z-index:35}
@@ -188,7 +200,7 @@ input.name{width:100%;padding:10px;border-radius:8px;border:2px solid #6b5631;ba
 @media (orientation:landscape) and (max-height:600px){
   #hud{padding:calc(env(safe-area-inset-top) + 6px) calc(env(safe-area-inset-right) + 8px) 6px calc(env(safe-area-inset-left) + 8px)}
   #hudbox{max-width:280px;padding:4px 8px}
-  #menubtn{width:42px;height:42px}
+  #menubtn,#pausebtn{width:42px;height:42px}
   #abtn{width:70px;height:70px;bottom:calc(20px + env(safe-area-inset-bottom));right:calc(24px + env(safe-area-inset-right))}
   #combo{right:calc(24px + env(safe-area-inset-right));bottom:calc(93px + env(safe-area-inset-bottom));width:70px}
   #combat{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto auto auto;padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
@@ -235,6 +247,7 @@ input.name{width:100%;padding:10px;border-radius:8px;border:2px solid #6b5631;ba
     <div class="bar xp"><i id="hxp"></i></div>
   </div>
   <button id="menubtn">☰</button>
+  <button id="pausebtn" title="Pause (Échap / P)"><i></i><i></i></button>
 </div>
 <div id="joy"><i></i></div>
 <div id="actions" class="hidden">
@@ -250,6 +263,7 @@ input.name{width:100%;padding:10px;border-radius:8px;border:2px solid #6b5631;ba
 <div id="hurtflash"></div>
 <div id="objectif" class="hidden"><b>🎯 Objectif</b><span id="objtxt"></span><button id="objpasser" title="Passer le didacticiel">Passer ✕</button></div>
 <div id="tutofleche" class="hidden">👇</div>
+<div id="pause" class="hidden"><div class="pbox"><div class="ptitre"><small>✦ LA FORÊT DE L'ÉVEIL ✦</small>⏸ Pause</div><div id="pinfo"></div><button id="preprendre" class="btn g">▶ Reprendre</button><div id="pgrid"></div></div></div>
 <div id="intro" class="hidden"><div class="voile"></div><div class="boite"><div class="orn">✦ La Forêt de l'Éveil ✦</div><p id="introtxt"></p><div class="bts"><button id="intropas" class="btn">Passer l'intro</button><button id="introsuiv" class="btn g">Suivant ▸</button></div></div></div>
 <div id="zonetoast"></div>
 <div id="toast"></div>

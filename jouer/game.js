@@ -458,6 +458,7 @@ const LOOK = {
   pimprenelle: { corps: "#2a8a3a", chapeau: "bonnet", chapeauC: "#2a8a3a", cheveux: "#e0a040" },
   gus: { corps: "#6a8a4a", tablier: "#f0e6d0", cheveux: "#3a2a1a", barbe: "#3a2a1a" },
   elise: { corps: "#5a4a9a", chapeau: "voile", chapeauC: "#d8d0f8", cheveux: "#f0f0f0" },
+  orion: { corps: "#2e5a5a", chapeau: "capuche", chapeauC: "#1f4444", cape: "#c9a24a", barbe: "#d8d8d8" },
   gaspard: { corps: "#a07a3a", chapeau: "paille", chapeauC: "#e8c860", barbe: "#7a5a2a" },
   margot: { corps: "#d6a24a", tablier: "#f0e6c8", cheveux: "#a05a2a" },
   jules: { corps: "#6a8a4a", chapeau: "paille", chapeauC: "#d8b04a" },
@@ -545,7 +546,8 @@ function defMaps() {
       hab("lysandre", 11.4, 5.5, { barde: true })]; }
   { const m = interieur("sanctuaire_firstia", "🔮 Sanctuaire de l'Éveil", 11, 9, T.DALLE, 4, "firstia");
     deco(m, "tapis", 4, 3, { w: 3, h: 5, c: "#4b4a8a" }); deco(m, "autel", 4, 2); deco(m, "vitrail", 2, 1); deco(m, "vitrail", 8, 1); deco(m, "banc", 1, 5); deco(m, "banc", 8, 5); deco(m, "bougie", 1, 2); deco(m, "bougie", 9, 2);
-    m.pnj = [{ id: "elise", nom: "Oracle Elise", x: 5.5, y: 3.6, role: "service", services: ["oracle"], look: LOOK.elise, texte: "Le cristal de l'Éveil voit ce que tu es... et ce que tu pourrais devenir." }]; }
+    m.pnj = [{ id: "elise", nom: "Oracle Elise", x: 5.5, y: 3.6, role: "service", services: ["oracle"], look: LOOK.elise, texte: "Le cristal de l'Éveil voit ce que tu es... et ce que tu pourrais devenir." },
+      { id: "orion", nom: "Maître Orion", court: "Orion", x: 8.4, y: 3.7, role: "service", services: ["classe"], look: LOOK.orion, texte: "Je suis le Gardien des Voies. Guerrier, mage, archer, voleur ou prêtre... Chaque héros naît avec une voie, mais aucune voie n'est une prison." }]; }
 
   // ================= PLAINES DE L'ÉVEIL + Ferme des Trois Collines
   { const m = carte({ id: "plaines", nom: "🌾 Plaines de l'Éveil", w: 46, h: 34, region: "plaine" });
@@ -903,11 +905,12 @@ let last = 0, horlogeT = 0;
 let boutonsT = 0;
 function boucle(t) {
   let dt = Math.min(.05, (t - last) / 1000 || 0); last = t;
-  if (ralenti > 0) { ralenti -= dt; dt *= .35; }
-  if (S && map && !enCombat && !uiOuverte && !transit) { if (hitStop > 0) hitStop -= dt; else maj(dt); majTextes(dt); }
+  if (S && map && !pause && !transit) S.tempsJeu = (S.tempsJeu || 0) + dt;
+  if (ralenti > 0 && !pause) { ralenti -= dt; dt *= .35; }
+  if (S && map && !enCombat && !uiOuverte && !transit && !pause) { if (hitStop > 0) hitStop -= dt; else maj(dt); majTextes(dt); }
   boutonsT -= dt; if (S && map && boutonsT <= 0) { boutonsT = .1; majBoutons(); } if (S && map) { majCombo(); majObjectif(); }
-  if (S && map && !enCombat) { majParticules(dt, t / 1000); if (fete && !uiOuverte) celebrer(); }
-  if (S && map) dessiner(t / 1000);
+  if (S && map && !enCombat && !pause) { majParticules(dt, t / 1000); if (fete && !uiOuverte) celebrer(); }
+  if (S && map && !pause) dessiner(t / 1000);
   musiqueT -= dt; if (S && musiqueT <= 0 && M.out) { musiqueT = .5; musique(PREFS.musique ? pisteVoulue() : null); }
   horlogeT -= dt; if (S && horlogeT <= 0) { horlogeT = 2; const n = nuit(); $("hheure").textContent = map?.interieur ? "🏠" : n > .7 ? "🌙" : n > .05 ? "🌅" : "☀️"; }
   requestAnimationFrame(boucle);
@@ -1359,7 +1362,7 @@ function dessinerPnj(p, x, y, time) {
   }
   const e = etatPnj(p);
   if (e) bulle(x, y - (p.objet ? 20 : 28) * u + Math.sin(time * 4) * 2 * u, e, e === "⭐" ? "#ffd76a" : e === "✅" ? "#8fe39a" : "#ffd76a");
-  else if (d < 3) bulle(x, y - (p.objet ? 20 : 28) * u, p.objet ? p.nom : p.nom.split(" ")[0]);
+  else if (d < 3) bulle(x, y - (p.objet ? 20 : 28) * u, p.objet ? p.nom : p.court || p.nom.split(" ")[0]);
 }
 // Animaux et êtres étranges (chien, hibou, lapin blanc, fantôme)
 function dessinerAnimal(k, x, y, time, anim, mv, f) {
@@ -1630,7 +1633,7 @@ function interagir() {
   if (p.role === "hab") { if (tutoParler(p)) return; if (p.services) return menuServices(p, () => parlerHab(p)); return parlerHab(p); }
 }
 function menuServices(p, parler) {
-  const L = { marche: ["🛒 Marché", () => ouvrirMarche(villageIci() || "firstia")], forge: ["🔨 Forge", () => ouvrirForge(p)], hopital: ["💖 Soins express", () => soinsExpress(p)], auberge: ["🛏️ Dormir", () => dormir(p)], grimoire: ["📖 Grimoire", () => ouvrirGrimoire(true)], oracle: ["🔄 Redistribuer mes points", () => respec(p)], sac: ["🎒 Agrandir mon sac", () => ouvrirSacUp(p)], noel: ["🎄 Marché de Noël", () => ouvrirMarcheNoel()], krampus: ["👹 Le Grand Krampus", infoBossMondial] };
+  const L = { marche: ["🛒 Marché", () => ouvrirMarche(villageIci() || "firstia")], forge: ["🔨 Forge", () => ouvrirForge(p)], hopital: ["💖 Soins express", () => soinsExpress(p)], auberge: ["🛏️ Dormir", () => dormir(p)], grimoire: ["📖 Grimoire", () => ouvrirGrimoire(true)], oracle: ["🔄 Redistribuer mes points", () => respec(p)], classe: ["🎓 Changer de classe", () => ouvrirChangeClasse(p)], sac: ["🎒 Agrandir mon sac", () => ouvrirSacUp(p)], noel: ["🎄 Marché de Noël", () => ouvrirMarcheNoel()], krampus: ["👹 Le Grand Krampus", infoBossMondial] };
   const ch = (p.services || []).map(k => L[k]); const e = etatPnj(p);
   dire(p.nom, p.texte || D.habitants[p.id]?.presentation || "Que puis-je pour toi ?", [...ch, [`💬 Discuter${e ? " " + e : ""}`, parler], ["Au revoir", null]]);
 }
@@ -1908,7 +1911,7 @@ function utiliserObjet(cle) {
   majHUD(); sauver(true);
 }
 function choisirClasse(id) {
-  const c = D.classes[id]; S.classe = id;
+  const c = D.classes[id]; S.classe = id; S.armesDepart = S.armesDepart || []; if (!S.armesDepart.includes(id)) S.armesDepart.push(id);
   if (c.arme_depart) { if (S.equip.arme) addItem(encoder(S.equip.arme.id, S.equip.arme.plus)); S.equip.arme = { id: c.arme_depart, plus: 0 }; }
   son("lvl"); fanfare("niveau"); limiterVie(); sauver(true);
   dire("🎓 " + c.nom, `Tu es désormais ${c.nom} !\n${c.description}\n\nVa voir Brom, le forgeron de Firstia, pour forger ta première arme de classe. Chaque arme a ses propres compétences.`);
@@ -1923,6 +1926,7 @@ function ouvrirMenu(onglet = "profil") {
     h += `<div class="statgrid"><div>❤️ HP ${S.hp}/${s.hpMax}</div><div>🔷 MP ${S.mp}/${s.mpMax}</div><div>⚔️ ATK ${s.atk}</div><div>🔮 ATK mag. ${s.matk}</div><div>🛡️ DEF ${s.def}</div><div>✨ RES ${s.res}</div><div>🎯 Critique ${s.crit} %</div><div>💨 Esquive auto ${Math.min(20, Math.floor(s.esquive / 2))} %</div><div>🏃 Vitesse +${Math.round(Math.min(.2, (s.initiative - 2) * .02) * 100)} %</div><div>🎒 Sac ${remplissageSac()}/${placesSac()}</div></div>`;
     if (!S.classe && S.niv >= D.config.paliers.classe) { h += `<h3>🎓 Choisis ta classe</h3>`; for (const [id, c] of Object.entries(D.classes)) h += ligne(c.nom, c.description, `<button class="btn g" data-cl="${id}">Choisir</button>`); }
     else if (!S.classe) h += `<p class="muted">🎓 Classe : au niveau ${D.config.paliers.classe}.</p>`;
+    else h += `<p class="muted">🎓 Pour changer de classe : Maître Orion, au Sanctuaire de l'Éveil (Firstia).</p>`;
     h += `<h3>Points de stats : ${S.pts}</h3>`;
     const info = { FOR: `+${D.config.stats.FOR.atk} ATK`, VIT: `+${D.config.stats.VIT.hp} HP`, INT: "+1 ATK mag., +2 MP", AGI: "+1 % critique, +1 % esquive (la moitié en esquive automatique, max 20 %), +2 % de vitesse tous les 5 points", END: "+1 DEF, +1 RES tous les 2" };
     for (const k of ["FOR", "VIT", "INT", "AGI", "END"]) h += ligne(`<b>${k}</b> ${s[k]} <span class="muted">(${S.base[k]} placés)</span>`, info[k], `<button class="btn g" data-st="${k}" ${S.pts ? "" : "disabled"}>+1</button><button class="btn" data-st5="${k}" ${S.pts >= 5 ? "" : "disabled"}>+5</button>`);
@@ -1977,12 +1981,12 @@ function ouvrirMenu(onglet = "profil") {
       + ligne("🎬 Introduction", "Le début de l'histoire", `<button class="btn" data-o="intro">Revoir</button>`)
       + ligne("🎓 Didacticiel", S.tuto && !S.tuto.fini ? "En cours" : "Les bases du jeu, avec la flèche dorée", `<button class="btn" data-o="tuto">${S.tuto && !S.tuto.fini ? "Passer" : "Recommencer"}</button>`)
       + `<br><button class="btn g" data-o="save" style="width:100%">💾 Sauvegarder</button><br><br><button class="btn r" data-o="reset" style="width:100%">🗑️ Effacer la partie</button>
-      <p class="muted">Joystick (glisser à gauche) ou flèches/ZQSD pour bouger. ⚔️ (Espace ou J) : frapper (appuie plusieurs fois pour un combo, puis pause), et parler près d'un habitant. Garde appuyé avec une arme lourde ou un arc pour charger. 🌀 (Maj ou K) : roulade. Compétences : boutons ronds (1 à 4). 🧪 (R) : utiliser l'objet, ⇄ (F) : changer d'objet. ☰ ou Échap : ce menu.<br><br>Version 2.0 : toutes les données (monstres, objets, quêtes, habitants, recettes) viennent du bot givbot. Ce qui n'existe qu'à plusieurs (classement, dons entre joueurs, groupes) n'est pas dans le jeu solo.</p>`;
+      <p class="muted">Joystick (glisser à gauche) ou flèches/ZQSD pour bouger. ⚔️ (Espace ou J) : frapper (appuie plusieurs fois pour un combo, puis pause), et parler près d'un habitant. Garde appuyé avec une arme lourde ou un arc pour charger. 🌀 (Maj ou K) : roulade. Compétences : boutons ronds (1 à 4). 🧪 (R) : utiliser l'objet, ⇄ (F) : changer d'objet. ☰ ou I : ce menu. ⏸, Échap ou P : pause (le bouton retour du téléphone aussi).<br><br>Version 2.0 : toutes les données (monstres, objets, quêtes, habitants, recettes) viennent du bot givbot. Ce qui n'existe qu'à plusieurs (classement, dons entre joueurs, groupes) n'est pas dans le jeu solo.</p>`;
   }
   ouvrirPanel("☰ Menu", h, tabs);
   bind("button[data-st]", d => { if (!S.pts) return; S.base[d.st]++; S.pts--; limiterVie(); sauver(true); ouvrirMenu("profil"); });
   bind("button[data-st5]", d => { if (S.pts < 5) return; S.base[d.st5] += 5; S.pts -= 5; limiterVie(); sauver(true); ouvrirMenu("profil"); });
-  bind("button[data-cl]", d => { const c = D.classes[d.cl]; dire("🎓 " + c.nom, `${c.description}\n\nCe choix est définitif. Devenir ${c.nom} ?`, [["Oui !", () => { fermerPanel(); choisirClasse(d.cl); }], ["Non", () => ouvrirMenu("profil")]]); });
+  bind("button[data-cl]", d => { const c = D.classes[d.cl]; dire("🎓 " + c.nom, `${c.description}\n\nTu pourras en changer plus tard auprès de Maître Orion, au Sanctuaire de l'Éveil (Firstia). Devenir ${c.nom} ?`, [["Oui !", () => { fermerPanel(); choisirClasse(d.cl); }], ["Non", () => ouvrirMenu("profil")]]); });
   bind("button[data-ti]", d => { S.titre = d.ti; sauver(true); ouvrirMenu("profil"); });
   bind("button[data-de]", d => { desequiper(d.de); ouvrirMenu("equip"); });
   bind("button[data-eq]", d => { equiper(d.eq); ouvrirMenu("equip"); });
@@ -2680,6 +2684,98 @@ function dessinerFlecheTuto(camX, camY, time) {
 }
 function passerTuto() { dire("🎓 Didacticiel", "Passer le didacticiel ? Tu pourras toujours relancer l'introduction depuis ☰ → ⚙️.", [["Oui, passer", () => { if (!S.tuto) S.tuto = {}; S.tuto.fini = true; addItem("petite_potion_soin", 3); majObjectif(true); sauver(true); toast("🧪 +3 Petites potions de soin (cadeau de Mila)"); }], ["Non, continuer", null]]); }
 
+// ---------------------------------------------------------------- MAÎTRE ORION (changement de classe)
+const prixClasse = () => S.changementsClasse ? S.niv * 50 : 0;
+function meilleureArme() {
+  let best = null, bs = -1;
+  for (const cle of Object.keys(S.inv)) {
+    const { id, plus } = decoder(cle), o = O(id);
+    if (!o || o.type !== "equipement" || o.slot !== "arme" || verifierEquip(id)) continue;
+    const sc = (o.niveau || 1) * 100 + (o.rarete || 1) * 10 + (plus || 0) * 5 + (o.atk || 0) + (o.matk || 0);
+    if (sc > bs) { bs = sc; best = cle; }
+  }
+  return best;
+}
+function ouvrirChangeClasse(p) {
+  const pal = D.config.paliers.classe;
+  if (S.niv < pal) return dire(p.nom, `« Ton corps ne suit encore aucune voie, jeune pousse. Atteins le niveau ${pal} et reviens me voir : je t'aiderai à choisir la tienne. »`);
+  const prix = S.classe ? prixClasse() : 0;
+  let h = `<p>${S.classe ? `Ta voie actuelle : <b>${D.classes[S.classe].nom}</b>.` : "Tu n'as pas encore de classe : ce premier choix est gratuit."}</p>`;
+  if (S.classe) h += `<p class="muted">${prix ? `Prix d'un changement : <b>🪙 ${prix}</b> (tu as 🪙 ${S.or}).` : "🎁 Ton premier changement de classe est offert !"} Ton niveau, tes points, tes objets et tes sorts sont conservés. L'équipement réservé à ton ancienne classe retourne dans ton inventaire.</p>`;
+  for (const [id, c] of Object.entries(D.classes)) {
+    const armes = Object.values(D.armes.types).filter(t => t.classes?.includes(id)).map(t => `${t.emoji} ${t.nom}`).join(", ");
+    const act = id === S.classe;
+    h += ligne(c.nom + (act ? " · ta classe" : ""), `${c.description}<br>Armes : ${armes}`, act ? `<button class="btn" disabled>✔</button>` : `<button class="btn g" data-ncl="${id}">${S.classe ? "Devenir" : "Choisir"}</button>`);
+  }
+  ouvrirPanel("🎓 Maître Orion — Gardien des Voies", h);
+  bind("button[data-ncl]", d => {
+    const c = D.classes[d.ncl];
+    dire("🎓 " + c.nom, `${S.classe ? `${D.classes[S.classe].nom} → ${c.nom}` : `Devenir ${c.nom} ?`}\n\n${c.description}\n\n${prix ? `Prix : 🪙 ${prix}` : "Gratuit"}`, [["✨ Oui !", () => { fermerPanel(); changerClasse(d.ncl, prix); }], ["Non", null]]);
+  });
+}
+function changerClasse(id, prix) {
+  const c = D.classes[id];
+  if (!S.classe) return choisirClasse(id);
+  if (S.or < prix) return dire("🎓 Maître Orion", `« Il te manque 🪙 ${prix - S.or} pour emprunter cette voie. Reviens quand ta bourse sera plus lourde. »`);
+  const avant = D.classes[S.classe].nom;
+  S.or -= prix; S.changementsClasse = (S.changementsClasse || 0) + 1; S.classe = id;
+  const ranges = [];
+  for (const sl of Object.keys(S.equip)) {
+    const e = S.equip[sl]; if (!e || !verifierEquip(e.id)) continue;
+    const o = O(e.id); ranges.push(`${o.emoji} ${o.nom}${e.plus ? " +" + e.plus : ""}`); addItem(encoder(e.id, e.plus)); S.equip[sl] = null;
+  }
+  let bonus = ""; S.armesDepart = S.armesDepart || [];
+  if (c.arme_depart && !S.armesDepart.includes(id)) { S.armesDepart.push(id); addItem(encoder(c.arme_depart, 0)); bonus += `\n🎁 Cadeau : ${O(c.arme_depart).emoji} ${O(c.arme_depart).nom}.`; }
+  if (!S.equip.arme) { const m = meilleureArme(); if (m) { equiper(m); const o = O(decoder(m).id); bonus += `\n⚔️ Équipé : ${o.emoji} ${o.nom}.`; } else bonus += "\n⚠️ Tu n'as aucune arme de cette classe : Brom, le forgeron, peut t'en forger une."; }
+  P.etat = "libre"; P.combo = 0;
+  for (let i = 0; i < 26; i++) emettre("eclat", P.x + rnd(-.5, .5), P.y - .4 + rnd(-.6, .4), { vx: rnd(-.6, .6), vy: -rnd(.6, 1.6), vie: rnd(.9, 1.6), c: ["#ffd76a", "#fff3b0", "#b48cff"][i % 3] });
+  son("lvl"); fanfare("niveau"); limiterVie(); majHUD(); sauver(true);
+  dire("🎓 " + c.nom, `Maître Orion pose deux doigts sur ton front. Une lumière dorée t'enveloppe...\n\n${avant} → ${c.nom} !\n${c.description}${ranges.length ? "\n\n🎒 Rangé dans ton inventaire : " + ranges.join(", ") + "." : ""}${bonus}\n\nAstuce : l'Oracle Elise, juste à côté, peut redistribuer tes points de stats pour ta nouvelle voie.`);
+}
+
+// ---------------------------------------------------------------- MENU PAUSE
+let pause = false;
+const APP = window.Capacitor?.Plugins?.App || null;
+const AIDE_COMMANDES = "📱 Sur le téléphone\n• Joystick (glisse à gauche) : bouger\n• ⚔️ : frapper (appuie plusieurs fois = combo), parler, ramasser\n• Garde ⚔️ appuyé (arme lourde, arc) : coup chargé\n• 🌀 : roulade · boutons ronds : compétences\n• 🧪 : objet rapide · ⇄ : changer d'objet\n• ☰ : menu · ⏸ ou bouton retour : pause\n\n⌨️ Sur PC\nZQSD / flèches : bouger · Espace ou J : frapper · Maj ou K : roulade · 1 à 4 : compétences · R : objet · F : changer d'objet · I : menu · Échap ou P : pause";
+const fmtTemps = s => { s = Math.floor(s || 0); const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60; return h ? `${h} h ${String(m).padStart(2, "0")} min` : `${m} min`; };
+function ouvrirPause() {
+  if (pause || !S || !map || transit || uiOuverte) return;
+  pause = true; input.x = input.y = 0; for (const k in keys) keys[k] = false;
+  S.x = P.x; S.y = P.y; sauver(true); afficherPause();
+}
+function afficherPause() {
+  const cl = S.classe ? D.classes[S.classe].nom : "Sans classe";
+  $("pinfo").innerHTML = `<b>${esc(S.nom)}</b> · ${cl} · Niveau ${S.niv}<br>📍 ${esc(map.nom || "")} · 🪙 ${S.or} · ⏱ ${fmtTemps(S.tempsJeu)} de jeu`;
+  const bts = [["menu", "🎒 Inventaire"], ["equip", "⚔️ Équipement"], ["quetes", "📜 Quêtes"],
+    ["mus", `🎵 Musique : ${PREFS.musique ? "oui" : "non"}`], ["sfx", `🔊 Bruitages : ${PREFS.sons ? "oui" : "non"}`], ["cmd", "🎮 Commandes"],
+    ["opt", "⚙️ Options"], ["save", "💾 Sauvegarder"], ["titre", "🏠 Écran titre"]];
+  if (APP) bts.push(["quit", "🚪 Quitter le jeu"]);
+  $("pgrid").innerHTML = bts.map(([k, l]) => `<button class="btn${k === "quit" ? " r" : ""}" data-p="${k}">${l}</button>`).join("");
+  $("pgrid").querySelectorAll("button").forEach(b => b.onclick = () => actionPause(b.dataset.p));
+  $("pause").classList.remove("hidden");
+}
+function cacherPause() { $("pause").classList.add("hidden"); }
+function reprendre() { pause = false; cacherPause(); }
+function actionPause(k) {
+  if (k === "menu" || k === "equip" || k === "quetes" || k === "opt") { reprendre(); return ouvrirMenu(k === "menu" ? "sac" : k); }
+  if (k === "mus") { PREFS.musique = !PREFS.musique; sauverPrefs(); initAudio(); musique(PREFS.musique ? pisteVoulue() : null); return afficherPause(); }
+  if (k === "sfx") { PREFS.sons = !PREFS.sons; sauverPrefs(); return afficherPause(); }
+  if (k === "save") { sauver(); son("pick"); return; }
+  if (k === "cmd") { cacherPause(); return dire("🎮 Commandes", AIDE_COMMANDES, [["◂ Retour", afficherPause]]); }
+  if (k === "titre") { cacherPause(); return dire("🏠 Écran titre", "Ta partie est sauvegardée. Revenir à l'écran titre ?", [["Oui", () => { sauver(true); location.reload(); }], ["Non", afficherPause]]); }
+  if (k === "quit") { cacherPause(); return dire("🚪 Quitter", "Ta partie est sauvegardée. Quitter le jeu ?", [["Quitter", () => { sauver(true); APP.exitApp(); }], ["Non", afficherPause]]); }
+}
+function boutonRetour() {
+  const vis = id => !$(id).classList.contains("hidden");
+  if (vis("intro")) return $("intropas").click();
+  if (!S || !map) { if (vis("dlg")) return fermerDlg(); if (vis("panel") && $("pclose").style.display !== "none") return fermerPanel(); return APP && APP.exitApp(); }
+  if (vis("dlg")) { if (pause) $("dlgch").lastElementChild?.click(); return; }
+  if (pause) return reprendre();
+  if (vis("panel")) return fermerPanel();
+  ouvrirPause();
+}
+if (APP) try { APP.addListener("backButton", boutonRetour); } catch (e) { }
+
 // ---------------------------------------------------------------- ÉCRAN TITRE / CRÉATION
 function ecranTitre() {
   let sv = charger(); if (sv) $("tcont").classList.remove("hidden");
@@ -2697,8 +2793,9 @@ function demarrer(nouveau, migre) {
   if (!MAPS[S.map]) { S.map = "firstia"; S.x = 15.5; S.y = 12.6; }
   entrerCarte(S.map, S.x, S.y, true); majHUD(); sauver(true);
   if (!S.tuto) S.tuto = nouveau ? { e: 0 } : { fini: true };
-  if (nouveau) { S.vuAction = true; sauver(true); jouerIntro(() => { majObjectif(true); toast("🎯 Suis la flèche dorée !"); }); }
+  if (nouveau) { S.vuAction = true; S.vuPause = true; sauver(true); jouerIntro(() => { majObjectif(true); toast("🎯 Suis la flèche dorée !"); }); }
   else if (!S.vuAction && !migre && !S.migre) { S.vuAction = true; sauver(true); seq("⚔️ Nouveau : combats en temps réel", ["Fini le tour par tour ! Les combats se passent maintenant directement sur la carte, comme dans Monster Hunter.", "⚔️ Frappe : chaque appui donne un coup. Enchaîne les appuis pour faire un combo (les points sur le bouton) : le dernier coup ★ est le plus fort. Après lui, une petite pause avant de pouvoir refrapper (le cercle sur le bouton). Chaque arme a son propre combo et sa propre vitesse (voir ☰ → Équipement).", "Avec une arme lourde (grande épée, marteau) ou un arc, garde appuyé pour charger un coup plus fort.", "🌀 Roulade : tu es invincible pendant la roulade. Elle coûte de l'endurance (la barre verte sous tes MP).", "⚠️ Quand une zone rouge apparaît au sol, le monstre prépare une attaque : sors de la zone ou roule au bon moment ! Juste après, il est sans défense : c'est le moment de frapper.", "🧪 Bouton vert : boire une potion ou aiguiser ton arme (🪨), ⇄ pour changer d'objet. Boutons violets : tes compétences (elles coûtent des MP, et chaque coup réussi te rend un peu de MP).", "Les boss ont 3 fois plus de HP qu'avant. Bonne chasse !"]); }
+  else if (!S.vuPause && !migre && !S.migre) { S.vuPause = true; sauver(true); seq("🆕 Nouveautés", ["⏸ Menu pause : appuie sur le bouton ⏸ en haut de l'écran, ou sur le bouton retour du téléphone (Échap ou P sur PC). Tout s'arrête, même en plein combat : les monstres t'attendent.", "🎓 Changer de classe : Maître Orion, le Gardien des Voies, t'attend au Sanctuaire de l'Éveil, à Firstia (à côté de l'Oracle Elise). Ton premier changement est offert !"]); }
   if (migre || S.migre) { delete S.migre; sauver(true); seq("🆕 Version 2.0", ["Le jeu a été entièrement refait avec TOUTES les données du bot givbot : monstres, objets, armes (15 par classe), compétences, sorts, 7 villages, 46 habitants, quêtes, histoire en 6 chapitres, forge, marchés du jour, sac d'expédition... et l'événement de Noël !", `Ton niveau ${S.niv} est conservé, et ton or aussi. Tes ${S.pts} points de stats sont à replacer (☰ → Profil). Les objets qui n'existent plus ont été remboursés en or.`, "C'est beaucoup plus dur : les zones demandent un niveau minimum (Rives 12, Bois 22, Cœur 35), le Roi Slime est niveau 50 et ne se réveille qu'après 30 monstres vaincus au Cœur de la Forêt.", S.classe ? `Tu restes ${D.classes[S.classe].nom}. ${S.equip.arme && S.equip.arme.id !== "gourdin_bois" ? `Ton arme est devenue : ${nomObj(S.equip.arme.id)}. ` : ""}La forge de Brom (Firstia) fabrique et fait évoluer les armes de ta classe : chacune a ses propres compétences.` : "Tu choisiras ta classe au niveau 10 (☰ → Profil)."]); }
 }
 
@@ -2721,20 +2818,29 @@ function setupInput() {
   $("bObj").addEventListener("pointerdown", e => { e.preventDefault(); utiliserRapide(); });
   $("bObjSw").addEventListener("pointerdown", e => { e.preventDefault(); changerObjet(); });
   $("objpasser").addEventListener("click", () => passerTuto());
+  $("pausebtn").onclick = () => { if (!$("panel").classList.contains("hidden")) fermerPanel(); ouvrirPause(); };
+  $("preprendre").onclick = reprendre;
   $("menubtn").onclick = () => { if (!enCombat && !uiOuverte) ouvrirMenu(); };
   $("pclose").onclick = fermerPanel;
   addEventListener("keydown", e => {
+    if (pause) {
+      const dlg = !$("dlg").classList.contains("hidden");
+      if (dlg && ["Space", "Enter", "KeyE", "KeyJ"].includes(e.code) && !e.repeat) $("dlgch").firstElementChild?.click();
+      else if (!dlg && ["Escape", "KeyP", "Enter"].includes(e.code) && !e.repeat) reprendre();
+      e.preventDefault(); return;
+    }
     keys[e.code] = true;
     if (e.code === "Space" || e.code === "KeyE" || e.code === "Enter" || e.code === "KeyJ") { if (!$("dlg").classList.contains("hidden")) { if (!e.repeat) $("dlgch").firstElementChild?.click(); } else if (!e.repeat) attaquePresse(); e.preventDefault(); }
     if ((e.code === "KeyK" || e.code === "ShiftLeft" || e.code === "ShiftRight") && !e.repeat) roulade();
     if (/^Digit[1-4]$/.test(e.code) && !e.repeat) competence(+e.code.slice(5) - 1);
     if (e.code === "KeyR" && !e.repeat) utiliserRapide();
     if ((e.code === "KeyF" || e.code === "Tab") && !e.repeat) { changerObjet(); e.preventDefault(); }
-    if (e.code === "Escape" || e.code === "KeyI") { if (!$("panel").classList.contains("hidden")) fermerPanel(); else if (S && !enCombat && !uiOuverte) ouvrirMenu(); }
+    if (e.code === "KeyI" && !e.repeat) { if (!$("panel").classList.contains("hidden")) fermerPanel(); else if (S && !enCombat && !uiOuverte) ouvrirMenu(); }
+    if ((e.code === "Escape" || e.code === "KeyP") && !e.repeat) { if (!$("panel").classList.contains("hidden")) { if ($("pclose").style.display !== "none") fermerPanel(); } else if (S && map && !uiOuverte) ouvrirPause(); }
   });
   addEventListener("keyup", e => { keys[e.code] = false; if (["Space", "KeyE", "Enter", "KeyJ"].includes(e.code)) attaqueRelache(); });
   addEventListener("blur", () => { for (const k in keys) keys[k] = false; });
-  document.addEventListener("visibilitychange", () => { if (document.hidden && S && !enCombat) { S.x = P.x; S.y = P.y; sauver(true); } try { if (AC) document.hidden ? AC.suspend() : AC.resume(); } catch (e) { } });
+  document.addEventListener("visibilitychange", () => { if (document.hidden && S && !enCombat) { S.x = P.x; S.y = P.y; sauver(true); if (map && !pause && !uiOuverte && !transit) ouvrirPause(); } try { if (AC) document.hidden ? AC.suspend() : AC.resume(); } catch (e) { } });
   setInterval(() => { if (S && map && !enCombat) { S.x = P.x; S.y = P.y; } }, 1000);
 }
 // autosave position
@@ -2744,4 +2850,4 @@ const _sauver = sauver; sauver = function (sil) { if (S && map && !enCombat) { S
 if (!CanvasRenderingContext2D.prototype.roundRect) CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h) { this.rect(x, y, w, h); };
 cv = $("cv"); ctx = cv.getContext("2d"); resize(); addEventListener("resize", resize); setupInput();
 chargerDonnees().then(() => { defMaps(); ecranTitre(); requestAnimationFrame(boucle); }).catch(e => { $("tnew").textContent = "⚠️ Données introuvables (" + e.message + ")"; console.error(e); });
-window.__dbg = { M, PISTES, musique, initAudio, get S() { return S; }, set S(v) { S = v; }, get P() { return P; }, get mobs() { return mobs; }, get map() { return map; }, get parts() { return parts; }, get projs() { return projs; }, get spots() { return spots; }, etapeTuto, avancerTuto, get D() { return D; }, entrerCarte, MAPS, gainXP, interagir, cible, ouvrirMenu, ouvrirForge, ouvrirTableau, ouvrirMarche, migrer, st, spawnBoss, spawnKrampus, spawnMob, villageIci, sauver, initMob, provoquer, frapperMob, attaquePresse, attaqueRelache, roulade, competence, utiliserRapide, changerObjet, enCombatAction, majBoutons, setInput(x, y) { input.x = x; input.y = y; } };
+window.__dbg = { M, PISTES, musique, initAudio, get S() { return S; }, set S(v) { S = v; }, get P() { return P; }, get mobs() { return mobs; }, get map() { return map; }, get parts() { return parts; }, get projs() { return projs; }, get spots() { return spots; }, etapeTuto, avancerTuto, pauseEtat: () => pause, boutonRetour, get D() { return D; }, entrerCarte, MAPS, gainXP, interagir, cible, ouvrirMenu, ouvrirForge, ouvrirTableau, ouvrirMarche, migrer, st, spawnBoss, spawnKrampus, spawnMob, villageIci, sauver, initMob, provoquer, frapperMob, attaquePresse, attaqueRelache, roulade, competence, utiliserRapide, changerObjet, enCombatAction, majBoutons, setInput(x, y) { input.x = x; input.y = y; } };
